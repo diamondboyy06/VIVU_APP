@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+
+# Databases
+vivu_app.db
+*.sqlite3
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Project specific
+session.json
+rules.csv~
+Bao_cao/*.aux
+Bao_cao/*.fdb_latexmk
+Bao_cao/*.fls
+Bao_cao/*.log
+Bao_cao/*.out
+Bao_cao/*.synctex.gz
+Bao_cao/*.toc
+Bao_cao/main.pdf
+
+# Flet
+flet-main/

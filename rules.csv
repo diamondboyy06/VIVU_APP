@@ -1,0 +1,85 @@
+﻿;;
+;;
+Ký hiệu;Khu Vực (P);Mô tả
+P1;Mỹ Tho;Thành phố trung tâm tỉnh Tiền Giang
+P2;Gò Công;Huyện ven biển Tiền Giang
+P3;Cai Lậy - Cái Bè;Vùng miệt vườn, chợ nổi
+P4;Châu Thành - Chợ Gạo - Tân Phước;Các huyện nông thôn Tiền Giang
+P5;Cao Lãnh;Thành phố trung tâm tỉnh Đồng Tháp
+P6;Sa Đéc;Thành phố hoa, làng bột
+P7;Lai Vung - Lấp Vò;Vùng nem, đặc sản Đồng Tháp
+P8;Tháp Mười - Tam Nông;Vùng Đồng Tháp Mười, sinh thái
+P9;Hồng Ngự;Vùng biên giới, sông nước
+;;
+Ký hiệu;Loại Món (M);Mô tả
+M1;Món đặc sản địa phương;Hủ tiếu, bánh xèo, bún, bánh canh...
+M2;Hải sản;Các món từ hải sản tươi sống
+M3;Lẩu - Nướng;Lẩu các loại, bò nướng, gà nướng...
+M4;Ăn vặt - Giải khát;Chè, bánh, ốc, trà sữa, sinh tố...
+M5;Cơm - Phở - Bún;Các món cơm, phở, bún thông dụng
+M6;Món chay;Các món ăn chay, thanh đạm
+;;
+Ký hiệu;Mức Giá (X);Mô tả
+X1;Rẻ;Dưới 50.000đ/người
+X2;Trung bình;50.000đ - 150.000đ/người
+X3;Cao;150.000đ - 300.000đ/người
+X4;Sang trọng;Trên 300.000đ/người
+;;
+Ký hiệu;Đối Tượng (G);Mô tả
+G1;Cá nhân / Một mình;Phù hợp đi ăn một mình
+G2;Gia đình;Phù hợp cho gia đình, trẻ em
+G3;Bạn bè / Nhóm;Phù hợp đi nhóm, tụ tập
+G4;Đoàn / Du lịch;Phù hợp đoàn đông, khách du lịch
+;;
+;;
+;;
+Ký hiệu;Thời Gian (T);Mô tả
+T1;Sáng;6h - 11h
+T2;Trưa;11h - 14h
+T3;Chiều;14h - 18h
+T4;Tối;18h - 22h
+T5;Khuya;22h - 6h sáng hôm sau
+T6;Cả ngày;Mở cửa cả ngày
+;;
+;;
+;;
+Ký hiệu;Không Gian (K);Mô tả
+K1;Bình dân;Quán ăn bình dân, vỉa hè
+K2;Gia đình;Phù hợp gia đình, không gian ấm cúng
+K3;Lãng mạn;Không gian đẹp, phù hợp hẹn hò
+K4;Sang trọng;Nhà hàng cao cấp, dịch vụ tốt
+K5;Sân vườn;Không gian thoáng mát, thiên nhiên
+K6;Đường phố;Quán vỉa hè, street food
+;;
+Ký hiệu;Vị Trí (V);Mô tả
+V1;Lề đường;Quán nằm trên lề đường, vỉa hè
+V2;Trong hẻm;Quán nằm trong hẻm, ngõ nhỏ
+V3;Bờ sông;Quán ven sông, view sông nước
+V4;Bờ hồ/Ao sen;Quán bên hồ, ao sen, đầm sen
+V5;Sân thượng;Quán trên sân thượng, rooftop
+V6;Trong tòa nhà;Quán trong nhà hàng, tòa nhà
+V7;Sân vườn;Quán có sân vườn rộng rãi
+V8;Chợ/Khu ẩm thực;Quán trong chợ, khu ẩm thực
+V9;Ven đồng/Nông thôn;Quán ven đồng ruộng, vùng quê
+V10;Khu du lịch;Quán trong khu du lịch sinh thái
+;;
+;;
+Ký hiệu;Kết Quả (Q);Mô tả
+Q1 - Q200;ID Địa điểm;Mã định danh của 200 địa điểm ẩm thực
+Qn;Địa điểm thứ n;Kết quả gợi ý địa điểm ăn uống
+;;
+Ký hiệu;Tên gọi;Ý nghĩa
+∧;Phép hội (AND);Kết hợp các điều kiện (VÀ)
+→;Phép kéo theo (IMPLICATION);Suy ra kết quả (THÌ)
+( );Dấu ngoặc;Nhóm các điều kiện lại với nhau
+(P ∧ M ∧ X ∧ G ∧ T ∧ K ∧ V) → Q;Luật hoàn chỉnh;NẾU (Khu vực ∧ Loại món ∧ Mức giá ∧ Đối tượng ∧ Thời gian ∧ Không gian ∧ Vị trí) THÌ Địa điểm
+;;
+VÍ DỤ MINH HỌA;;
+Luật Logic;Diễn giải;Kết quả
+(P1 ∧ M1 ∧ X2 ∧ G1 ∧ T1 ∧ K1 ∧ V2) → Q1;NẾU Mỹ Tho ∧ Đặc sản ∧ Trung bình ∧ Cá nhân ∧ Sáng ∧ Bình dân ∧ Trong hẻm;Hủ tiếu Mỹ Tho Thúy Đại
+(P5 ∧ M3 ∧ X3 ∧ G2 ∧ T4 ∧ K2 ∧ V7) → Q57;NẾU Cao Lãnh ∧ Lẩu-Nướng ∧ Cao ∧ Gia đình ∧ Tối ∧ Gia đình ∧ Sân vườn;Bò Tơ 5 Sánh Cao Lãnh
+(P6 ∧ M6 ∧ X1 ∧ G1 ∧ T6 ∧ K1 ∧ V1) → Q71;NẾU Sa Đéc ∧ Món chay ∧ Rẻ ∧ Cá nhân ∧ Cả ngày ∧ Bình dân ∧ Lề đường;Hủ tiếu chay Kiến An Cung
+;;
+;;
+;;
+;;set

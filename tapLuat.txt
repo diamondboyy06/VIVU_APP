@@ -1,0 +1,401 @@
+1.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Mỹ Tho với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong hẻm thì bạn nên đến Hủ tiếu Mỹ Tho Thúy Đại.
+P1 ∧ M1 ∧ X2 ∧ G1 ∧ T1 ∧ K1 ∧ V2 → Q1.
+2.	Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Mỹ Tho với giá rẻ, vào buổi khuya (22h - 6h), không gian đường phố, vị trí chợ/khu ẩm thực thì bạn nên đến Chợ đêm Mỹ Tho.
+P1 ∧ M4 ∧ X1 ∧ G3 ∧ T5 ∧ K6 ∧ V8 → Q2.
+3.	Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Mỹ Tho với giá trung bình, vào buổi trưa (10h - 14h), không gian quán bình dân, vị trí lề đường thì bạn nên đến Cơm tấm Kiều Giang Mỹ Tho.
+P1 ∧ M5 ∧ X2 ∧ G1 ∧ T2 ∧ K1 ∧ V1 → Q3.
+4.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Mỹ Tho với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong hẻm thì bạn nên đến Quán Bún gỏi dà Mỹ Tho.
+P1 ∧ M1 ∧ X2 ∧ G1 ∧ T1 ∧ K1 ∧ V2 → Q4.
+5.	Nếu bạn muốn ăn lẩu - nướng, đi theo gia đình, ở Mỹ Tho với mức giá cao, vào buổi tối (18h - 22h), không gian gia đình, vị trí sân vườn thì bạn nên đến Lẩu bò Năm Toàn.
+P1 ∧ M3 ∧ X3 ∧ G2 ∧ T4 ∧ K2 ∧ V7 → Q5.
+6.	Nếu bạn muốn ăn cơm - phở - bún, tiếp khách sang trọng, ở Mỹ Tho với mức giá rất cao, thời gian cả ngày (mở cửa cả ngày), không gian gia đình, vị trí bờ sông thì bạn nên đến Nhà hàng Sông Tiền.
+P1 ∧ M5 ∧ X4 ∧ G4 ∧ T6 ∧ K2 ∧ V3 → Q6.
+7.	Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Mỹ Tho với giá trung bình, vào buổi tối (18h - 22h), không gian nhậu ồn ào náo nhiệt, vị trí trong tòa nhà thì bạn nên đến Bánh xèo 46.
+P1 ∧ M1 ∧ X2 ∧ G2 ∧ T4 ∧ K3 ∧ V6 → Q7.
+8.	Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Mỹ Tho với giá rẻ, vào buổi tối (18h - 22h), không gian đường phố, vị trí lề đường thì bạn nên đến Chè bưởi Mỹ Tho.
+P1 ∧ M4 ∧ X1 ∧ G1 ∧ T4 ∧ K6 ∧ V1 → Q8.
+9.	Nếu bạn muốn ăn hải sản, đi nhóm bạn, ở Mỹ Tho với mức giá cao, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí trong tòa nhà thì bạn nên đến Hải sản Làng Biển.
+P1 ∧ M2 ∧ X3 ∧ G3 ∧ T4 ∧ K4 ∧ V6 → Q9.
+10.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Mỹ Tho với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí lề đường thì bạn nên đến Bò nướng ngói Mỹ Tho.
+P1 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K1 ∧ V1 → Q10.
+11.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Mỹ Tho với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Hủ tiếu Sa tế Chú 5.
+P1 ∧ M1 ∧ X2 ∧ G1 ∧ T1 ∧ K1 ∧ V6 → Q11.
+12.	Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Mỹ Tho với giá trung bình, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Quán Ốc 28.
+P1 ∧ M4 ∧ X2 ∧ G3 ∧ T4 ∧ K4 ∧ V1 → Q12.
+13.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Mỹ Tho với mức giá cao, vào buổi tối (18h - 22h), không gian nhậu ồn ào náo nhiệt, vị trí sân vườn thì bạn nên đến Lẩu dê 222.
+P1 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K3 ∧ V7 → Q13.
+14.	Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Mỹ Tho với giá rẻ, thời gian cả ngày (mở cửa cả ngày), không gian đường phố, vị trí lề đường thì bạn nên đến Bánh mì Chín Cùi.
+P1 ∧ M4 ∧ X1 ∧ G1 ∧ T6 ∧ K6 ∧ V1 → Q14.
+15.	Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Mỹ Tho với mức giá cao, thời gian cả ngày (mở cửa cả ngày), không gian sân vườn thiên nhiên, vị trí sân vườn thì bạn nên đến Quán ăn sân vườn Làng Việt.
+P1 ∧ M5 ∧ X3 ∧ G2 ∧ T6 ∧ K5 ∧ V7 → Q15.
+16.	Nếu bạn muốn ăn hải sản, đi nhóm bạn, ở Gò Công với mức giá cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí khu du lịch thì bạn nên đến Quán Hải sản Biển Tân Thành.
+P2 ∧ M2 ∧ X3 ∧ G3 ∧ T2 ∧ K5 ∧ V10 → Q16.
+17.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Gò Công với giá rẻ, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí chợ/khu ẩm thực thì bạn nên đến Bánh giá Chợ Giồng.
+P2 ∧ M1 ∧ X1 ∧ G1 ∧ T1 ∧ K1 ∧ V8 → Q17.
+18.	Nếu bạn muốn ăn hải sản, đi nhóm bạn, ở Gò Công với mức giá cao, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Quán nhậu Phố Biển Gò Công.
+P2 ∧ M2 ∧ X3 ∧ G3 ∧ T4 ∧ K4 ∧ V1 → Q18.
+19.	Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Gò Công với giá trung bình, vào buổi trưa (10h - 14h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Mắm tôm chà Gò Công.
+P2 ∧ M1 ∧ X2 ∧ G2 ∧ T2 ∧ K1 ∧ V6 → Q19.
+20.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Gò Công với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí lề đường thì bạn nên đến Bún suông Gò Công.
+P2 ∧ M1 ∧ X2 ∧ G1 ∧ T1 ∧ K1 ∧ V1 → Q20.
+21.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Gò Công với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí sân vườn thì bạn nên đến Quán Bò Tơ Gò Công.
+P2 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K1 ∧ V7 → Q21.
+22.	Nếu bạn muốn ăn lẩu - nướng, đi theo gia đình, ở Gò Công với mức giá cao, vào buổi tối (18h - 22h), không gian nhậu ồn ào náo nhiệt, vị trí ven đồng/nông thôn thì bạn nên đến Lẩu gà lá giang Gò Công.
+P2 ∧ M3 ∧ X3 ∧ G2 ∧ T4 ∧ K3 ∧ V9 → Q22.
+23.	Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Gò Công với giá trung bình, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bánh xèo tôm nhảy Gò Công.
+P2 ∧ M1 ∧ X2 ∧ G2 ∧ T4 ∧ K1 ∧ V6 → Q23.
+24.	Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Gò Công với giá rẻ, vào buổi tối (18h - 22h), không gian đường phố, vị trí chợ/khu ẩm thực thì bạn nên đến Chè nếp than Gò Công.
+P2 ∧ M4 ∧ X1 ∧ G1 ∧ T4 ∧ K6 ∧ V8 → Q24.
+25.	Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Gò Công với giá rẻ, vào buổi khuya (22h - 6h), không gian đường phố, vị trí lề đường thì bạn nên đến Cơm tấm đêm Gò Công.
+P2 ∧ M5 ∧ X1 ∧ G1 ∧ T5 ∧ K6 ∧ V1 → Q25.
+26.	Nếu bạn muốn ăn cơm - phở - bún, tiếp khách sang trọng, ở Cai Lậy - Cái Bè với mức giá rất cao, thời gian cả ngày (mở cửa cả ngày), không gian sân vườn thiên nhiên, vị trí khu du lịch thì bạn nên đến Mekong Rest Stop Cái Bè.
+P3 ∧ M5 ∧ X4 ∧ G4 ∧ T6 ∧ K5 ∧ V10 → Q26.
+27.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Cai Lậy - Cái Bè với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí sân vườn thì bạn nên đến Lẩu Dê Cai Lậy.
+P3 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K1 ∧ V7 → Q27.
+28.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Cai Lậy - Cái Bè với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí lề đường thì bạn nên đến Bún riêu cua ốc Cai Lậy.
+P3 ∧ M1 ∧ X2 ∧ G1 ∧ T1 ∧ K1 ∧ V1 → Q28.
+29.	Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Cai Lậy - Cái Bè với mức giá cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí sân vườn thì bạn nên đến Quán Cây Bưởi Cai Lậy.
+P3 ∧ M1 ∧ X3 ∧ G2 ∧ T2 ∧ K5 ∧ V7 → Q29.
+30.	Nếu bạn muốn món đặc sản địa phương, đi nhóm bạn, ở Cai Lậy - Cái Bè với mức giá cao, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí bờ sông thì bạn nên đến Lẩu mắm Cái Bè.
+P3 ∧ M1 ∧ X3 ∧ G3 ∧ T4 ∧ K4 ∧ V3 → Q30.
+31.	Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Cai Lậy - Cái Bè với giá rẻ, vào buổi sáng (6h - 11h), không gian đường phố, vị trí bờ sông thì bạn nên đến Ẩm thực thuyền Chợ Nổi Cái Bè.
+P3 ∧ M4 ∧ X1 ∧ G1 ∧ T1 ∧ K6 ∧ V3 → Q31.
+32.	Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Cai Lậy - Cái Bè với mức giá cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí khu du lịch thì bạn nên đến Nhà hàng Xẻo Mây Cái Bè.
+P3 ∧ M5 ∧ X3 ∧ G2 ∧ T2 ∧ K5 ∧ V10 → Q32.
+33.	Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Cai Lậy - Cái Bè với giá rẻ, vào buổi tối (18h - 22h), không gian đường phố, vị trí bờ sông thì bạn nên đến Bánh tráng nướng Cái Bè.
+P3 ∧ M4 ∧ X1 ∧ G3 ∧ T4 ∧ K6 ∧ V3 → Q33.
+34.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Cai Lậy - Cái Bè với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí chợ/khu ẩm thực thì bạn nên đến Bánh canh giò heo Cai Lậy.
+P3 ∧ M1 ∧ X2 ∧ G1 ∧ T1 ∧ K1 ∧ V8 → Q34.
+35.	Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Cai Lậy - Cái Bè với giá trung bình, vào buổi khuya (22h - 6h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Quán Ốc Đêm Cai Lậy.
+P3 ∧ M4 ∧ X2 ∧ G3 ∧ T5 ∧ K4 ∧ V1 → Q35.
+36.	Nếu bạn muốn ăn lẩu - nướng, đi theo gia đình, ở Cai Lậy - Cái Bè với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Lẩu bò Ba Lợi.
+P3 ∧ M3 ∧ X3 ∧ G2 ∧ T4 ∧ K1 ∧ V6 → Q36.
+37.	Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Cai Lậy - Cái Bè với mức giá cao, vào buổi trưa (10h - 14h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Cơm niêu Cái Bè.
+P3 ∧ M5 ∧ X3 ∧ G2 ∧ T2 ∧ K2 ∧ V6 → Q37.
+38.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Cai Lậy - Cái Bè với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Hủ tiếu mực Cai Lậy.
+P3 ∧ M1 ∧ X2 ∧ G1 ∧ T1 ∧ K1 ∧ V6 → Q38.
+39.	Nếu bạn muốn ăn cơm - phở - bún, đi nhóm bạn, ở Cai Lậy - Cái Bè với giá trung bình, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí lề đường thì bạn nên đến Cháo vịt Cai Lậy.
+P3 ∧ M5 ∧ X2 ∧ G3 ∧ T4 ∧ K1 ∧ V1 → Q39.
+40.	Nếu bạn muốn ăn cơm - phở - bún, tiếp khách sang trọng, ở Cai Lậy - Cái Bè với mức giá rất cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí khu du lịch thì bạn nên đến Quán ăn sinh thái Cái Bè.
+P3 ∧ M5 ∧ X4 ∧ G4 ∧ T2 ∧ K5 ∧ V10 → Q40.
+41.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Châu Thành - Chợ Gạo - Tân Phước với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí lề đường thì bạn nên đến Bún thịt nướng Châu Thành.
+P4 ∧ M1 ∧ X2 ∧ G1 ∧ T1 ∧ K1 ∧ V1 → Q41.
+42.	Nếu bạn muốn món chay, đi theo gia đình, ở Châu Thành - Chợ Gạo - Tân Phước với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Quán chay Châu Thành.
+P4 ∧ M6 ∧ X2 ∧ G2 ∧ T6 ∧ K1 ∧ V6 → Q42.
+43.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Châu Thành - Chợ Gạo - Tân Phước với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí sân vườn thì bạn nên đến Lẩu cá lóc Chợ Gạo.
+P4 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K1 ∧ V7 → Q43.
+44.	Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Châu Thành - Chợ Gạo - Tân Phước với mức giá cao, vào buổi tối (18h - 22h), không gian nhậu ồn ào náo nhiệt, vị trí ven đồng/nông thôn thì bạn nên đến Gà hầm sả Chợ Gạo.
+P4 ∧ M5 ∧ X3 ∧ G2 ∧ T4 ∧ K3 ∧ V9 → Q44.
+45.	Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Châu Thành - Chợ Gạo - Tân Phước với giá rẻ, vào buổi chiều (14h - 17h), không gian đường phố, vị trí chợ/khu ẩm thực thì bạn nên đến Bánh bèo Chợ Gạo.
+P4 ∧ M4 ∧ X1 ∧ G1 ∧ T3 ∧ K6 ∧ V8 → Q45.
+46.	Nếu bạn muốn món đặc sản địa phương, đi nhóm bạn, ở Châu Thành - Chợ Gạo - Tân Phước với mức giá cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí ven đồng/nông thôn thì bạn nên đến Quán Khóm Tân Phước.
+P4 ∧ M1 ∧ X3 ∧ G3 ∧ T2 ∧ K5 ∧ V9 → Q46.
+47.	Nếu bạn muốn món chay, đi một mình, ở Châu Thành - Chợ Gạo - Tân Phước với giá rẻ, vào buổi trưa (10h - 14h), không gian quán bình dân, vị trí khu du lịch thì bạn nên đến Cơm chay Tân Phước.
+P4 ∧ M6 ∧ X1 ∧ G1 ∧ T2 ∧ K1 ∧ V10 → Q47.
+48.	Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Châu Thành - Chợ Gạo - Tân Phước với mức giá cao, vào buổi trưa (10h - 14h), không gian nhậu ồn ào náo nhiệt, vị trí bờ sông thì bạn nên đến Cá lăng nấu ngót Chợ Gạo.
+P4 ∧ M5 ∧ X3 ∧ G2 ∧ T2 ∧ K3 ∧ V3 → Q48.
+49.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Châu Thành - Chợ Gạo - Tân Phước với mức giá cao, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Quán nướng ngói Châu Thành.
+P4 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K4 ∧ V1 → Q49.
+50.	Nếu bạn muốn món đặc sản địa phương, đi nhóm bạn, ở Châu Thành - Chợ Gạo - Tân Phước với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí ven đồng/nông thôn thì bạn nên đến Đặc sản rắn Tân Phước.
+P4 ∧ M1 ∧ X3 ∧ G3 ∧ T4 ∧ K1 ∧ V9 → Q50.
+51.	Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Cao Lãnh với mức giá cao, vào buổi tối (18h - 22h), không gian nhậu ồn ào náo nhiệt, vị trí trong tòa nhà thì bạn nên đến Lẩu mắm Tám Lợi.
+P5 ∧ M1 ∧ X3 ∧ G2 ∧ T4 ∧ K3 ∧ V6 → Q51.
+52.	Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Cao Lãnh với giá rẻ, vào buổi khuya (22h - 6h), không gian đường phố, vị trí chợ/khu ẩm thực thì bạn nên đến Chợ đêm Cao Lãnh.
+P5 ∧ M4 ∧ X1 ∧ G3 ∧ T5 ∧ K6 ∧ V8 → Q52.
+53.	Nếu bạn muốn món đặc sản địa phương, tiếp khách sang trọng, ở Cao Lãnh với mức giá rất cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí khu du lịch thì bạn nên đến Nhà hàng sinh thái Xẻo Quýt.
+P5 ∧ M1 ∧ X4 ∧ G4 ∧ T2 ∧ K5 ∧ V10 → Q53.
+54.	Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Cao Lãnh với mức giá cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí khu du lịch thì bạn nên đến Ẩm thực Gáo Giồng.
+P5 ∧ M1 ∧ X3 ∧ G2 ∧ T2 ∧ K5 ∧ V10 → Q54.
+55.	Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Cao Lãnh với giá trung bình, vào buổi trưa (10h - 14h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Cơm gà Cao Lãnh.
+P5 ∧ M5 ∧ X2 ∧ G1 ∧ T2 ∧ K2 ∧ V6 → Q55.
+56.	Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Cao Lãnh với giá trung bình, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Quán ốc 123.
+P5 ∧ M4 ∧ X2 ∧ G3 ∧ T4 ∧ K4 ∧ V1 → Q56.
+57.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Cao Lãnh với mức giá cao, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí sân vườn thì bạn nên đến Bò Tơ 5 Sánh Cao Lãnh.
+P5 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K4 ∧ V7 → Q57.
+58.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Cao Lãnh với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Hủ tiếu Nam Vang Thành Đạt.
+P5 ∧ M1 ∧ X2 ∧ G1 ∧ T1 ∧ K1 ∧ V6 → Q58.
+59.	Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Cao Lãnh với giá trung bình, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bánh xèo Hồng Ngọc.
+P5 ∧ M1 ∧ X2 ∧ G2 ∧ T4 ∧ K1 ∧ V6 → Q59.
+60.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Cao Lãnh với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí sân vườn thì bạn nên đến Quán Làng Nướng Cao Lãnh.
+P5 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K1 ∧ V7 → Q60.
+61.	Nếu bạn muốn ăn lẩu - nướng, đi theo gia đình, ở Cao Lãnh với mức giá cao, vào buổi tối (18h - 22h), không gian nhậu ồn ào náo nhiệt, vị trí trong tòa nhà thì bạn nên đến Lẩu cua đồng Cao Lãnh.
+P5 ∧ M3 ∧ X3 ∧ G2 ∧ T4 ∧ K3 ∧ V6 → Q61.
+62.	Nếu bạn muốn món chay, đi theo gia đình, ở Cao Lãnh với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Quán chay Hoa Sen.
+P5 ∧ M6 ∧ X2 ∧ G2 ∧ T6 ∧ K1 ∧ V6 → Q62.
+63.	Nếu bạn muốn món đặc sản địa phương, đi nhóm bạn, ở Cao Lãnh với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí ven đồng/nông thôn thì bạn nên đến Chuột đồng nướng quay lu.
+P5 ∧ M1 ∧ X3 ∧ G3 ∧ T4 ∧ K1 ∧ V9 → Q63.
+64.	Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Cao Lãnh với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Trà sữa Làng Hoa Cao Lãnh.
+P5 ∧ M4 ∧ X2 ∧ G3 ∧ T6 ∧ K2 ∧ V6 → Q64.
+65.	Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Cao Lãnh với giá rẻ, vào buổi chiều (14h - 17h), không gian đường phố, vị trí lề đường thì bạn nên đến Bánh cống Cô Thu.
+P5 ∧ M4 ∧ X1 ∧ G1 ∧ T3 ∧ K6 ∧ V1 → Q65.
+66.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Sa Đéc với giá rẻ, thời gian cả ngày (mở cửa cả ngày), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Hủ tiếu Bà Sẩm.
+P6 ∧ M1 ∧ X1 ∧ G1 ∧ T6 ∧ K1 ∧ V6 → Q66.
+67.	Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Sa Đéc với giá trung bình, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí chợ/khu ẩm thực thì bạn nên đến Khu ẩm thực Làng Bột Sa Đéc.
+P6 ∧ M1 ∧ X2 ∧ G2 ∧ T2 ∧ K5 ∧ V8 → Q67.
+68.	Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Sa Đéc với giá trung bình, thời gian cả ngày (m mở cửa cả ngày), không gian sân vườn thiên nhiên, vị trí khu du lịch thì bạn nên đến Cafe Làng Hoa Sa Đéc.
+P6 ∧ M4 ∧ X2 ∧ G3 ∧ T6 ∧ K5 ∧ V10 → Q68.
+69.	Nếu bạn muốn ăn cơm - phở - bún, tiếp khách sang trọng, ở Sa Đéc với mức giá cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí khu du lịch thì bạn nên đến Quán ăn Rừng Hoa.
+P6 ∧ M5 ∧ X3 ∧ G4 ∧ T2 ∧ K5 ∧ V10 → Q69.
+70.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Sa Đéc với giá rẻ, vào buổi sáng (6h - 11h), không gian đường phố, vị trí chợ/khu ẩm thực thì bạn nên đến Bánh tằm bì Sa Đéc.
+P6 ∧ M1 ∧ X1 ∧ G1 ∧ T1 ∧ K6 ∧ V8 → Q70.
+71.	Nếu bạn muốn món chay, đi một mình, ở Sa Đéc với giá rẻ, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong hẻm thì bạn nên đến Hủ tiếu chay Kiến An Cung.
+P6 ∧ M6 ∧ X1 ∧ G1 ∧ T1 ∧ K1 ∧ V2 → Q71.
+72.	Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Sa Đéc với giá trung bình, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí bờ sông thì bạn nên đến Quán Ốc Phương Sa Đéc.
+P6 ∧ M4 ∧ X2 ∧ G3 ∧ T4 ∧ K4 ∧ V3 → Q72.
+73.	Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Sa Đéc với giá trung bình, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bánh xèo dì Dân.
+P6 ∧ M1 ∧ X2 ∧ G2 ∧ T4 ∧ K1 ∧ V6 → Q73.
+74.	Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Sa Đéc với giá rẻ, vào buổi tối (18h - 22h), không gian đường phố, vị trí lề đường thì bạn nên đến Chè đậu đỏ Sa Đéc.
+P6 ∧ M4 ∧ X1 ∧ G1 ∧ T4 ∧ K6 ∧ V1 → Q74.
+75.	Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Sa Đéc với giá trung bình, vào buổi trưa (10h - 14h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Cơm gà xối mỡ Hải Yến.
+P6 ∧ M5 ∧ X2 ∧ G1 ∧ T2 ∧ K2 ∧ V6 → Q75.
+76.	Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Lai Vung - Lấp Vò với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Lò nem Giáo Thơ Lai Vung.
+P7 ∧ M1 ∧ X2 ∧ G2 ∧ T6 ∧ K1 ∧ V6 → Q76.
+77.	Nếu bạn muốn món đặc sản địa phương, đi nhóm bạn, ở Lai Vung - Lấp Vò với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Lò nem Út Thẳng Lai Vung.
+P7 ∧ M1 ∧ X2 ∧ G3 ∧ T6 ∧ K1 ∧ V6 → Q77.
+78.	Nếu bạn muốn món đặc sản địa phương, đi nhóm bạn, ở Lai Vung - Lấp Vò với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí bờ sông thì bạn nên đến Cá lóc nướng trui Lai Vung.
+P7 ∧ M1 ∧ X3 ∧ G3 ∧ T4 ∧ K1 ∧ V3 → Q78.
+79.	Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Lai Vung - Lấp Vò với mức giá cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí ven đồng/nông thôn thì bạn nên đến Quán ăn đồng quê Lai Vung.
+P7 ∧ M5 ∧ X3 ∧ G2 ∧ T2 ∧ K5 ∧ V9 → Q79.
+80.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Lai Vung - Lấp Vò với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Lẩu bò Lấp Vò.
+P7 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K1 ∧ V6 → Q80.
+81.	Nếu bạn muốn món đặc sản địa phương, tiếp khách sang trọng, ở Lai Vung - Lấp Vò với mức giá cao, vào buổi tối (18h - 22h), không gian sân vườn thiên nhiên, vị trí sân vườn thì bạn nên đến Gà nướng đất sét Lấp Vò.
+P7 ∧ M1 ∧ X3 ∧ G4 ∧ T4 ∧ K5 ∧ V7 → Q81.
+82.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Lai Vung - Lấp Vò với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí chợ/khu ẩm thực thì bạn nên đến Bún cá Lấp Vò.
+P7 ∧ M1 ∧ X2 ∧ G1 ∧ T1 ∧ K1 ∧ V8 → Q82.
+83.	Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Lai Vung - Lấp Vò với giá trung bình, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bánh xèo Lai Vung.
+P7 ∧ M1 ∧ X2 ∧ G2 ∧ T4 ∧ K1 ∧ V6 → Q83.
+84.	Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Lai Vung - Lấp Vò với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Cháo cá lóc Lấp Vò.
+P7 ∧ M1 ∧ X3 ∧ G2 ∧ T4 ∧ K1 ∧ V6 → Q84.
+85.	Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Lai Vung - Lấp Vò với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian gia đình, vị trí khu du lịch thì bạn nên đến Trạm dừng chân Lai Vung.
+P7 ∧ M5 ∧ X2 ∧ G2 ∧ T6 ∧ K2 ∧ V10 → Q85.
+86.	Nếu bạn muốn món đặc sản địa phương, tiếp khách sang trọng, ở Tháp Mười - Tam Nông với mức giá cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí bờ hồ/ao sen thì bạn nên đến Khu ẩm thực Đồng Sen Tháp Mười.
+P8 ∧ M1 ∧ X3 ∧ G4 ∧ T2 ∧ K5 ∧ V4 → Q86.
+87.	Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Tháp Mười - Tam Nông với mức giá cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí bờ hồ/ao sen thì bạn nên đến Nhà hàng sinh thái Đồng Sen.
+P8 ∧ M5 ∧ X3 ∧ G2 ∧ T2 ∧ K5 ∧ V4 → Q87.
+88.	Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Tháp Mười - Tam Nông với giá trung bình, vào buổi trưa (10h - 14h), không gian quán bình dân, vị trí ven đồng/nông thôn thì bạn nên đến Canh chua cá lóc Tháp Mười.
+P8 ∧ M1 ∧ X2 ∧ G2 ∧ T2 ∧ K1 ∧ V9 → Q88.
+89.	Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Tháp Mười - Tam Nông với giá rẻ, thời gian cả ngày (mở cửa cả ngày), không gian quán bình dân, vị trí lề đường thì bạn nên đến Sữa sen Tháp Mười.
+P8 ∧ M4 ∧ X1 ∧ G1 ∧ T6 ∧ K1 ∧ V1 → Q89.
+90.	Nếu bạn muốn món đặc sản địa phương, đi nhóm bạn, ở Tháp Mười - Tam Nông với mức giá cao, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí trong tòa nhà thì bạn nên đến Lẩu cá linh Tràm Chim.
+P8 ∧ M1 ∧ X3 ∧ G3 ∧ T4 ∧ K4 ∧ V6 → Q90.
+91.	Nếu bạn muốn ăn cơm - phở - bún, tiếp khách sang trọng, ở Tháp Mười - Tam Nông với mức giá rất cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí khu du lịch thì bạn nên đến Nhà hàng VQG Tràm Chim.
+P8 ∧ M5 ∧ X4 ∧ G4 ∧ T2 ∧ K5 ∧ V10 → Q91.
+92.	Nếu bạn muốn món đặc sản địa phương, đi nhóm bạn, ở Tháp Mười - Tam Nông với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí ven đồng/nông thôn thì bạn nên đến Chuột đồng nướng lu Tam Nông.
+P8 ∧ M1 ∧ X3 ∧ G3 ∧ T4 ∧ K1 ∧ V9 → Q92.
+93.	Nếu bạn muốn món đặc sản địa phương, đi nhóm bạn, ở Tháp Mười - Tam Nông với giá trung bình, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí bờ sông thì bạn nên đến Khô cá lóc trộn gỏi sầu đâu.
+P8 ∧ M1 ∧ X2 ∧ G3 ∧ T4 ∧ K1 ∧ V3 → Q93.
+94.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Tháp Mười - Tam Nông với mức giá cao, vào buổi tối (18h - 22h), không gian sân vườn thiên nhiên, vị trí ven đồng/nông thôn thì bạn nên đến Quán nhậu ven rừng Tam Nông.
+P8 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K5 ∧ V9 → Q94.
+95.	Nếu bạn muốn ăn vặt - giải khát, đi theo gia đình, ở Tháp Mười - Tam Nông với giá trung bình, vào buổi khuya (22h - 6h), không gian quán bình dân, vị trí lề đường thì bạn nên đến Quán ốc đồng Tam Nông.
+P8 ∧ M4 ∧ X2 ∧ G2 ∧ T5 ∧ K1 ∧ V1 → Q95.
+96.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Hồng Ngự với mức giá cao, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí trong tòa nhà thì bạn nên đến Bò nướng ngói Phù Đổng Hồng Ngự.
+P9 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K4 ∧ V6 → Q96.
+97.	Nếu bạn muốn ăn lẩu - nướng, đi theo gia đình, ở Hồng Ngự với mức giá cao, vào buổi tối (18h - 22h), không gian nhậu ồn ào náo nhiệt, vị trí trong tòa nhà thì bạn nên đến Lẩu cua đồng Hồng Ngự.
+P9 ∧ M3 ∧ X3 ∧ G2 ∧ T4 ∧ K3 ∧ V6 → Q97.
+98.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Hồng Ngự với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí chợ/khu ẩm thực thì bạn nên đến Bún chả cá Hồng Ngự.
+P9 ∧ M1 ∧ X2 ∧ G1 ∧ T1 ∧ K1 ∧ V8 → Q98.
+99.	Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Hồng Ngự với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian quán bình dân, vị trí lề đường thì bạn nên đến Cơm tấm Hồng Ngự.
+P9 ∧ M5 ∧ X2 ∧ G1 ∧ T6 ∧ K1 ∧ V1 → Q99.
+100.	Nếu bạn muốn món đặc sản địa phương, đi nhóm bạn, ở Hồng Ngự với mức giá cao, vào buổi tối (18h - 22h), không gian sân vườn thiên nhiên, vị trí bờ sông thì bạn nên đến Cá trê nướng mắm gừng Hồng Ngự.
+P9 ∧ M1 ∧ X3 ∧ G3 ∧ T4 ∧ K5 ∧ V3 → Q100.
+101.	Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Mỹ Tho với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bún bò Huế Mỹ Tho.
+P1 ∧ M5 ∧ X2 ∧ G1 ∧ T1 ∧ K1 ∧ V6 → Q101.
+102.	Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Mỹ Tho với giá rẻ, vào buổi trưa (10h - 14h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Cơm gà xối mỡ 279 Mỹ Tho.
+P1 ∧ M5 ∧ X1 ∧ G1 ∧ T2 ∧ K1 ∧ V6 → Q102.
+103.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Mỹ Tho với giá trung bình, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí bờ sông thì bạn nên đến Quán nhậu Đảo Ngọc Mỹ Tho.
+P1 ∧ M3 ∧ X2 ∧ G3 ∧ T4 ∧ K4 ∧ V3 → Q103.
+104.	Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Mỹ Tho với giá rẻ, vào buổi tối (18h - 22h), không gian đường phố, vị trí lề đường thì bạn nên đến Kem xôi dừa Mỹ Tho.
+P1 ∧ M4 ∧ X1 ∧ G3 ∧ T4 ∧ K6 ∧ V1 → Q104.
+105.	Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Mỹ Tho với giá trung bình, vào buổi chiều (14h - 17h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bánh canh cua Mỹ Tho.
+P1 ∧ M1 ∧ X2 ∧ G2 ∧ T3 ∧ K1 ∧ V6 → Q105.
+106.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Mỹ Tho với giá trung bình, vào buổi tối (18h - 22h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Lẩu thái Tomyum Mỹ Tho.
+P1 ∧ M3 ∧ X2 ∧ G3 ∧ T4 ∧ K2 ∧ V6 → Q106.
+107.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Mỹ Tho với giá trung bình, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Quán nướng BBQ Mỹ Tho.
+P1 ∧ M3 ∧ X2 ∧ G3 ∧ T4 ∧ K4 ∧ V1 → Q107.
+108.	Nếu bạn muốn ăn vặt - giải khát, đi theo gia đình, ở Mỹ Tho với giá rẻ, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Chè Thái Mỹ Tho.
+P1 ∧ M4 ∧ X1 ∧ G2 ∧ T4 ∧ K1 ∧ V6 → Q108.
+109.	Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Mỹ Tho với giá rẻ, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong hẻm thì bạn nên đến Bánh ướt lòng gà Mỹ Tho.
+P1 ∧ M4 ∧ X1 ∧ G1 ∧ T1 ∧ K1 ∧ V2 → Q109.
+110.	Nếu bạn muốn ăn hải sản, đi nhóm bạn, ở Mỹ Tho với giá rẻ, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Quán ốc Hương Biển Mỹ Tho.
+P1 ∧ M2 ∧ X1 ∧ G3 ∧ T4 ∧ K4 ∧ V1 → Q110.
+111.	Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Gò Công với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí chợ/khu ẩm thực thì bạn nên đến Bún mắm Gò Công.
+P2 ∧ M1 ∧ X2 ∧ G2 ∧ T1 ∧ K1 ∧ V8 → Q111.
+112.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Gò Công với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Hủ tiếu mực Gò Công.
+P2 ∧ M1 ∧ X2 ∧ G1 ∧ T1 ∧ K1 ∧ V6 → Q112.
+113.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Gò Công với mức giá cao, vào buổi tối (18h - 22h), không gian nhậu ồn ào náo nhiệt, vị trí ven đồng/nông thôn thì bạn nên đến Lẩu cá bớp Gò Công.
+P2 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K3 ∧ V9 → Q113.
+114.	Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Gò Công với giá rẻ, vào buổi khuya (22h - 6h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Quán ốc Đêm Gò Công.
+P2 ∧ M4 ∧ X1 ∧ G3 ∧ T5 ∧ K4 ∧ V1 → Q114.
+115.	Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Gò Công với giá rẻ, thời gian cả ngày (mở cửa cả ngày), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Trà sữa Mixue Gò Công.
+P2 ∧ M4 ∧ X1 ∧ G3 ∧ T6 ∧ K2 ∧ V6 → Q115.
+116.	Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Gò Công với giá rẻ, vào buổi chiều (14h - 17h), không gian quán bình dân, vị trí trong hẻm thì bạn nên đến Bánh bèo mặn Gò Công.
+P2 ∧ M4 ∧ X1 ∧ G1 ∧ T3 ∧ K1 ∧ V2 → Q116.
+117.	Nếu bạn muốn ăn cơm - phở - bún, tiếp khách sang trọng, ở Gò Công với giá trung bình, vào buổi trưa (10h - 14h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Cơm niêu Hương Đồng Gò Công.
+P2 ∧ M5 ∧ X2 ∧ G4 ∧ T2 ∧ K2 ∧ V6 → Q117.
+118.	Nếu bạn muốn món chay, đi theo gia đình, ở Gò Công với giá rẻ, thời gian cả ngày (mở cửa cả ngày), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Quán chay An Lạc Gò Công.
+P2 ∧ M6 ∧ X1 ∧ G2 ∧ T6 ∧ K1 ∧ V6 → Q118.
+119.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Gò Công với mức giá cao, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Bò nướng lu Gò Công.
+P2 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K4 ∧ V1 → Q119.
+120.	Nếu bạn muốn ăn hải sản, đi nhóm bạn, ở Gò Công với giá trung bình, vào buổi tối (18h - 22h), không gian sân vườn thiên nhiên, vị trí bờ sông thì bạn nên đến Hải sản bình dân Biển Tân Thành.
+P2 ∧ M2 ∧ X2 ∧ G3 ∧ T4 ∧ K5 ∧ V3 → Q120.
+121.	Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Cai Lậy - Cái Bè với giá trung bình, vào buổi sáng (6h - 11h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Phở bò Phú Lộc Cai Lậy.
+P3 ∧ M5 ∧ X2 ∧ G1 ∧ T1 ∧ K2 ∧ V6 → Q121.
+122.	Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Cai Lậy - Cái Bè với giá trung bình, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bánh xèo miền Tây Cái Bè.
+P3 ∧ M1 ∧ X2 ∧ G2 ∧ T4 ∧ K1 ∧ V6 → Q122.
+123.	Nếu bạn muốn món chay, đi theo gia đình, ở Cai Lậy - Cái Bè với giá trung bình, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Lẩu nấm chay Cai Lậy.
+P3 ∧ M6 ∧ X2 ∧ G2 ∧ T4 ∧ K1 ∧ V6 → Q123.
+124.	Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Cai Lậy - Cái Bè với giá trung bình, vào buổi khuya (22h - 6h), không gian nhà hàng cao cấp, vị trí bờ sông thì bạn nên đến Quán ốc đêm Cái Bè.
+P3 ∧ M4 ∧ X2 ∧ G3 ∧ T5 ∧ K4 ∧ V3 → Q124.
+125.	Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Cai Lậy - Cái Bè với giá rẻ, vào buổi chiều (14h - 17h), không gian đường phố, vị trí chợ/khu ẩm thực thì bạn nên đến Bánh lọt xào Cai Lậy.
+P3 ∧ M4 ∧ X1 ∧ G1 ∧ T3 ∧ K6 ∧ V8 → Q125.
+126.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Cai Lậy - Cái Bè với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí lề đường thì bạn nên đến Gà nướng muối ớt Cai Lậy.
+P3 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K1 ∧ V1 → Q126.
+127.	Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Cai Lậy - Cái Bè với giá rẻ, vào buổi sáng (6h - 11h), không gian đường phố, vị trí bờ sông thì bạn nên đến Chè bà ba Cái Bè.
+P3 ∧ M4 ∧ X1 ∧ G1 ∧ T1 ∧ K6 ∧ V3 → Q127.
+128.	Nếu bạn muốn ăn hải sản, đi nhóm bạn, ở Cai Lậy - Cái Bè với mức giá cao, vào buổi tối (18h - 22h), không gian sân vườn thiên nhiên, vị trí bờ sông thì bạn nên đến Hải sản tươi sống Cái Bè.
+P3 ∧ M2 ∧ X3 ∧ G3 ∧ T4 ∧ K5 ∧ V3 → Q128.
+129.	Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Cai Lậy - Cái Bè với giá rẻ, vào buổi khuya (22h - 6h), không gian đường phố, vị trí lề đường thì bạn nên đến Cơm tấm đêm Cai Lậy.
+P3 ∧ M5 ∧ X1 ∧ G1 ∧ T5 ∧ K6 ∧ V1 → Q129.
+130.	Nếu bạn muốn ăn lẩu - nướng, đi theo gia đình, ở Cai Lậy - Cái Bè với giá trung bình, vào buổi tối (18h - 22h), không gian nhậu ồn ào náo nhiệt, vị trí trong tòa nhà thì bạn nên đến Lẩu cua đồng Cái Bè.
+P3 ∧ M3 ∧ X2 ∧ G2 ∧ T4 ∧ K3 ∧ V6 → Q130.
+131.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Cai Lậy - Cái Bè với giá rẻ, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bún riêu Cai Lậy.
+P3 ∧ M1 ∧ X1 ∧ G1 ∧ T1 ∧ K1 ∧ V6 → Q131.
+132.	Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Cai Lậy - Cái Bè với giá rẻ, vào buổi tối (18h - 22h), không gian đường phố, vị trí lề đường thì bạn nên đến Quán sinh tố Cái Bè.
+P3 ∧ M4 ∧ X1 ∧ G1 ∧ T4 ∧ K6 ∧ V1 → Q132.
+133.	Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Cai Lậy - Cái Bè với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bò né Cai Lậy.
+P3 ∧ M5 ∧ X2 ∧ G2 ∧ T1 ∧ K1 ∧ V6 → Q133.
+134.	Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Cai Lậy - Cái Bè với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Mì cay Seoul Cái Bè.
+P3 ∧ M4 ∧ X2 ∧ G3 ∧ T6 ∧ K2 ∧ V6 → Q134.
+135.	Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Cai Lậy - Cái Bè với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Bún đậu mắm tôm Cai Lậy.
+P3 ∧ M4 ∧ X2 ∧ G3 ∧ T6 ∧ K2 ∧ V6 → Q135.
+136.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Châu Thành - Chợ Gạo - Tân Phước với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí sân vườn thì bạn nên đến Lẩu bò Năm Ngọc Châu Thành.
+P4 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K1 ∧ V7 → Q136.
+137.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Châu Thành - Chợ Gạo - Tân Phước với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Hủ tiếu Nam Vang Chợ Gạo.
+P4 ∧ M1 ∧ X2 ∧ G1 ∧ T1 ∧ K1 ∧ V6 → Q137.
+138.	Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Châu Thành - Chợ Gạo - Tân Phước với giá rẻ, vào buổi chiều (14h - 17h), không gian đường phố, vị trí lề đường thì bạn nên đến Gỏi cuốn Châu Thành.
+P4 ∧ M4 ∧ X1 ∧ G1 ∧ T3 ∧ K6 ∧ V1 → Q138.
+139.	Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Châu Thành - Chợ Gạo - Tân Phước với giá trung bình, vào buổi tối (18h - 22h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Cháo ếch Singapore Tân Phước.
+P4 ∧ M5 ∧ X2 ∧ G2 ∧ T4 ∧ K2 ∧ V6 → Q139.
+140.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Châu Thành - Chợ Gạo - Tân Phước với giá rẻ, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí chợ/khu ẩm thực thì bạn nên đến Bánh canh bột xắt Chợ Gạo.
+P4 ∧ M1 ∧ X1 ∧ G1 ∧ T1 ∧ K1 ∧ V8 → Q140.
+141.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Châu Thành - Chợ Gạo - Tân Phước với giá trung bình, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Quán nhậu Lũy Bán Bích Châu Thành.
+P4 ∧ M3 ∧ X2 ∧ G3 ∧ T4 ∧ K4 ∧ V1 → Q141.
+142.	Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Châu Thành - Chợ Gạo - Tân Phước với giá rẻ, vào buổi chiều (14h - 17h), không gian đường phố, vị trí lề đường thì bạn nên đến Nước mía sầu riêng Chợ Gạo.
+P4 ∧ M4 ∧ X1 ∧ G1 ∧ T3 ∧ K6 ∧ V1 → Q142.
+143.	Nếu bạn muốn ăn hải sản, đi nhóm bạn, ở Châu Thành - Chợ Gạo - Tân Phước với mức giá cao, vào buổi tối (18h - 22h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Lẩu thái hải sản Tân Phước.
+P4 ∧ M2 ∧ X3 ∧ G3 ∧ T4 ∧ K2 ∧ V6 → Q143.
+144.	Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Châu Thành - Chợ Gạo - Tân Phước với giá trung bình, vào buổi trưa (10h - 14h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Cơm phần 68 Châu Thành.
+P4 ∧ M5 ∧ X2 ∧ G2 ∧ T2 ∧ K1 ∧ V6 → Q144.
+145.	Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Châu Thành - Chợ Gạo - Tân Phước với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Phở Chợ Gạo.
+P4 ∧ M5 ∧ X2 ∧ G1 ∧ T1 ∧ K1 ∧ V6 → Q145.
+146.	Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Châu Thành - Chợ Gạo - Tân Phước với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bún măng vịt Châu Thành.
+P4 ∧ M1 ∧ X2 ∧ G2 ∧ T1 ∧ K1 ∧ V6 → Q146.
+147.	Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Châu Thành - Chợ Gạo - Tân Phước với giá rẻ, vào buổi sáng (6h - 11h), không gian đường phố, vị trí lề đường thì bạn nên đến Bánh mì heo quay Chợ Gạo.
+P4 ∧ M4 ∧ X1 ∧ G1 ∧ T1 ∧ K6 ∧ V1 → Q147.
+148.	Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Châu Thành - Chợ Gạo - Tân Phước với giá rẻ, vào buổi chiều (14h - 17h), không gian đường phố, vị trí lề đường thì bạn nên đến Kem chuối Tân Phước.
+P4 ∧ M4 ∧ X1 ∧ G1 ∧ T3 ∧ K6 ∧ V1 → Q148.
+149.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Châu Thành - Chợ Gạo - Tân Phước với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí sân vườn thì bạn nên đến Lẩu cá kèo Châu Thành.
+P4 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K1 ∧ V7 → Q149.
+150.	Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Châu Thành - Chợ Gạo - Tân Phước với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Mì Quảng Chợ Gạo.
+P4 ∧ M5 ∧ X2 ∧ G1 ∧ T1 ∧ K1 ∧ V6 → Q150.
+151.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Cao Lãnh với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bún bò cay Cao Lãnh.
+P5 ∧ M1 ∧ X2 ∧ G1 ∧ T1 ∧ K1 ∧ V6 → Q151.
+152.	Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Cao Lãnh với giá trung bình, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Ốc đảo Cao Lãnh.
+P5 ∧ M4 ∧ X2 ∧ G3 ∧ T4 ∧ K4 ∧ V1 → Q152.
+153.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Cao Lãnh với mức giá cao, vào buổi tối (18h - 22h), không gian nhậu ồn ào náo nhiệt, vị trí trong tòa nhà thì bạn nên đến Lẩu gà ớt hiểm Cao Lãnh.
+P5 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K3 ∧ V6 → Q153.
+154.	Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Cao Lãnh với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bánh canh cá lóc Cao Lãnh.
+P5 ∧ M1 ∧ X2 ∧ G2 ∧ T1 ∧ K1 ∧ V6 → Q154.
+155.	Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Cao Lãnh với giá trung bình, vào buổi trưa (10h - 14h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Cơm thố Cao Lãnh.
+P5 ∧ M5 ∧ X2 ∧ G2 ∧ T2 ∧ K2 ∧ V6 → Q155.
+156.	Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Cao Lãnh với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Bún đậu Cao Lãnh.
+P5 ∧ M4 ∧ X2 ∧ G3 ∧ T6 ∧ K2 ∧ V6 → Q156.
+157.	Nếu bạn muốn món chay, đi theo gia đình, ở Cao Lãnh với giá rẻ, vào buổi trưa (10h - 14h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Quán chay Thiện Tâm Cao Lãnh.
+P5 ∧ M6 ∧ X1 ∧ G2 ∧ T2 ∧ K1 ∧ V6 → Q157.
+158.	Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Cao Lãnh với mức giá cao, thời gian cả ngày (mở cửa cả ngày), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Sushi Cao Lãnh.
+P5 ∧ M5 ∧ X3 ∧ G2 ∧ T6 ∧ K2 ∧ V6 → Q158.
+159.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Cao Lãnh với giá trung bình, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí lề đường thì bạn nên đến Lẩu bò nghĩa trang Cao Lãnh.
+P5 ∧ M3 ∧ X2 ∧ G3 ∧ T4 ∧ K1 ∧ V1 → Q159.
+160.	Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Cao Lãnh với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bánh hỏi mặt võng Cao Lãnh.
+P5 ∧ M1 ∧ X2 ∧ G2 ∧ T1 ∧ K1 ∧ V6 → Q160.
+161.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Sa Đéc với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Lẩu trâu Sa Đéc.
+P6 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K1 ∧ V6 → Q161.
+162.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Sa Đéc với giá rẻ, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Hủ tiếu khô Sa Đéc.
+P6 ∧ M1 ∧ X1 ∧ G1 ∧ T1 ∧ K1 ∧ V6 → Q162.
+163.	Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Sa Đéc với giá trung bình, vào buổi chiều (14h - 17h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bánh canh cua Sa Đéc.
+P6 ∧ M1 ∧ X2 ∧ G2 ∧ T3 ∧ K1 ∧ V6 → Q163.
+164.	Nếu bạn muốn ăn cơm - phở - bún, đi nhóm bạn, ở Sa Đéc với giá rẻ, vào buổi khuya (22h - 6h), không gian đường phố, vị trí lề đường thì bạn nên đến Cơm tấm đêm Sa Đéc.
+P6 ∧ M5 ∧ X1 ∧ G3 ∧ T5 ∧ K6 ∧ V1 → Q164.
+165.	Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Sa Đéc với giá trung bình, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí bờ sông thì bạn nên đến Quán ốc ven sông Sa Đéc.
+P6 ∧ M4 ∧ X2 ∧ G3 ∧ T4 ∧ K4 ∧ V3 → Q165.
+166.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Sa Đéc với mức giá cao, vào buổi tối (18h - 22h), không gian sân vườn thiên nhiên, vị trí khu du lịch thì bạn nên đến Gà nướng lu Sa Đéc.
+P6 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K5 ∧ V10 → Q166.
+167.	Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Sa Đéc với giá rẻ, vào buổi tối (18h - 22h), không gian đường phố, vị trí chợ/khu ẩm thực thì bạn nên đến Chè chuối nướng Sa Đéc.
+P6 ∧ M4 ∧ X1 ∧ G1 ∧ T4 ∧ K6 ∧ V8 → Q167.
+168.	Nếu bạn muốn món chay, đi theo gia đình, ở Sa Đéc với giá trung bình, vào buổi tối (18h - 22h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Lẩu nấm Sa Đéc.
+P6 ∧ M6 ∧ X2 ∧ G2 ∧ T4 ∧ K2 ∧ V6 → Q168.
+169.	Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Sa Đéc với giá trung bình, vào buổi trưa (10h - 14h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bún chả Sa Đéc.
+P6 ∧ M5 ∧ X2 ∧ G1 ∧ T2 ∧ K1 ∧ V6 → Q169.
+170.	Nếu bạn muốn ăn hải sản, đi nhóm bạn, ở Sa Đéc với mức giá cao, vào buổi tối (18h - 22h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Hải sản tươi Sa Đéc.
+P6 ∧ M2 ∧ X3 ∧ G3 ∧ T4 ∧ K2 ∧ V6 → Q170.
+171.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Lai Vung - Lấp Vò với mức giá cao, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Quán dê núi Lấp Vò.
+P7 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K4 ∧ V1 → Q171.
+172.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Lai Vung - Lấp Vò với giá rẻ, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí chợ/khu ẩm thực thì bạn nên đến Bún riêu Lai Vung.
+P7 ∧ M1 ∧ X1 ∧ G1 ∧ T1 ∧ K1 ∧ V8 → Q172.
+173.	Nếu bạn muốn ăn cơm - phở - bún, tiếp khách sang trọng, ở Lai Vung - Lấp Vò với giá trung bình, vào buổi trưa (10h - 14h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Cơm niêu Lấp Vò.
+P7 ∧ M5 ∧ X2 ∧ G4 ∧ T2 ∧ K2 ∧ V6 → Q173.
+174.	Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Lai Vung - Lấp Vò với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bò né Lai Vung.
+P7 ∧ M5 ∧ X2 ∧ G2 ∧ T1 ∧ K1 ∧ V6 → Q174.
+175.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Lai Vung - Lấp Vò với giá trung bình, vào buổi tối (18h - 22h), không gian sân vườn thiên nhiên, vị trí sân vườn thì bạn nên đến Quán nhậu sân vườn Lấp Vò.
+P7 ∧ M3 ∧ X2 ∧ G3 ∧ T4 ∧ K5 ∧ V7 → Q175.
+176.	Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Lai Vung - Lấp Vò với giá rẻ, vào buổi khuya (22h - 6h), không gian đường phố, vị trí lề đường thì bạn nên đến Cháo trắng hột vịt muối Lai Vung.
+P7 ∧ M4 ∧ X1 ∧ G1 ∧ T5 ∧ K6 ∧ V1 → Q176.
+177.	Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Lai Vung - Lấp Vò với giá trung bình, vào buổi khuya (22h - 6h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Ốc đêm Lấp Vò.
+P7 ∧ M4 ∧ X2 ∧ G3 ∧ T5 ∧ K4 ∧ V1 → Q177.
+178.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Lai Vung - Lấp Vò với giá rẻ, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong hẻm thì bạn nên đến Bánh canh bột lọc Lai Vung.
+P7 ∧ M1 ∧ X1 ∧ G1 ∧ T1 ∧ K1 ∧ V2 → Q178.
+179.	Nếu bạn muốn ăn lẩu - nướng, đi theo gia đình, ở Lai Vung - Lấp Vò với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Lẩu cá thác lác Lấp Vò.
+P7 ∧ M3 ∧ X3 ∧ G2 ∧ T4 ∧ K1 ∧ V6 → Q179.
+180.	Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Lai Vung - Lấp Vò với giá rẻ, vào buổi tối (18h - 22h), không gian đường phố, vị trí lề đường thì bạn nên đến Trà chanh chém gió Lai Vung.
+P7 ∧ M4 ∧ X1 ∧ G3 ∧ T4 ∧ K6 ∧ V1 → Q180.
+181.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Tháp Mười - Tam Nông với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí chợ/khu ẩm thực thì bạn nên đến Bún nước lèo Tháp Mười.
+P8 ∧ M1 ∧ X2 ∧ G1 ∧ T1 ∧ K1 ∧ V8 → Q181.
+182.	Nếu bạn muốn ăn hải sản, đi nhóm bạn, ở Tháp Mười - Tam Nông với mức giá cao, vào buổi tối (18h - 22h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Lẩu cua biển Tháp Mười.
+P8 ∧ M2 ∧ X3 ∧ G3 ∧ T4 ∧ K2 ∧ V6 → Q182.
+183.	Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Tháp Mười - Tam Nông với giá rẻ, vào buổi trưa (10h - 14h), không gian quán bình dân, vị trí lề đường thì bạn nên đến Cơm bình dân Tam Nông.
+P8 ∧ M5 ∧ X1 ∧ G1 ∧ T2 ∧ K1 ∧ V1 → Q183.
+184.	Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Tháp Mười - Tam Nông với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Cháo lươn Tháp Mười.
+P8 ∧ M1 ∧ X2 ∧ G2 ∧ T6 ∧ K1 ∧ V6 → Q184.
+185.	Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Tháp Mười - Tam Nông với giá rẻ, thời gian cả ngày (mở cửa cả ngày), không gian đường phố, vị trí lề đường thì bạn nên đến Ốc luộc Tam Nông.
+P8 ∧ M4 ∧ X1 ∧ G3 ∧ T6 ∧ K6 ∧ V1 → Q185.
+186.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Tháp Mười - Tam Nông với mức giá cao, vào buổi tối (18h - 22h), không gian gia đình, vị trí ven đồng/nông thôn thì bạn nên đến Lẩu gà lá giang Tháp Mười.
+P8 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K2 ∧ V9 → Q186.
+187.	Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Tháp Mười - Tam Nông với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian gia đình, vị trí sân vườn thì bạn nên đến Bánh xèo miền Tây Tam Nông.
+P8 ∧ M1 ∧ X2 ∧ G2 ∧ T6 ∧ K2 ∧ V7 → Q187.
+188.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Tháp Mười - Tam Nông với giá trung bình, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí lề đường thì bạn nên đến Quán nhậu bờ kè Tháp Mười.
+P8 ∧ M3 ∧ X2 ∧ G3 ∧ T4 ∧ K1 ∧ V1 → Q188.
+189.	Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Tháp Mười - Tam Nông với giá rẻ, thời gian cả ngày (mở cửa cả ngày), không gian nhậu ồn ào náo nhiệt, vị trí lề đường thì bạn nên đến Sinh tố hoa quả Tam Nông.
+P8 ∧ M4 ∧ X1 ∧ G1 ∧ T6 ∧ K3 ∧ V1 → Q189.
+190.	Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Tháp Mười - Tam Nông với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong hẻm thì bạn nên đến Phở bò Tháp Mười.
+P8 ∧ M5 ∧ X2 ∧ G1 ∧ T1 ∧ K1 ∧ V2 → Q190.
+191.	Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Hồng Ngự với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí bờ hồ/ao sen thì bạn nên đến Hủ tiếu Nam Vang Hồng Ngự.
+P9 ∧ M1 ∧ X2 ∧ G1 ∧ T1 ∧ K1 ∧ V4 → Q191.
+192.	Nếu bạn muốn ăn lẩu - nướng, đi theo gia đình, ở Hồng Ngự với mức giá cao, vào buổi tối (18h - 22h), không gian gia đình, vị trí bờ hồ/ao sen thì bạn nên đến Lẩu cá bớp Hồng Ngự.
+P9 ∧ M3 ∧ X3 ∧ G2 ∧ T4 ∧ K2 ∧ V4 → Q192.
+193.	Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Hồng Ngự với giá trung bình, vào buổi trưa (10h - 14h), không gian quán bình dân, vị trí bờ hồ/ao sen thì bạn nên đến Cơm gà Hồng Ngự.
+P9 ∧ M5 ∧ X2 ∧ G1 ∧ T2 ∧ K1 ∧ V4 → Q193.
+194.	Nếu bạn muốn món chay, đi một mình, ở Hồng Ngự với giá rẻ, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bánh xèo chay Hồng Ngự.
+P9 ∧ M6 ∧ X1 ∧ G1 ∧ T4 ∧ K1 ∧ V6 → Q194.
+195.	Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Hồng Ngự với giá trung bình, vào buổi khuya (22h - 6h), không gian nhà hàng cao cấp, vị trí bờ sông thì bạn nên đến Ốc đêm Hồng Ngự.
+P9 ∧ M4 ∧ X2 ∧ G3 ∧ T5 ∧ K4 ∧ V3 → Q195.
+196.	Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Hồng Ngự với giá rẻ, vào buổi tối (18h - 22h), không gian đường phố, vị trí chợ/khu ẩm thực thì bạn nên đến Chè thập cẩm Hồng Ngự.
+P9 ∧ M4 ∧ X1 ∧ G1 ∧ T4 ∧ K6 ∧ V8 → Q196.
+197.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Hồng Ngự với mức giá cao, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí trong tòa nhà thì bạn nên đến Nướng BBQ Hồng Ngự.
+P9 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K4 ∧ V6 → Q197.
+198.	Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Hồng Ngự với giá rẻ, vào buổi khuya (22h - 6h), không gian đường phố, vị trí lề đường thì bạn nên đến Cháo trắng lá dứa Hồng Ngự.
+P9 ∧ M4 ∧ X1 ∧ G1 ∧ T5 ∧ K6 ∧ V1 → Q198.
+199.	Nếu bạn muốn ăn hải sản, đi nhóm bạn, ở Hồng Ngự với giá trung bình, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Hải sản bình dân Hồng Ngự.
+P9 ∧ M2 ∧ X2 ∧ G3 ∧ T4 ∧ K1 ∧ V6 → Q199.
+200.	Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Hồng Ngự với mức giá cao, vào buổi tối (18h - 22h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Lẩu Thái tôm Hồng Ngự.
+P9 ∧ M3 ∧ X3 ∧ G3 ∧ T4 ∧ K2 ∧ V6 → Q200.
+

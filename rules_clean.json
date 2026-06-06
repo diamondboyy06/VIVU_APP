@@ -1,0 +1,260 @@
+{
+    "P": [
+        {
+            "id": "P1",
+            "name": "Mỹ Tho",
+            "desc": "Thành phố trung tâm tỉnh Tiền Giang"
+        },
+        {
+            "id": "P2",
+            "name": "Gò Công",
+            "desc": "Huyện ven biển Tiền Giang"
+        },
+        {
+            "id": "P3",
+            "name": "Cai Lậy - Cái Bè",
+            "desc": "Vùng miệt vườn, chợ nổi"
+        },
+        {
+            "id": "P4",
+            "name": "Châu Thành - Chợ Gạo - Tân Phước",
+            "desc": "Các huyện nông thôn Tiền Giang"
+        },
+        {
+            "id": "P5",
+            "name": "Cao Lãnh",
+            "desc": "Thành phố trung tâm tỉnh Đồng Tháp"
+        },
+        {
+            "id": "P6",
+            "name": "Sa Đéc",
+            "desc": "Thành phố hoa, làng bột"
+        },
+        {
+            "id": "P7",
+            "name": "Lai Vung - Lấp Vò",
+            "desc": "Vùng nem, đặc sản Đồng Tháp"
+        },
+        {
+            "id": "P8",
+            "name": "Tháp Mười - Tam Nông",
+            "desc": "Vùng Đồng Tháp Mười, sinh thái"
+        },
+        {
+            "id": "P9",
+            "name": "Hồng Ngự",
+            "desc": "Vùng biên giới, sông nước"
+        }
+    ],
+    "M": [
+        {
+            "id": "M1",
+            "name": "Món đặc sản địa phương",
+            "desc": "Hủ tiếu, bánh xèo, bún, bánh canh..."
+        },
+        {
+            "id": "M2",
+            "name": "Hải sản",
+            "desc": "Các món từ hải sản tươi sống"
+        },
+        {
+            "id": "M3",
+            "name": "Lẩu - Nướng",
+            "desc": "Lẩu các loại, bò nướng, gà nướng..."
+        },
+        {
+            "id": "M4",
+            "name": "Ăn vặt - Giải khát",
+            "desc": "Chè, bánh, ốc, trà sữa, sinh tố..."
+        },
+        {
+            "id": "M5",
+            "name": "Cơm - Phở - Bún",
+            "desc": "Các món cơm, phở, bún thông dụng"
+        },
+        {
+            "id": "M6",
+            "name": "Món chay",
+            "desc": "Các món ăn chay, thanh đạm"
+        }
+    ],
+    "X": [
+        {
+            "id": "X1",
+            "name": "Rẻ",
+            "desc": "Dưới 50.000đ/người"
+        },
+        {
+            "id": "X2",
+            "name": "Trung bình",
+            "desc": "50.000đ - 150.000đ/người"
+        },
+        {
+            "id": "X3",
+            "name": "Cao",
+            "desc": "150.000đ - 300.000đ/người"
+        },
+        {
+            "id": "X4",
+            "name": "Sang trọng",
+            "desc": "Trên 300.000đ/người"
+        }
+    ],
+    "G": [
+        {
+            "id": "G1",
+            "name": "Cá nhân / Một mình",
+            "desc": "Phù hợp đi ăn một mình"
+        },
+        {
+            "id": "G2",
+            "name": "Gia đình",
+            "desc": "Phù hợp cho gia đình, trẻ em"
+        },
+        {
+            "id": "G3",
+            "name": "Bạn bè / Nhóm",
+            "desc": "Phù hợp đi nhóm, tụ tập"
+        },
+        {
+            "id": "G4",
+            "name": "Đoàn / Du lịch",
+            "desc": "Phù hợp đoàn đông, khách du lịch"
+        }
+    ],
+    "T": [
+        {
+            "id": "T1",
+            "name": "Sáng",
+            "desc": "6h - 11h"
+        },
+        {
+            "id": "T2",
+            "name": "Trưa",
+            "desc": "11h - 14h"
+        },
+        {
+            "id": "T3",
+            "name": "Chiều",
+            "desc": "14h - 18h"
+        },
+        {
+            "id": "T4",
+            "name": "Tối",
+            "desc": "18h - 22h"
+        },
+        {
+            "id": "T5",
+            "name": "Khuya",
+            "desc": "22h - 6h sáng hôm sau"
+        },
+        {
+            "id": "T6",
+            "name": "Cả ngày",
+            "desc": "Mở cửa cả ngày"
+        }
+    ],
+    "K": [
+        {
+            "id": "K1",
+            "name": "Bình dân",
+            "desc": "Quán ăn bình dân, vỉa hè"
+        },
+        {
+            "id": "K2",
+            "name": "Gia đình",
+            "desc": "Phù hợp gia đình, không gian ấm cúng"
+        },
+        {
+            "id": "K3",
+            "name": "Lãng mạn",
+            "desc": "Không gian đẹp, phù hợp hẹn hò"
+        },
+        {
+            "id": "K4",
+            "name": "Sang trọng",
+            "desc": "Nhà hàng cao cấp, dịch vụ tốt"
+        },
+        {
+            "id": "K5",
+            "name": "Sân vườn",
+            "desc": "Không gian thoáng mát, thiên nhiên"
+        },
+        {
+            "id": "K6",
+            "name": "Đường phố",
+            "desc": "Quán vỉa hè, street food"
+        }
+    ],
+    "V": [
+        {
+            "id": "V1",
+            "name": "Lề đường",
+            "desc": "Quán nằm trên lề đường, vỉa hè"
+        },
+        {
+            "id": "V2",
+            "name": "Trong hẻm",
+            "desc": "Quán nằm trong hẻm, ngõ nhỏ"
+        },
+        {
+            "id": "V3",
+            "name": "Bờ sông",
+            "desc": "Quán ven sông, view sông nước"
+        },
+        {
+            "id": "V4",
+            "name": "Bờ hồ/Ao sen",
+            "desc": "Quán bên hồ, ao sen, đầm sen"
+        },
+        {
+            "id": "V5",
+            "name": "Sân thượng",
+            "desc": "Quán trên sân thượng, rooftop"
+        },
+        {
+            "id": "V6",
+            "name": "Trong tòa nhà",
+            "desc": "Quán trong nhà hàng, tòa nhà"
+        },
+        {
+            "id": "V7",
+            "name": "Sân vườn",
+            "desc": "Quán có sân vườn rộng rãi"
+        },
+        {
+            "id": "V8",
+            "name": "Chợ/Khu ẩm thực",
+            "desc": "Quán trong chợ, khu ẩm thực"
+        },
+        {
+            "id": "V9",
+            "name": "Ven đồng/Nông thôn",
+            "desc": "Quán ven đồng ruộng, vùng quê"
+        },
+        {
+            "id": "V10",
+            "name": "Khu du lịch",
+            "desc": "Quán trong khu du lịch sinh thái"
+        }
+    ],
+    "Q": [],
+    "RULES": [
+        {
+            "rule": "(P ∧ M ∧ X ∧ G ∧ T ∧ K ∧ V) → Q",
+            "desc": "NẾU (Khu vực ∧ Loại món ∧ Mức giá ∧ Đối tượng ∧ Thời gian ∧ Không gian ∧ Vị trí) THÌ Địa điểm"
+        },
+        {
+            "rule": "(P1 ∧ M1 ∧ X2 ∧ G1 ∧ T1 ∧ K1 ∧ V2) → Q1",
+            "desc": "Hủ tiếu Mỹ Tho Thúy Đại"
+        },
+        {
+            "rule": "(P5 ∧ M3 ∧ X3 ∧ G2 ∧ T4 ∧ K2 ∧ V7) → Q57",
+            "desc": "Bò Tơ 5 Sánh Cao Lãnh"
+        },
+        {
+            "rule": "(P6 ∧ M6 ∧ X1 ∧ G1 ∧ T6 ∧ K1 ∧ V1) → Q71",
+            "desc": "Hủ tiếu chay Kiến An Cung"
+        }
+    ]
+}

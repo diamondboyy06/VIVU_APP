@@ -1,0 +1,2866 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{vietnam}
+\usepackage[top=2cm, bottom=2cm, left=3cm, right=2cm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{image/}}
+\usepackage{indentfirst}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{color}
+\usepackage{hyperref}
+\usepackage{tikz} 
+\usepackage{float} 
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usetikzlibrary{calc}
+
+% Cấu hình hiển thị code
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{frame=tb,
+  language=Python,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  basicstyle={\small\ttfamily},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{mauve},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3
+}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\centering}{CHƯƠNG \thechapter}{10pt}{\Large\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
+
+\onehalfspacing
+
+\begin{document}
+
+% --- TRANG BÌA ---
+\begin{titlepage}
+\newgeometry{left=2cm, right=2cm, top=2cm, bottom=2cm}
+\begin{tikzpicture}[remember picture, overlay]
+    \draw[line width = 2pt, color=blue] ($(current page.north west) + (2.0cm,-2.0cm)$) rectangle ($(current page.south east) + (-2.0cm,2.0cm)$);
+    \draw[line width = 1pt, color=blue] ($(current page.north west) + (2.15cm,-2.15cm)$) rectangle ($(current page.south east) + (-2.15cm,2.15cm)$);
+\end{tikzpicture}
+\begin{center}
+    {\large TRƯỜNG ĐẠI HỌC ĐỒNG THÁP} \\
+    \vspace{0.2cm}
+    {\large \textbf{KHOA CÔNG NGHỆ - KỸ THUẬT}} \\
+    \vspace{1.5cm}
+    \includegraphics[width=4cm]{logo} \\
+    \vspace{1.0cm}
+    {\Large BÁO CÁO BÀI TẬP LỚN MÔN HỌC} \\
+    \vspace{0.3cm}
+    {\Large \textbf{NHẬP MÔN TRÍ TUỆ NHÂN TẠO}} \\
+    \vspace{1.5cm}
+    {\large Đề tài} \\
+    \vspace{0.5cm}
+    {\huge \textbf{XÂY DỰNG HỆ CHUYÊN GIA TƯ VẤN ĐỊA ĐIỂM ĂN UỐNG TẠI ĐỒNG THÁP}} \\
+    \vspace{3cm}
+    
+    \begin{tabular}{l}
+        \large \textbf{Họ Tên: Lê Tuấn Kiệt} \\
+        \large \textbf{MSSV: 0024417193} \\
+        \large \textbf{Lớp: ĐHCNTT24B-IT} \\
+    \end{tabular}
+    
+    \vfill
+    {\large \textbf{GVHD: ThS. Lê Minh Thư}} \\
+    \vspace{1.5cm}
+    {\large Đồng Tháp, năm 2026}
+\end{center}
+\restoregeometry
+\end{titlepage}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\listoffigures
+\newpage
+\pagenumbering{arabic}
+
+\chapter{TỔNG QUAN}
+\section{Giới thiệu về đề tài}
+Tiền Giang và Đồng Tháp, hai mảnh đất trù phú của vùng đồng bằng sông Cửu Long, từ lâu đã nổi tiếng với bề dày văn hóa và bản đồ ẩm thực vô cùng phong phú. Việc sáp nhập hai tỉnh này để tạo thành một tỉnh "Đồng Tháp mới" không chỉ mở ra không gian phát triển rộng lớn về mặt kinh tế - xã hội mà còn tạo nên sự giao thoa ẩm thực đặc sắc. Giờ đây, trên cùng một địa bàn hành chính, thực khách có thể thưởng thức sự kết hợp hài hòa giữa đặc sản miệt vườn Tiền Giang như Hủ tiếu Mỹ Tho, hải sản Gò Công với những hương vị đậm đà xứ sen hồng Đồng Tháp như Lẩu mắm Cao Lãnh, hủ tiếu Sa Đéc hay nem Lai Vung.
+
+Tuy nhiên, chính sự đa dạng và phong phú này lại đặt ra một thách thức không nhỏ. Số lượng quán ăn, nhà hàng và các món đặc sản trải dài trên một diện tích rộng lớn khiến không gian trạng thái tìm kiếm trở nên khổng lồ. Người dân địa phương và đặc biệt là khách du lịch thường xuyên gặp khó khăn trong việc lựa chọn địa điểm ăn uống phù hợp với nhu cầu cá nhân. Các yếu tố như vị trí địa lý, khẩu vị, túi tiền, không gian hay thời gian trong ngày tạo thành một bài toán tổ hợp phức tạp mà việc tìm kiếm thủ công hay qua các công cụ truyền thống chưa thể giải quyết triệt để và mang tính cá nhân hóa cao.
+
+Nhằm giải quyết vấn đề trên, nhóm chúng em quyết định chọn đề tài "Xây dựng hệ chuyên gia tư vấn địa điểm đi ăn ở Đồng Tháp mới". Bằng cách ứng dụng lý thuyết nền tảng của Trí tuệ nhân tạo, cụ thể là các kỹ thuật thu nhận tri thức chuyên gia và cơ chế suy diễn logic, hệ thống được thiết kế để hoạt động như một "chuyên gia ẩm thực" ảo. Thông qua việc tiếp nhận các yêu cầu đầu vào, máy suy diễn sẽ xử lý và đối khớp với các tập luật trong cơ sở tri thức để đưa ra những gợi ý địa điểm ăn uống chính xác, phù hợp và nhanh chóng nhất. Đề tài không chỉ mang ý nghĩa thực tiễn trong việc áp dụng hiệu quả lý thuyết môn học Nhập môn Trí tuệ nhân tạo, mà còn góp phần quảng bá, thúc đẩy sự phát triển mạnh mẽ của ngành du lịch ẩm thực tại địa phương trong bối cảnh mới.
+
+\section{Nội dung thực hiện}
+Nhóm sẽ tiến hành xây dựng hệ chuyên gia tư vấn các địa điểm đi ăn được lập trình bằng ngôn ngữ Python trên công cụ Pycharm. Gồm các nội dung như sau:
+\begin{itemize}
+    \item Tìm kiếm thông tin về những địa điểm đi ăn tại tỉnh Đồng Tháp.
+    \item Xây dựng tập luật và sự kiện.
+    \item Lập trình giao diện và bộ máy suy diễn.
+\end{itemize}
+
+\section{Dự kiến kết quả đạt được}
+Một phần mềm hoàn chỉnh có khả năng hoạt động như nhân viên tư vấn - đưa ra lời khuyên chính xác dựa trên các truy vấn đầu vào.
+
+\chapter{XÂY DỰNG HỆ CHUYÊN GIA}
+\section{Giới thiệu tổng quan về hệ chuyên gia}
+Một hệ chuyên gia kiểu mẫu gồm bảy thành phần cơ bản như sau:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{hinh21} 
+    \caption{Sơ đồ cấu trúc hệ chuyên gia}
+\end{figure}
+\begin{itemize}
+    \item \textbf{Cơ sở tri thức:} Gồm các phần tử (hay đơn vị) tri thức, thông thường được gọi là luật (rule), được tổ chức như một cơ sở dữ liệu.
+    \item \textbf{Máy suy diễn:} Công cụ (chương trình, hay bộ xử lý) tạo ra sự suy luận bằng cách quyết định xem những luật nào sẽ làm thỏa mãn các sự kiện, các đối tượng,... chọn ưu tiên các luật thỏa mãn, thực hiện các luật có tính ưu tiên cao nhất.
+    \item \textbf{Lịch công việc:} Danh sách các luật ưu tiên do máy suy diễn tạo ra thỏa mãn các sự kiện, các đối tượng có mặt trong bộ nhớ làm việc.
+    \item \textbf{Bộ nhớ làm việc:} Cơ sở dữ liệu toàn cục chứa các sự kiện phục vụ cho các luật.
+    \item \textbf{Khả năng giải thích:} Giải nghĩa cách lập luận của hệ thống cho người sử dụng.
+    \item \textbf{Khả năng thu nhận tri thức:} Cho phép người sử dụng bổ sung các tri thức vào hệ thống một cách tự động thay vì tiếp nhận tri thức bằng cách mã hoá tri thức một cách tường minh. Khả năng thu nhận tri thức là yếu tố mặc nhiên của nhiều hệ chuyên gia.
+    \item \textbf{Giao diện người sử dụng:} Là nơi người sử dụng và hệ chuyên gia trao đổi với nhau.
+\end{itemize}
+Cơ sở tri thức còn được gọi là bộ nhớ sản xuất trong hệ chuyên gia. Trong một cơ sở tri thức, người ta thường phân biệt hai loại tri thức là tri thức phán đoán và tri thức thực hành.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{hinh22} 
+    \caption{Sơ đồ cấu trúc cơ bản của một Hệ chuyên gia}
+\end{figure}
+\begin{itemize}
+    \item \textbf{Tri thức phán đoán:} Mô tả các tình huống đã được thiết lập hoặc sẽ được thiết lập.
+    \item \textbf{Tri thức thực hành:} Thể hiện những hậu quả rút ra hay những thao tác cần phải hoàn thiện khi một tình huống đã được thiết lập hoặc sẽ được thiết lập trong lĩnh vực đang xét. Các tri thức thực hành thường được thể hiện bởi các biểu thức dễ hiểu và dễ triển khai thao tác đối với người sử dụng.
+\end{itemize}
+$\rightarrow$ Từ việc phân biệt hai loại tri thức, người ta nói máy suy diễn là công cụ triển khai các cơ chế (hay kỹ thuật) tổng quát để tổ hợp các tri thức phán đoán và các tri thức thực hành.
+
+\section{Thu thập tri thức chuyên gia}
+Tri thức chuyên gia của hệ thống được thu thập bằng cách tổng hợp danh sách địa điểm ăn uống và chuẩn hóa theo các thuộc tính: khu vực, loại món, mức giá, đối tượng phù hợp, thời gian phục vụ, không gian và vị trí. Dữ liệu được mã hóa thành các ký hiệu (P, M, X, G, T, K, V) và liên kết với mã địa điểm Q để hình thành tập luật suy diễn. Dưới đây là danh sách 200 địa điểm tiêu biểu:
+
+\begin{itemize}
+    \item \textbf{Hủ tiếu Mỹ Tho Thúy Đại:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q1}
+        \caption{Hủ tiếu Mỹ Tho Thúy Đại}
+    \end{figure}
+    Mỹ Tho, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa sáng, không gian bình dân, vị trí trong hẻm. Địa chỉ: 256 Ấp Bắc, Phường 5, TP. Mỹ Tho.
+
+    \item \textbf{Chợ đêm Mỹ Tho:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q2}
+        \caption{Chợ đêm Mỹ Tho}
+    \end{figure}
+    Mỹ Tho, Ăn vặt - Giải khát, mức giá rẻ, phù hợp bạn bè / nhóm, mở cửa khuya, không gian đường phố, vị trí chợ/khu ẩm thực. Địa chỉ: Đường 30/4, Phường 1, TP. Mỹ Tho.
+
+    \item \textbf{Cơm tấm Cầu Ngã Ba Mỹ Tho:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q3}
+        \caption{Cơm tấm Cầu Ngã Ba Mỹ Tho}
+    \end{figure}
+    Mỹ Tho, Cơm - Phở - Bún, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa trưa, không gian bình dân, vị trí lề đường. Địa chỉ: 71 Ấp Bắc, Phường 10, TP. Mỹ Tho.
+
+    \item \textbf{Quán Bún gỏi dà Mỹ Tho:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q4}
+        \caption{Quán Bún gỏi dà Mỹ Tho}
+    \end{figure}
+    Mỹ Tho, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa sáng, không gian bình dân, vị trí trong hẻm. Địa chỉ: 85 Lê Đại Hành, Phường 1, TP. Mỹ Tho.
+
+    \item \textbf{Lẩu bò Năm Toàn:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q5}
+        \caption{Lẩu bò Năm Toàn}
+    \end{figure}
+    Mỹ Tho, Lẩu - Nướng, mức giá cao, phù hợp gia đình, mở cửa tối, không gian gia đình, vị trí sân vườn. Địa chỉ: 54 Nguyễn Trãi, Phường 7, TP. Mỹ Tho.
+
+    \item \textbf{Nhà hàng Sông Tiền:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q6}
+        \caption{Nhà hàng Sông Tiền}
+    \end{figure}
+    Mỹ Tho, Cơm - Phở - Bún, mức giá sang trọng, phù hợp gia đình, mở cửa cả ngày, không gian sang trọng, vị trí bờ sông. Địa chỉ: Lãnh Binh Cẩn, Phường 1, TP. Mỹ Tho.
+
+    \item \textbf{Bánh xèo 46 Mỹ Tho:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q7}
+        \caption{Bánh xèo 46 Mỹ Tho}
+    \end{figure}
+    Mỹ Tho, Món đặc sản địa phương, mức giá trung bình, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí sân vườn. Địa chỉ: 46 Nam Kỳ Khởi Nghĩa, Phường 4, TP. Mỹ Tho.
+
+    \item \textbf{Chè bưởi Mỹ Tho:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q8}
+        \caption{Chè bưởi Mỹ Tho}
+    \end{figure}
+    Mỹ Tho, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa chiều, không gian đường phố, vị trí lề đường. Địa chỉ: Khu vực Giếng Nước, Phường 4, TP. Mỹ Tho.
+
+    \item \textbf{Hải sản Hoàng Phố:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q9}
+        \caption{Hải sản Hoàng Phố}
+    \end{figure}
+    Mỹ Tho, Hải sản, mức giá cao, phù hợp bạn bè / nhóm, mở cửa cả ngày, không gian sân vườn, vị trí chợ/khu ẩm thực. Địa chỉ: 123 Tết Mậu Thân, Phường 4, TP. Mỹ Tho.
+
+    \item \textbf{Bò nướng ngói Thảo Yến:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q10}
+        \caption{Bò nướng ngói Thảo Yến}
+    \end{figure}
+    Mỹ Tho, Lẩu - Nướng, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: 21 Tết Mậu Thân, Phường 4, TP. Mỹ Tho.
+
+    \item \textbf{Hủ tiếu Sa tế Hương (Chú 5):}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q11}
+        \caption{Hủ tiếu Sa tế Hương (Chú 5)}
+    \end{figure}
+    Mỹ Tho, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa sáng, không gian bình dân, vị trí lề đường. Địa chỉ: 236 Nam Kỳ Khởi Nghĩa, Phường 1, TP. Mỹ Tho.
+
+    \item \textbf{Quán Ốc 28 Mỹ Tho:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q12}
+        \caption{Quán Ốc 28 Mỹ Tho}
+    \end{figure}
+    Mỹ Tho, Hải sản, mức giá ăn vặt - giải khát, phù hợp trung bình, mở cửa cả ngày, không gian bình dân, vị trí lề đường. Địa chỉ: 28 Lê Thị Hồng Gấm, Phường 6, TP. Mỹ Tho.
+
+    \item \textbf{Lẩu dê 222 Mỹ Tho:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q13}
+        \caption{Lẩu dê 222 Mỹ Tho}
+    \end{figure}
+    Mỹ Tho, Lẩu - Nướng, mức giá cao, phù hợp gia đình, mở cửa tối, không gian gia đình, vị trí sân vườn. Địa chỉ: 222 Nguyễn Thị Thập, Phường 6, TP. Mỹ Tho.
+
+    \item \textbf{Bánh mì Chín Cùi:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q14}
+        \caption{Bánh mì Chín Cùi}
+    \end{figure}
+    Mỹ Tho, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian đường phố, vị trí lề đường. Địa chỉ: Góc Lê Lợi, Phường 1, TP. Mỹ Tho.
+
+    \item \textbf{Quán ăn sân vườn Làng Việt:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q15}
+        \caption{Quán ăn sân vườn Làng Việt}
+    \end{figure}
+    Mỹ Tho, Cơm - Phở - Bún, mức giá cao, phù hợp gia đình, mở cửa cả ngày, không gian sân vườn, vị trí chợ/khu ẩm thực. Địa chỉ: Đường Lý Thường Kiệt, Phường 5, TP. Mỹ Tho.
+
+    \item \textbf{Hải sản Biển Tân Thành:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q16}
+        \caption{Hải sản Biển Tân Thành}
+    \end{figure}
+    Gò Công, Hải sản, mức giá cao, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Khu du lịch Biển Tân Thành, Gò Công Đông.
+
+    \item \textbf{Bánh giá Chợ Giồng:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q17}
+        \caption{Bánh giá Chợ Giồng}
+    \end{figure}
+    Gò Công, Món đặc sản địa phương, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa sáng, không gian đường phố, vị trí chợ/khu ẩm thực. Địa chỉ: Khu vực Chợ Vĩnh Bình, Gò Công Tây.
+
+    \item \textbf{Quán nhậu Phố Biển:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q18}
+        \caption{Quán nhậu Phố Biển}
+    \end{figure}
+    Gò Công, Hải sản, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Đường Trương Định, TX Gò Công.
+
+    \item \textbf{Bún thịt mắm tôm chà Gò Công:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q19}
+        \caption{Bún thịt mắm tôm chà Gò Công}
+    \end{figure}
+    Gò Công, Món đặc sản địa phương, mức giá trung bình, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí sân vườn. Địa chỉ: Đường Nguyễn Trãi, Phường 2, TX Gò Công.
+
+    \item \textbf{Bún suông Gò Công:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q20}
+        \caption{Bún suông Gò Công}
+    \end{figure}
+    Gò Công, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa sáng, không gian bình dân, vị trí lề đường. Địa chỉ: Đường Võ Duy Linh, Phường 1, TX Gò Công.
+
+    \item \textbf{Quán Bò Tơ Gò Công:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q21}
+        \caption{Quán Bò Tơ Gò Công}
+    \end{figure}
+    Gò Công, Lẩu - Nướng, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí sân vườn. Địa chỉ: Đường Đồng Khởi, Phường 4, TX Gò Công.
+
+    \item \textbf{Lẩu gà lá giang Gò Công:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q22}
+        \caption{Lẩu gà lá giang Gò Công}
+    \end{figure}
+    Gò Công, Lẩu - Nướng, mức giá cao, phù hợp gia đình, mở cửa tối, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Quốc lộ 50, Bình Xuân, TX Gò Công.
+
+    \item \textbf{Bánh xèo tôm nhảy Gò Công:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q23}
+        \caption{Bánh xèo tôm nhảy Gò Công}
+    \end{figure}
+    Gò Công, Món đặc sản địa phương, mức giá trung bình, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí sân vườn. Địa chỉ: Đường Hai Bà Trưng, TX Gò Công.
+
+    \item \textbf{Chè nếp than Gò Công:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q24}
+        \caption{Chè nếp than Gò Công}
+    \end{figure}
+    Gò Công, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa chiều, không gian đường phố, vị trí lề đường. Địa chỉ: Chợ Gò Công, Phường 1, TX Gò Công.
+
+    \item \textbf{Cơm tấm đêm Gò Công:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q25}
+        \caption{Cơm tấm đêm Gò Công}
+    \end{figure}
+    Gò Công, Cơm - Phở - Bún, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa khuya, không gian đường phố, vị trí lề đường. Địa chỉ: Góc đường Nguyễn Trọng Dân, TX Gò Công.
+
+    \item \textbf{Mekong Rest Stop Cái Bè:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q26}
+        \caption{Mekong Rest Stop Cái Bè}
+    \end{figure}
+    Cai Lậy - Cái Bè, Món đặc sản địa phương, mức giá cơm - phở - bún, phù hợp sang trọng, mở cửa cả ngày, không gian bình dân, vị trí lề đường. Địa chỉ: Quốc lộ 1A, An Thái Trung, Cái Bè.
+
+    \item \textbf{Lẩu Dê Cai Lậy:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q27}
+        \caption{Lẩu Dê Cai Lậy}
+    \end{figure}
+    Cai Lậy - Cái Bè, Lẩu - Nướng, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí sân vườn. Địa chỉ: Khu 4, Thị xã Cai Lậy.
+
+    \item \textbf{Bún riêu cua ốc Cai Lậy:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q28}
+        \caption{Bún riêu cua ốc Cai Lậy}
+    \end{figure}
+    Cai Lậy - Cái Bè, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa sáng, không gian bình dân, vị trí trong hẻm. Địa chỉ: Đường 30/4, Phường 1, TX Cai Lậy.
+
+    \item \textbf{Quán Cây Bưởi Cai Lậy:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q29}
+        \caption{Quán Cây Bưởi Cai Lậy}
+    \end{figure}
+    Cai Lậy - Cái Bè, Món đặc sản địa phương, mức giá cao, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí sân vườn. Địa chỉ: Quốc lộ 1A, Phường 2, TX Cai Lậy.
+
+    \item \textbf{Lẩu mắm Cái Bè:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q30}
+        \caption{Lẩu mắm Cái Bè}
+    \end{figure}
+    Cai Lậy - Cái Bè, Món đặc sản địa phương, mức giá cao, phù hợp gia đình, mở cửa tối, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Đường dọc Bờ Kè sông Tiền, Cái Bè.
+
+    \item \textbf{Ẩm thực thuyền Chợ Nổi Cái Bè:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q31}
+        \caption{Ẩm thực thuyền Chợ Nổi Cái Bè}
+    \end{figure}
+    Cai Lậy - Cái Bè, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa sáng, không gian đường phố, vị trí bờ sông. Địa chỉ: Khu vực ngã ba sông Chợ Nổi Cái Bè.
+
+    \item \textbf{Nhà hàng Xẻo Mây Cái Bè:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q32}
+        \caption{Nhà hàng Xẻo Mây Cái Bè}
+    \end{figure}
+    Cai Lậy - Cái Bè, Cơm - Phở - Bún, mức giá cao, phù hợp gia đình, mở cửa cả ngày, không gian sang trọng, vị trí khu du lịch. Địa chỉ: Ấp Hòa Phúc, xã Hòa Khánh, Cái Bè.
+
+    \item \textbf{Bánh tráng nướng Cái Bè:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q33}
+        \caption{Bánh tráng nướng Cái Bè}
+    \end{figure}
+    Cai Lậy - Cái Bè, Ăn vặt - Giải khát, mức giá rẻ, phù hợp bạn bè / nhóm, mở cửa tối, không gian đường phố, vị trí lề đường. Địa chỉ: Khu vực bờ kè Cái Bè.
+
+    \item \textbf{Bánh canh giò heo Cai Lậy:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q34}
+        \caption{Bánh canh giò heo Cai Lậy}
+    \end{figure}
+    Cai Lậy - Cái Bè, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian bình dân, vị trí trong hẻm. Địa chỉ: Chợ Cai Lậy, Phường 1, TX Cai Lậy.
+
+    \item \textbf{Quán Ốc Đêm Cai Lậy:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q35}
+        \caption{Quán Ốc Đêm Cai Lậy}
+    \end{figure}
+    Cai Lậy - Cái Bè, Ăn vặt - Giải khát, mức giá trung bình, phù hợp bạn bè / nhóm, mở cửa khuya, không gian bình dân, vị trí lề đường. Địa chỉ: Khu 3, Phường 5, TX Cai Lậy.
+
+    \item \textbf{Lẩu bò Ba Lợi Cai Lậy:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q36}
+        \caption{Lẩu bò Ba Lợi Cai Lậy}
+    \end{figure}
+    Cai Lậy - Cái Bè, Lẩu - Nướng, mức giá cao, phù hợp gia đình, mở cửa tối, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Đường Trương Vĩnh Ký, Phường 1, Cai Lậy.
+
+    \item \textbf{Cơm niêu Cái Bè:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q37}
+        \caption{Cơm niêu Cái Bè}
+    \end{figure}
+    Cai Lậy - Cái Bè, Cơm - Phở - Bún, mức giá cao, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí sân vườn. Địa chỉ: Quốc lộ 1A, ngã ba An Hữu, Cái Bè.
+
+    \item \textbf{Hủ tiếu mực Cai Lậy:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q38}
+        \caption{Hủ tiếu mực Cai Lậy}
+    \end{figure}
+    Cai Lậy - Cái Bè, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa sáng, không gian bình dân, vị trí lề đường. Địa chỉ: Đường Nguyễn Huệ, Phường 1, Cai Lậy.
+
+    \item \textbf{Cháo vịt Cai Lậy:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q39}
+        \caption{Cháo vịt Cai Lậy}
+    \end{figure}
+    Cai Lậy - Cái Bè, Cơm - Phở - Bún, mức giá trung bình, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí sân vườn. Địa chỉ: Ngã tư Huyện Đội, Cai Lậy.
+
+    \item \textbf{Quán ăn sinh thái Cái Bè:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q40}
+        \caption{Quán ăn sinh thái Cái Bè}
+    \end{figure}
+    Cai Lậy - Cái Bè, Cơm - Phở - Bún, mức giá sang trọng, phù hợp bạn bè / nhóm, mở cửa cả ngày, không gian sang trọng, vị trí khu du lịch. Địa chỉ: Làng cổ Đông Hòa Hiệp, Cái Bè.
+
+    \item \textbf{Bún thịt nướng Châu Thành:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q41}
+        \caption{Bún thịt nướng Châu Thành}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa sáng, không gian bình dân, vị trí lề đường. Địa chỉ: Vòng xoay ngã 3 Trung Lương, Châu Thành.
+
+    \item \textbf{Quán chay Châu Thành:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q42}
+        \caption{Quán chay Châu Thành}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Món chay, mức giá trung bình, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Quốc lộ 1A, Tân Lý Tây, Châu Thành.
+
+    \item \textbf{Lẩu cá lóc Chợ Gạo:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q43}
+        \caption{Lẩu cá lóc Chợ Gạo}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Lẩu - Nướng, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí chợ/khu ẩm thực. Địa chỉ: Thị trấn Chợ Gạo, huyện Chợ Gạo.
+
+    \item \textbf{Gà hầm sả Chợ Gạo:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q44}
+        \caption{Gà hầm sả Chợ Gạo}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Cơm - Phở - Bún, mức giá cao, phù hợp gia đình, mở cửa sáng, không gian gia đình, vị trí chợ/khu ẩm thực. Địa chỉ: Tỉnh lộ 879, Xuân Đông, Chợ Gạo.
+
+    \item \textbf{Bánh bèo Chợ Gạo:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q45}
+        \caption{Bánh bèo Chợ Gạo}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa sáng, không gian đường phố, vị trí chợ/khu ẩm thực. Địa chỉ: Khu vực chợ Chợ Gạo.
+
+    \item \textbf{Quán Khóm Tân Phước:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q46}
+        \caption{Quán Khóm Tân Phước}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Món đặc sản địa phương, mức giá cao, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Thị trấn Mỹ Phước, huyện Tân Phước.
+
+    \item \textbf{Cơm chay Tân Phước:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q47}
+        \caption{Cơm chay Tân Phước}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Món chay, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian đường phố, vị trí lề đường. Địa chỉ: Đường vào Thiền viện Trúc Lâm Chánh Giác.
+
+    \item \textbf{Cá lăng nấu ngót Chợ Gạo:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q48}
+        \caption{Cá lăng nấu ngót Chợ Gạo}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Cơm - Phở - Bún, mức giá cao, phù hợp gia đình, mở cửa sáng, không gian gia đình, vị trí chợ/khu ẩm thực. Địa chỉ: Quán ven kênh Chợ Gạo.
+
+    \item \textbf{Quán nướng ngói Châu Thành:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q49}
+        \caption{Quán nướng ngói Châu Thành}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Lẩu - Nướng, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí sân vườn. Địa chỉ: Tân Hương, huyện Châu Thành.
+
+    \item \textbf{Đặc sản rắn Tân Phước:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q50}
+        \caption{Đặc sản rắn Tân Phước}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Món đặc sản địa phương, mức giá cao, phù hợp bạn bè / nhóm, mở cửa cả ngày, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Khu vực Đồng Tháp Mười, Tân Phước.
+
+    \item \textbf{Lẩu mắm Tám Lợi Cao Lãnh:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q51}
+        \caption{Lẩu mắm Tám Lợi Cao Lãnh}
+    \end{figure}
+    Cao Lãnh, Món đặc sản địa phương, mức giá cao, phù hợp gia đình, mở cửa tối, không gian gia đình, vị trí sân vườn. Địa chỉ: 54 Tôn Đức Thắng, Phường 1, TP. Cao Lãnh.
+
+    \item \textbf{Chợ đêm Cao Lãnh:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q52}
+        \caption{Chợ đêm Cao Lãnh}
+    \end{figure}
+    Cao Lãnh, Ăn vặt - Giải khát, mức giá rẻ, phù hợp bạn bè / nhóm, mở cửa khuya, không gian đường phố, vị trí chợ/khu ẩm thực. Địa chỉ: Đường Phạm Hữu Lầu, Phường 4, TP. Cao Lãnh.
+
+    \item \textbf{Nhà hàng sinh thái Xẻo Quýt:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q53}
+        \caption{Nhà hàng sinh thái Xẻo Quýt}
+    \end{figure}
+    Cao Lãnh, Món đặc sản địa phương, mức giá sang trọng, phù hợp đoàn / du lịch, mở cửa cả ngày, không gian sang trọng, vị trí khu du lịch. Địa chỉ: Khu di tích Xẻo Quýt, Mỹ Hiệp, Cao Lãnh.
+
+    \item \textbf{Ẩm thực Gáo Giồng:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q54}
+        \caption{Ẩm thực Gáo Giồng}
+    \end{figure}
+    Cao Lãnh, Món đặc sản địa phương, mức giá cao, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí khu du lịch. Địa chỉ: Khu du lịch sinh thái Gáo Giồng, Cao Lãnh.
+
+    \item \textbf{Cơm gà Tiên Tiên Cao Lãnh:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q55}
+        \caption{Cơm gà Tiên Tiên Cao Lãnh}
+    \end{figure}
+    Cao Lãnh, Cơm - Phở - Bún, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa trưa, không gian bình dân, vị trí trong hẻm. Địa chỉ: 225 Ngô Thì Nhậm, Phường 1, TP. Cao Lãnh.
+
+    \item \textbf{Quán ốc 123 Cao Lãnh:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q56}
+        \caption{Quán ốc 123 Cao Lãnh}
+    \end{figure}
+    Cao Lãnh, Ăn vặt - Giải khát, mức giá trung bình, phù hợp bạn bè / nhóm, mở cửa cả ngày, không gian bình dân, vị trí lề đường. Địa chỉ: Đường Lý Thường Kiệt, TP. Cao Lãnh.
+
+    \item \textbf{Bò Tơ 5 Sánh Cao Lãnh:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q57}
+        \caption{Bò Tơ 5 Sánh Cao Lãnh}
+    \end{figure}
+    Cao Lãnh, Lẩu - Nướng, mức giá cao, phù hợp gia đình, mở cửa tối, không gian gia đình, vị trí sân vườn. Địa chỉ: 145 Nguyễn Huệ, Phường 2, TP. Cao Lãnh.
+
+    \item \textbf{Hủ tiếu Nam Vang Thành Đạt:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q58}
+        \caption{Hủ tiếu Nam Vang Thành Đạt}
+    \end{figure}
+    Cao Lãnh, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa sáng, không gian bình dân, vị trí trong hẻm. Địa chỉ: Đường Nguyễn Thái Học, TP. Cao Lãnh.
+
+    \item \textbf{Bánh xèo Hồng Ngọc:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q59}
+        \caption{Bánh xèo Hồng Ngọc}
+    \end{figure}
+    Cao Lãnh, Món đặc sản địa phương, mức giá trung bình, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí bờ hồ/ao sen. Địa chỉ: Đường Tôn Đức Thắng, Phường 1, TP. Cao Lãnh.
+
+    \item \textbf{Quán Làng Nướng Cao Lãnh:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q60}
+        \caption{Quán Làng Nướng Cao Lãnh}
+    \end{figure}
+    Cao Lãnh, Lẩu - Nướng, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian sân vườn, vị trí chợ/khu ẩm thực. Địa chỉ: Đường Nguyễn Đình Chiểu, TP. Cao Lãnh.
+
+    \item \textbf{Lẩu cua đồng Cao Lãnh:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q61}
+        \caption{Lẩu cua đồng Cao Lãnh}
+    \end{figure}
+    Cao Lãnh, Lẩu - Nướng, mức giá cao, phù hợp gia đình, mở cửa tối, không gian gia đình, vị trí sân vườn. Địa chỉ: Đường Phù Đổng, Phường Mỹ Phú, TP. Cao Lãnh.
+
+    \item \textbf{Quán chay Hoa Sen Cao Lãnh:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q62}
+        \caption{Quán chay Hoa Sen Cao Lãnh}
+    \end{figure}
+    Cao Lãnh, Món chay, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian lãng mạn, vị trí bờ hồ/ao sen. Địa chỉ: Đường Đốc Binh Kiều, Phường 2, TP. Cao Lãnh.
+
+    \item \textbf{Chuột đồng nướng quay lu Cao Lãnh:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q63}
+        \caption{Chuột đồng nướng quay lu Cao Lãnh}
+    \end{figure}
+    Cao Lãnh, Món đặc sản địa phương, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí sân vườn. Địa chỉ: Khu vực ngoại ô Phường 6, TP. Cao Lãnh.
+
+    \item \textbf{Trà sữa Phúc Long Cao Lãnh:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q64}
+        \caption{Trà sữa Phúc Long Cao Lãnh}
+    \end{figure}
+    Cao Lãnh, Ăn vặt - Giải khát, mức giá rẻ, phù hợp bạn bè / nhóm, mở cửa chiều, không gian sân vườn, vị trí chợ/khu ẩm thực. Địa chỉ: Vincom Plaza, Đường 30/4, TP. Cao Lãnh.
+
+    \item \textbf{Bánh cống Cô Thu:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q65}
+        \caption{Bánh cống Cô Thu}
+    \end{figure}
+    Cao Lãnh, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian đường phố, vị trí lề đường. Địa chỉ: Cổng công viên Văn Miếu, TP. Cao Lãnh.
+
+    \item \textbf{Hủ tiếu Bà Sẩm:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q66}
+        \caption{Hủ tiếu Bà Sẩm}
+    \end{figure}
+    Sa Đéc, Món đặc sản địa phương, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa sáng, không gian đường phố, vị trí lề đường. Địa chỉ: 188 Trần Hưng Đạo, Phường 1, TP. Sa Đéc.
+
+    \item \textbf{Khu ẩm thực Làng Bột Sa Đéc:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q67}
+        \caption{Khu ẩm thực Làng Bột Sa Đéc}
+    \end{figure}
+    Sa Đéc, Món đặc sản địa phương, mức giá trung bình, phù hợp gia đình, mở cửa cả ngày, không gian sân vườn, vị trí chợ/khu ẩm thực. Địa chỉ: Khóm 2, Phường 2, TP. Sa Đéc.
+
+    \item \textbf{Cafe Làng Hoa Sa Đéc:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q68}
+        \caption{Cafe Làng Hoa Sa Đéc}
+    \end{figure}
+    Sa Đéc, Ăn vặt - Giải khát, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian sân vườn, vị trí chợ/khu ẩm thực. Địa chỉ: Đường Hoa Sa Đéc, Tân Quy Đông, TP. Sa Đéc.
+
+    \item \textbf{Quán ăn Rừng Hoa:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q69}
+        \caption{Quán ăn Rừng Hoa}
+    \end{figure}
+    Sa Đéc, Cơm - Phở - Bún, mức giá cao, phù hợp gia đình, mở cửa cả ngày, không gian lãng mạn, vị trí sân vườn. Địa chỉ: Tỉnh lộ 848, Tân Quy Đông, TP. Sa Đéc.
+
+    \item \textbf{Bánh tằm bì Sa Đéc:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q70}
+        \caption{Bánh tằm bì Sa Đéc}
+    \end{figure}
+    Sa Đéc, Món đặc sản địa phương, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian đường phố, vị trí lề đường. Địa chỉ: Chợ Thực phẩm Sa Đéc, TP. Sa Đéc.
+
+    \item \textbf{Hủ tiếu chay Kiến An Cung:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q71}
+        \caption{Hủ tiếu chay Kiến An Cung}
+    \end{figure}
+    Sa Đéc, Món chay, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa sáng, không gian đường phố, vị trí lề đường. Địa chỉ: Gần chùa Kiến An Cung, Phường 2, TP. Sa Đéc.
+
+    \item \textbf{Quán Ốc Phương Sa Đéc:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q72}
+        \caption{Quán Ốc Phương Sa Đéc}
+    \end{figure}
+    Sa Đéc, Ăn vặt - Giải khát, mức giá trung bình, phù hợp bạn bè / nhóm, mở cửa cả ngày, không gian bình dân, vị trí lề đường. Địa chỉ: Bờ kè sông Sa Đéc, Phường 3, TP. Sa Đéc.
+
+    \item \textbf{Bánh xèo dì Dân Sa Đéc:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q73}
+        \caption{Bánh xèo dì Dân Sa Đéc}
+    \end{figure}
+    Sa Đéc, Món đặc sản địa phương, mức giá trung bình, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí sân vườn. Địa chỉ: Đường Nguyễn Sinh Sắc, Phường 2, TP. Sa Đéc.
+
+    \item \textbf{Chè đậu đỏ Sa Đéc:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q74}
+        \caption{Chè đậu đỏ Sa Đéc}
+    \end{figure}
+    Sa Đéc, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa chiều, không gian đường phố, vị trí lề đường. Địa chỉ: Đường Hùng Vương, Phường 1, TP. Sa Đéc.
+
+    \item \textbf{Cơm gà xối mỡ Hải Yến:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q75}
+        \caption{Cơm gà xối mỡ Hải Yến}
+    \end{figure}
+    Sa Đéc, Cơm - Phở - Bún, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa trưa, không gian bình dân, vị trí lề đường. Địa chỉ: Đường Lý Thường Kiệt, Phường 1, TP. Sa Đéc.
+
+    \item \textbf{Lò nem Giáo Thơ Lai Vung:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q76}
+        \caption{Lò nem Giáo Thơ Lai Vung}
+    \end{figure}
+    Lai Vung - Lấp Vò, Món đặc sản địa phương, mức giá trung bình, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Quốc lộ 80, xã Tân Thành, huyện Lai Vung.
+
+    \item \textbf{Lò nem Út Thẳng Lai Vung:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q77}
+        \caption{Lò nem Út Thẳng Lai Vung}
+    \end{figure}
+    Lai Vung - Lấp Vò, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian bình dân, vị trí lề đường. Địa chỉ: Quốc lộ 80, Long Hậu, huyện Lai Vung.
+
+    \item \textbf{Cá lóc nướng trui Lai Vung:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q78}
+        \caption{Cá lóc nướng trui Lai Vung}
+    \end{figure}
+    Lai Vung - Lấp Vò, Món đặc sản địa phương, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Quán ven sông Hậu, xã Tân Dương, Lai Vung.
+
+    \item \textbf{Quán ăn đồng quê Lai Vung:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q79}
+        \caption{Quán ăn đồng quê Lai Vung}
+    \end{figure}
+    Lai Vung - Lấp Vò, Cơm - Phở - Bún, mức giá cao, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí sân vườn. Địa chỉ: Ngã ba rạch Nha Mân, Lai Vung.
+
+    \item \textbf{Lẩu bò Lấp Vò:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q80}
+        \caption{Lẩu bò Lấp Vò}
+    \end{figure}
+    Lai Vung - Lấp Vò, Lẩu - Nướng, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Thị trấn Lấp Vò, huyện Lấp Vò.
+
+    \item \textbf{Gà nướng đất sét Lấp Vò:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q81}
+        \caption{Gà nướng đất sét Lấp Vò}
+    \end{figure}
+    Lai Vung - Lấp Vò, Món đặc sản địa phương, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí sân vườn. Địa chỉ: Quán lá ven Quốc lộ 80, Lấp Vò.
+
+    \item \textbf{Bún cá Lấp Vò:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q82}
+        \caption{Bún cá Lấp Vò}
+    \end{figure}
+    Lai Vung - Lấp Vò, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa sáng, không gian bình dân, vị trí trong hẻm. Địa chỉ: Khu vực chợ Lấp Vò.
+
+    \item \textbf{Bánh xèo Lai Vung:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q83}
+        \caption{Bánh xèo Lai Vung}
+    \end{figure}
+    Lai Vung - Lấp Vò, Món đặc sản địa phương, mức giá trung bình, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí sân vườn. Địa chỉ: Thị trấn Lai Vung, huyện Lai Vung.
+
+    \item \textbf{Cháo cá lóc Lấp Vò:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q84}
+        \caption{Cháo cá lóc Lấp Vò}
+    \end{figure}
+    Lai Vung - Lấp Vò, Món đặc sản địa phương, mức giá cao, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Đường Vàm Cống, huyện Lấp Vò.
+
+    \item \textbf{Trạm dừng chân Lai Vung:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q85}
+        \caption{Trạm dừng chân Lai Vung}
+    \end{figure}
+    Lai Vung - Lấp Vò, Cơm - Phở - Bún, mức giá trung bình, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí sân vườn. Địa chỉ: Trạm dừng chân Quốc lộ 80, Lai Vung.
+
+    \item \textbf{Khu ẩm thực Đồng Sen Tháp Mười:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q86}
+        \caption{Khu ẩm thực Đồng Sen Tháp Mười}
+    \end{figure}
+    Tháp Mười - Tam Nông, Món đặc sản địa phương, mức giá cao, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí bờ hồ/ao sen. Địa chỉ: Xã Mỹ Hòa, huyện Tháp Mười.
+
+    \item \textbf{Nhà hàng sinh thái Đồng Sen:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q87}
+        \caption{Nhà hàng sinh thái Đồng Sen}
+    \end{figure}
+    Tháp Mười - Tam Nông, Cơm - Phở - Bún, mức giá cao, phù hợp gia đình, mở cửa cả ngày, không gian sang trọng, vị trí bờ hồ/ao sen. Địa chỉ: Khu du lịch Đồng Sen Tháp Mười.
+
+    \item \textbf{Canh chua cá lóc Tháp Mười:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q88}
+        \caption{Canh chua cá lóc Tháp Mười}
+    \end{figure}
+    Tháp Mười - Tam Nông, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian bình dân, vị trí trong hẻm. Địa chỉ: Quán ăn ven ĐT844, Mỹ An, Tháp Mười.
+
+    \item \textbf{Sữa sen Tháp Mười:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q89}
+        \caption{Sữa sen Tháp Mười}
+    \end{figure}
+    Tháp Mười - Tam Nông, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian đường phố, vị trí bờ hồ/ao sen. Địa chỉ: Thị trấn Mỹ An, huyện Tháp Mười.
+
+    \item \textbf{Lẩu cá linh Tràm Chim:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q90}
+        \caption{Lẩu cá linh Tràm Chim}
+    \end{figure}
+    Tháp Mười - Tam Nông, Món đặc sản địa phương, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí khu du lịch. Địa chỉ: Thị trấn Tràm Chim, huyện Tam Nông.
+
+    \item \textbf{Nhà hàng VQG Tràm Chim:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q91}
+        \caption{Nhà hàng VQG Tràm Chim}
+    \end{figure}
+    Tháp Mười - Tam Nông, Cơm - Phở - Bún, mức giá sang trọng, phù hợp gia đình, mở cửa cả ngày, không gian sang trọng, vị trí khu du lịch. Địa chỉ: Vườn quốc gia Tràm Chim, Tam Nông.
+
+    \item \textbf{Chuột đồng nướng lu Tam Nông:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q92}
+        \caption{Chuột đồng nướng lu Tam Nông}
+    \end{figure}
+    Tháp Mười - Tam Nông, Món đặc sản địa phương, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Xã Phú Cường, huyện Tam Nông.
+
+    \item \textbf{Khô cá lóc trộn gỏi sầu đâu:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q93}
+        \caption{Khô cá lóc trộn gỏi sầu đâu}
+    \end{figure}
+    Tháp Mười - Tam Nông, Món đặc sản địa phương, mức giá trung bình, phù hợp bạn bè / nhóm, mở cửa cả ngày, không gian bình dân, vị trí lề đường. Địa chỉ: Quán nhậu An Long, Tam Nông.
+
+    \item \textbf{Quán nhậu ven rừng Tam Nông:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q94}
+        \caption{Quán nhậu ven rừng Tam Nông}
+    \end{figure}
+    Tháp Mười - Tam Nông, Lẩu - Nướng, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí sân vườn. Địa chỉ: Ven bìa rừng Tràm Chim, Tam Nông.
+
+    \item \textbf{Quán ốc đồng Tam Nông:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q95}
+        \caption{Quán ốc đồng Tam Nông}
+    \end{figure}
+    Tháp Mười - Tam Nông, Ăn vặt - Giải khát, mức giá trung bình, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí sân vườn. Địa chỉ: Thị trấn Tràm Chim, huyện Tam Nông.
+
+    \item \textbf{Bò nướng ngói Phù Đổng Hồng Ngự:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q96}
+        \caption{Bò nướng ngói Phù Đổng Hồng Ngự}
+    \end{figure}
+    Hồng Ngự, Lẩu - Nướng, mức giá cao, phù hợp gia đình, mở cửa tối, không gian gia đình, vị trí bờ hồ/ao sen. Địa chỉ: Đường Lê Lợi, Phường An Thạnh, Hồng Ngự.
+
+    \item \textbf{Lẩu cua đồng Hồng Ngự:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q97}
+        \caption{Lẩu cua đồng Hồng Ngự}
+    \end{figure}
+    Hồng Ngự, Lẩu - Nướng, mức giá cao, phù hợp gia đình, mở cửa tối, không gian gia đình, vị trí bờ hồ/ao sen. Địa chỉ: Đường Nguyễn Tất Thành, TP Hồng Ngự.
+
+    \item \textbf{Bún chả cá Hồng Ngự:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q98}
+        \caption{Bún chả cá Hồng Ngự}
+    \end{figure}
+    Hồng Ngự, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa sáng, không gian bình dân, vị trí bờ hồ/ao sen. Địa chỉ: Chợ Hồng Ngự, Phường An Thạnh.
+
+    \item \textbf{Cơm tấm Hồng Ngự:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q99}
+        \caption{Cơm tấm Hồng Ngự}
+    \end{figure}
+    Hồng Ngự, Cơm - Phở - Bún, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa trưa, không gian bình dân, vị trí bờ hồ/ao sen. Địa chỉ: Đường Trần Phú, TP Hồng Ngự.
+
+    \item \textbf{Cá trê nướng mắm gừng Hồng Ngự:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q100}
+        \caption{Cá trê nướng mắm gừng Hồng Ngự}
+    \end{figure}
+    Hồng Ngự, Món đặc sản địa phương, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí bờ hồ/ao sen. Địa chỉ: Quán bè nổi ven sông Tiền, Hồng Ngự.
+
+    \item \textbf{Bún bò Huế Mỹ Tho:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q101}
+        \caption{Bún bò Huế Mỹ Tho}
+    \end{figure}
+    Mỹ Tho, Cơm - Phở - Bún, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian bình dân, vị trí lề đường. Địa chỉ: 56 Lê Đại Hành, Phường 1, TP. Mỹ Tho.
+
+    \item \textbf{Cơm gà xối mỡ 279 Mỹ Tho:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q102}
+        \caption{Cơm gà xối mỡ 279 Mỹ Tho}
+    \end{figure}
+    Mỹ Tho, Cơm - Phở - Bún, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa trưa, không gian đường phố, vị trí lề đường. Địa chỉ: 279 Lý Thường Kiệt, Phường 5, TP. Mỹ Tho.
+
+    \item \textbf{Quán nhậu Đảo Ngọc Mỹ Tho:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q103}
+        \caption{Quán nhậu Đảo Ngọc Mỹ Tho}
+    \end{figure}
+    Mỹ Tho, Lẩu - Nướng, mức giá trung bình, phù hợp bạn bè / nhóm, mở cửa tối, không gian bình dân, vị trí trong hẻm. Địa chỉ: Bờ kè sông Tiền, Phường 2, TP. Mỹ Tho.
+
+    \item \textbf{Kem xôi dừa Mỹ Tho:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q104}
+        \caption{Kem xôi dừa Mỹ Tho}
+    \end{figure}
+    Mỹ Tho, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa chiều, không gian đường phố, vị trí lề đường. Địa chỉ: Công viên Lạc Hồng, Phường 1, TP. Mỹ Tho.
+
+    \item \textbf{Bánh canh cua Mỹ Tho:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q105}
+        \caption{Bánh canh cua Mỹ Tho}
+    \end{figure}
+    Mỹ Tho, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian bình dân, vị trí lề đường. Địa chỉ: Đường Nguyễn Huệ, Phường 1, TP. Mỹ Tho.
+
+    \item \textbf{Lẩu thái Tomyum Mỹ Tho:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q106}
+        \caption{Lẩu thái Tomyum Mỹ Tho}
+    \end{figure}
+    Mỹ Tho, Lẩu - Nướng, mức giá trung bình, phù hợp bạn bè / nhóm, mở cửa tối, không gian bình dân, vị trí trong hẻm. Địa chỉ: 112 Hùng Vương, Phường 7, TP. Mỹ Tho.
+
+    \item \textbf{Quán nướng BBQ Mỹ Tho:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q107}
+        \caption{Quán nướng BBQ Mỹ Tho}
+    \end{figure}
+    Mỹ Tho, Lẩu - Nướng, mức giá trung bình, phù hợp bạn bè / nhóm, mở cửa tối, không gian bình dân, vị trí lề đường. Địa chỉ: Đường Ngô Quyền, Phường 7, TP. Mỹ Tho.
+
+    \item \textbf{Chè Thái Mỹ Tho:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q108}
+        \caption{Chè Thái Mỹ Tho}
+    \end{figure}
+    Mỹ Tho, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa chiều, không gian đường phố, vị trí lề đường. Địa chỉ: Đường Lê Văn Duyệt, Phường 1, TP. Mỹ Tho.
+
+    \item \textbf{Bánh ướt lòng gà Mỹ Tho:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q109}
+        \caption{Bánh ướt lòng gà Mỹ Tho}
+    \end{figure}
+    Mỹ Tho, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian đường phố, vị trí lề đường. Địa chỉ: Hẻm 45 Lê Thị Hồng Gấm, Phường 6, TP. Mỹ Tho.
+
+    \item \textbf{Quán ốc Hương Biển Mỹ Tho:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q110}
+        \caption{Quán ốc Hương Biển Mỹ Tho}
+    \end{figure}
+    Mỹ Tho, Hải sản, mức giá rẻ, phù hợp bạn bè / nhóm, mở cửa cả ngày, không gian đường phố, vị trí lề đường. Địa chỉ: Đường Trần Hưng Đạo, Phường 6, TP. Mỹ Tho.
+
+    \item \textbf{Bún mắm Gò Công:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q111}
+        \caption{Bún mắm Gò Công}
+    \end{figure}
+    Gò Công, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa sáng, không gian bình dân, vị trí lề đường. Địa chỉ: Chợ Gò Công, Phường 2, TX Gò Công.
+
+    \item \textbf{Hủ tiếu mực Gò Công:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q112}
+        \caption{Hủ tiếu mực Gò Công}
+    \end{figure}
+    Gò Công, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa sáng, không gian bình dân, vị trí trong hẻm. Địa chỉ: Đường Lưu Thị Phước, TX Gò Công.
+
+    \item \textbf{Lẩu cá bớp Gò Công:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q113}
+        \caption{Lẩu cá bớp Gò Công}
+    \end{figure}
+    Gò Công, Lẩu - Nướng, mức giá cao, phù hợp gia đình, mở cửa tối, không gian gia đình, vị trí sân vườn. Địa chỉ: Quốc lộ 50, xã Long Chánh, TX Gò Công.
+
+    \item \textbf{Quán ốc Đêm Gò Công:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q114}
+        \caption{Quán ốc Đêm Gò Công}
+    \end{figure}
+    Gò Công, Ăn vặt - Giải khát, mức giá rẻ, phù hợp bạn bè / nhóm, mở cửa cả ngày, không gian đường phố, vị trí lề đường. Địa chỉ: Đường Nguyễn Khắc Ninh, TX Gò Công.
+
+    \item \textbf{Trà sữa Mixue Gò Công:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q115}
+        \caption{Trà sữa Mixue Gò Công}
+    \end{figure}
+    Gò Công, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa chiều, không gian đường phố, vị trí lề đường. Địa chỉ: Đường Trương Định, Phường 1, TX Gò Công.
+
+    \item \textbf{Bánh bèo mặn Gò Công:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q116}
+        \caption{Bánh bèo mặn Gò Công}
+    \end{figure}
+    Gò Công, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian đường phố, vị trí lề đường. Địa chỉ: Hẻm Chợ Gò Công, TX Gò Công.
+
+    \item \textbf{Cơm niêu Hương Đồng Gò Công:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q117}
+        \caption{Cơm niêu Hương Đồng Gò Công}
+    \end{figure}
+    Gò Công, Cơm - Phở - Bún, mức giá trung bình, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí sân vườn. Địa chỉ: Đường tránh TX Gò Công, Gò Công.
+
+    \item \textbf{Quán chay An Lạc Gò Công:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q118}
+        \caption{Quán chay An Lạc Gò Công}
+    \end{figure}
+    Gò Công, Món chay, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian đường phố, vị trí lề đường. Địa chỉ: Đường Hai Bà Trưng, Phường 1, TX Gò Công.
+
+    \item \textbf{Bò nướng lu Gò Công:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q119}
+        \caption{Bò nướng lu Gò Công}
+    \end{figure}
+    Gò Công, Lẩu - Nướng, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí sân vườn. Địa chỉ: Đường Đinh Bộ Lĩnh, TX Gò Công.
+
+    \item \textbf{Hải sản bình dân Biển Tân Thành:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q120}
+        \caption{Hải sản bình dân Biển Tân Thành}
+    \end{figure}
+    Gò Công, Hải sản, mức giá trung bình, phù hợp bạn bè / nhóm, mở cửa cả ngày, không gian bình dân, vị trí lề đường. Địa chỉ: Dọc đê biển Tân Thành, Gò Công Đông.
+
+    \item \textbf{Phở bò Phú Lộc Cai Lậy:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q121}
+        \caption{Phở bò Phú Lộc Cai Lậy}
+    \end{figure}
+    Cai Lậy - Cái Bè, Cơm - Phở - Bún, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa sáng, không gian bình dân, vị trí trong hẻm. Địa chỉ: Đường Thanh Tâm, Phường 1, TX Cai Lậy.
+
+    \item \textbf{Bánh xèo miền Tây Cái Bè:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q122}
+        \caption{Bánh xèo miền Tây Cái Bè}
+    \end{figure}
+    Cai Lậy - Cái Bè, Món đặc sản địa phương, mức giá trung bình, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Quốc lộ 1A, thị trấn Cái Bè.
+
+    \item \textbf{Lẩu nấm chay Cai Lậy:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q123}
+        \caption{Lẩu nấm chay Cai Lậy}
+    \end{figure}
+    Cai Lậy - Cái Bè, Món chay, mức giá trung bình, phù hợp gia đình, mở cửa tối, không gian gia đình, vị trí sân vườn. Địa chỉ: Đường Rạch Gầm, TX Cai Lậy.
+
+    \item \textbf{Quán ốc đêm Cái Bè:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q124}
+        \caption{Quán ốc đêm Cái Bè}
+    \end{figure}
+    Cai Lậy - Cái Bè, Ăn vặt - Giải khát, mức giá trung bình, phù hợp bạn bè / nhóm, mở cửa khuya, không gian bình dân, vị trí lề đường. Địa chỉ: Khu Vực Bờ kè sông Tiền, Cái Bè.
+
+    \item \textbf{Bánh lọt xào Cai Lậy:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q125}
+        \caption{Bánh lọt xào Cai Lậy}
+    \end{figure}
+    Cai Lậy - Cái Bè, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian đường phố, vị trí lề đường. Địa chỉ: Chợ Cai Lậy, Phường 1, TX Cai Lậy.
+
+    \item \textbf{Gà nướng muối ớt Cai Lậy:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q126}
+        \caption{Gà nướng muối ớt Cai Lậy}
+    \end{figure}
+    Cai Lậy - Cái Bè, Lẩu - Nướng, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Ngã tư Huyện Đội, Cai Lậy.
+
+    \item \textbf{Chè bà ba Cái Bè:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q127}
+        \caption{Chè bà ba Cái Bè}
+    \end{figure}
+    Cai Lậy - Cái Bè, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa chiều, không gian đường phố, vị trí lề đường. Địa chỉ: Khu chợ nổi Cái Bè.
+
+    \item \textbf{Hải sản tươi sống Cái Bè:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q128}
+        \caption{Hải sản tươi sống Cái Bè}
+    \end{figure}
+    Cai Lậy - Cái Bè, Hải sản, mức giá cao, phù hợp bạn bè / nhóm, mở cửa cả ngày, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Nhà hàng sinh thái ven sông Tiền, Cái Bè.
+
+    \item \textbf{Cơm tấm đêm Cai Lậy:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q129}
+        \caption{Cơm tấm đêm Cai Lậy}
+    \end{figure}
+    Cai Lậy - Cái Bè, Cơm - Phở - Bún, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa khuya, không gian đường phố, vị trí lề đường. Địa chỉ: Đường 30/4, Phường 1, TX Cai Lậy.
+
+    \item \textbf{Lẩu cua đồng Cái Bè:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q130}
+        \caption{Lẩu cua đồng Cái Bè}
+    \end{figure}
+    Cai Lậy - Cái Bè, Lẩu - Nướng, mức giá trung bình, phù hợp gia đình, mở cửa tối, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Quốc lộ 1A, ngã ba An Hữu, Cái Bè.
+
+    \item \textbf{Bún riêu Cai Lậy:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q131}
+        \caption{Bún riêu Cai Lậy}
+    \end{figure}
+    Cai Lậy - Cái Bè, Món đặc sản địa phương, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa sáng, không gian đường phố, vị trí lề đường. Địa chỉ: Khu phố 1, Phường 5, TX Cai Lậy.
+
+    \item \textbf{Quán sinh tố Cái Bè:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q132}
+        \caption{Quán sinh tố Cái Bè}
+    \end{figure}
+    Cai Lậy - Cái Bè, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian đường phố, vị trí lề đường. Địa chỉ: Công viên thị trấn Cái Bè.
+
+    \item \textbf{Bò né Cai Lậy:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q133}
+        \caption{Bò né Cai Lậy}
+    \end{figure}
+    Cai Lậy - Cái Bè, Cơm - Phở - Bún, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian bình dân, vị trí trong hẻm. Địa chỉ: Đường Hùng Vương, TX Cai Lậy.
+
+    \item \textbf{Mì cay Seoul Cái Bè:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q134}
+        \caption{Mì cay Seoul Cái Bè}
+    \end{figure}
+    Cai Lậy - Cái Bè, Ăn vặt - Giải khát, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian bình dân, vị trí lề đường. Địa chỉ: Khu dân cư Cái Bè, thị trấn Cái Bè.
+
+    \item \textbf{Bún đậu mắm tôm Cai Lậy:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q135}
+        \caption{Bún đậu mắm tôm Cai Lậy}
+    \end{figure}
+    Cai Lậy - Cái Bè, Ăn vặt - Giải khát, mức giá trung bình, phù hợp bạn bè / nhóm, mở cửa cả ngày, không gian bình dân, vị trí lề đường. Địa chỉ: Đường Tôn Đức Thắng, TX Cai Lậy.
+
+    \item \textbf{Lẩu bò Năm Ngọc Châu Thành:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q136}
+        \caption{Lẩu bò Năm Ngọc Châu Thành}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Lẩu - Nướng, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Tân Hương, Châu Thành.
+
+    \item \textbf{Hủ tiếu Nam Vang Chợ Gạo:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q137}
+        \caption{Hủ tiếu Nam Vang Chợ Gạo}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa sáng, không gian đường phố, vị trí chợ/khu ẩm thực. Địa chỉ: Thị trấn Chợ Gạo, Chợ Gạo.
+
+    \item \textbf{Gỏi cuốn Châu Thành:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q138}
+        \caption{Gỏi cuốn Châu Thành}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian đường phố, vị trí lề đường. Địa chỉ: Khu vực ngã 3 Trung Lương, Châu Thành.
+
+    \item \textbf{Cháo ếch Singapore Tân Phước:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q139}
+        \caption{Cháo ếch Singapore Tân Phước}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Cơm - Phở - Bún, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian bình dân, vị trí trong hẻm. Địa chỉ: Thị trấn Mỹ Phước, Tân Phước.
+
+    \item \textbf{Bánh canh bột xắt Chợ Gạo:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q140}
+        \caption{Bánh canh bột xắt Chợ Gạo}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Món đặc sản địa phương, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa sáng, không gian đường phố, vị trí chợ/khu ẩm thực. Địa chỉ: Chợ Bến Tranh, Chợ Gạo.
+
+    \item \textbf{Quán nhậu Lũy Bán Bích Châu Thành:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q141}
+        \caption{Quán nhậu Lũy Bán Bích Châu Thành}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Lẩu - Nướng, mức giá trung bình, phù hợp bạn bè / nhóm, mở cửa tối, không gian bình dân, vị trí lề đường. Địa chỉ: Vòng xoay cao tốc, Châu Thành.
+
+    \item \textbf{Nước mía sầu riêng Chợ Gạo:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q142}
+        \caption{Nước mía sầu riêng Chợ Gạo}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa sáng, không gian đường phố, vị trí chợ/khu ẩm thực. Địa chỉ: Dọc Quốc lộ 50, Chợ Gạo.
+
+    \item \textbf{Lẩu thái hải sản Tân Phước:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q143}
+        \caption{Lẩu thái hải sản Tân Phước}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Hải sản, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí sân vườn. Địa chỉ: Khu trung tâm hành chính Tân Phước.
+
+    \item \textbf{Cơm phần 68 Châu Thành:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q144}
+        \caption{Cơm phần 68 Châu Thành}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Cơm - Phở - Bún, mức giá trung bình, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Quốc lộ 1A, Tân Lý Đông, Châu Thành.
+
+    \item \textbf{Phở Chợ Gạo:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q145}
+        \caption{Phở Chợ Gạo}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Cơm - Phở - Bún, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa sáng, không gian đường phố, vị trí chợ/khu ẩm thực. Địa chỉ: Đường tỉnh 879, Chợ Gạo.
+
+    \item \textbf{Bún măng vịt Châu Thành:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q146}
+        \caption{Bún măng vịt Châu Thành}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa sáng, không gian bình dân, vị trí lề đường. Địa chỉ: Ngã tư Lương Phú, Châu Thành.
+
+    \item \textbf{Bánh mì heo quay Chợ Gạo:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q147}
+        \caption{Bánh mì heo quay Chợ Gạo}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa sáng, không gian đường phố, vị trí chợ/khu ẩm thực. Địa chỉ: Ngã ba Hòa Tịnh, Chợ Gạo.
+
+    \item \textbf{Kem chuối Tân Phước:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q148}
+        \caption{Kem chuối Tân Phước}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa chiều, không gian đường phố, vị trí lề đường. Địa chỉ: Thị trấn Mỹ Phước, Tân Phước.
+
+    \item \textbf{Lẩu cá kèo Châu Thành:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q149}
+        \caption{Lẩu cá kèo Châu Thành}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Lẩu - Nướng, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí sân vườn. Địa chỉ: Quốc lộ 1A, Long Định, Châu Thành.
+
+    \item \textbf{Mì Quảng Chợ Gạo:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q150}
+        \caption{Mì Quảng Chợ Gạo}
+    \end{figure}
+    Châu Thành - Chợ Gạo - Tân Phước, Cơm - Phở - Bún, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa sáng, không gian đường phố, vị trí chợ/khu ẩm thực. Địa chỉ: Quốc lộ 50, An Thạnh Thủy, Chợ Gạo.
+
+    \item \textbf{Bún bò cay Cao Lãnh:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q151}
+        \caption{Bún bò cay Cao Lãnh}
+    \end{figure}
+    Cao Lãnh, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa sáng, không gian bình dân, vị trí trong hẻm. Địa chỉ: 145 Lý Thường Kiệt, Phường 2, TP. Cao Lãnh.
+
+    \item \textbf{Ốc đảo Cao Lãnh:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q152}
+        \caption{Ốc đảo Cao Lãnh}
+    \end{figure}
+    Cao Lãnh, Ăn vặt - Giải khát, mức giá trung bình, phù hợp bạn bè / nhóm, mở cửa cả ngày, không gian bình dân, vị trí lề đường. Địa chỉ: Đường Nguyễn Thái Học, TP. Cao Lãnh.
+
+    \item \textbf{Lẩu gà ớt hiểm Cao Lãnh:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q153}
+        \caption{Lẩu gà ớt hiểm Cao Lãnh}
+    \end{figure}
+    Cao Lãnh, Lẩu - Nướng, mức giá cao, phù hợp gia đình, mở cửa tối, không gian gia đình, vị trí sân vườn. Địa chỉ: Đường Phù Đổng, Mỹ Phú, TP. Cao Lãnh.
+
+    \item \textbf{Bánh canh cá lóc Cao Lãnh:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q154}
+        \caption{Bánh canh cá lóc Cao Lãnh}
+    \end{figure}
+    Cao Lãnh, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian bình dân, vị trí trong hẻm. Địa chỉ: Đường Điện Biên Phủ, Mỹ Phú, TP. Cao Lãnh.
+
+    \item \textbf{Cơm thố Cao Lãnh:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q155}
+        \caption{Cơm thố Cao Lãnh}
+    \end{figure}
+    Cao Lãnh, Cơm - Phở - Bún, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian bình dân, vị trí lề đường. Địa chỉ: Đường Ngô Thì Nhậm, Phường 1, TP. Cao Lãnh.
+
+    \item \textbf{Bún đậu Cao Lãnh:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q156}
+        \caption{Bún đậu Cao Lãnh}
+    \end{figure}
+    Cao Lãnh, Ăn vặt - Giải khát, mức giá trung bình, phù hợp bạn bè / nhóm, mở cửa cả ngày, không gian bình dân, vị trí lề đường. Địa chỉ: Đường Phạm Hữu Lầu, Phường 4, TP. Cao Lãnh.
+
+    \item \textbf{Quán chay Thiện Tâm Cao Lãnh:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q157}
+        \caption{Quán chay Thiện Tâm Cao Lãnh}
+    \end{figure}
+    Cao Lãnh, Món chay, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian đường phố, vị trí lề đường. Địa chỉ: Đường Đốc Binh Kiều, Phường 2, TP. Cao Lãnh.
+
+    \item \textbf{Sushi Cao Lãnh:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q158}
+        \caption{Sushi Cao Lãnh}
+    \end{figure}
+    Cao Lãnh, Cơm - Phở - Bún, mức giá cao, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian lãng mạn, vị trí lề đường. Địa chỉ: Vincom Plaza, Đường 30/4, TP. Cao Lãnh.
+
+    \item \textbf{Lẩu bò nghĩa trang Cao Lãnh:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q159}
+        \caption{Lẩu bò nghĩa trang Cao Lãnh}
+    \end{figure}
+    Cao Lãnh, Lẩu - Nướng, mức giá trung bình, phù hợp bạn bè / nhóm, mở cửa tối, không gian bình dân, vị trí lề đường. Địa chỉ: Đường QL30, Xã Mỹ Trà, TP. Cao Lãnh.
+
+    \item \textbf{Bánh hỏi mặt võng Cao Lãnh:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q160}
+        \caption{Bánh hỏi mặt võng Cao Lãnh}
+    \end{figure}
+    Cao Lãnh, Món đặc sản địa phương, mức giá trung bình, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Đường Nguyễn Huệ, Phường 1, TP. Cao Lãnh.
+
+    \item \textbf{Lẩu trâu Sa Đéc:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q161}
+        \caption{Lẩu trâu Sa Đéc}
+    \end{figure}
+    Sa Đéc, Lẩu - Nướng, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí sân vườn. Địa chỉ: Đường Nguyễn Tất Thành, Phường 1, TP. Sa Đéc.
+
+    \item \textbf{Hủ tiếu khô Sa Đéc:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q162}
+        \caption{Hủ tiếu khô Sa Đéc}
+    \end{figure}
+    Sa Đéc, Món đặc sản địa phương, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa sáng, không gian đường phố, vị trí lề đường. Địa chỉ: Đường Trần Phú, Khóm 1, TP. Sa Đéc.
+
+    \item \textbf{Bánh canh cua Sa Đéc:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q163}
+        \caption{Bánh canh cua Sa Đéc}
+    \end{figure}
+    Sa Đéc, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian bình dân, vị trí trong hẻm. Địa chỉ: Đường Nguyễn Sinh Sắc, Phường 2, TP. Sa Đéc.
+
+    \item \textbf{Cơm tấm đêm Sa Đéc:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q164}
+        \caption{Cơm tấm đêm Sa Đéc}
+    \end{figure}
+    Sa Đéc, Cơm - Phở - Bún, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa khuya, không gian đường phố, vị trí lề đường. Địa chỉ: Công viên Sa Đéc, Phường 1, TP. Sa Đéc.
+
+    \item \textbf{Quán ốc ven sông Sa Đéc:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q165}
+        \caption{Quán ốc ven sông Sa Đéc}
+    \end{figure}
+    Sa Đéc, Ăn vặt - Giải khát, mức giá trung bình, phù hợp bạn bè / nhóm, mở cửa cả ngày, không gian bình dân, vị trí bờ sông. Địa chỉ: Bờ kè sông Tiền, Tân Quy Đông, TP. Sa Đéc.
+
+    \item \textbf{Gà nướng lu Sa Đéc:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q166}
+        \caption{Gà nướng lu Sa Đéc}
+    \end{figure}
+    Sa Đéc, Lẩu - Nướng, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Đường Hoa Sa Đéc, Tân Quy Đông, TP. Sa Đéc.
+
+    \item \textbf{Chè chuối nướng Sa Đéc:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q167}
+        \caption{Chè chuối nướng Sa Đéc}
+    \end{figure}
+    Sa Đéc, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa chiều, không gian đường phố, vị trí lề đường. Địa chỉ: Khu vực chợ Sa Đéc, TP. Sa Đéc.
+
+    \item \textbf{Lẩu nấm Sa Đéc:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q168}
+        \caption{Lẩu nấm Sa Đéc}
+    \end{figure}
+    Sa Đéc, Món chay, mức giá trung bình, phù hợp gia đình, mở cửa tối, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Đường Hùng Vương, Phường 2, TP. Sa Đéc.
+
+    \item \textbf{Bún chả Sa Đéc:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q169}
+        \caption{Bún chả Sa Đéc}
+    \end{figure}
+    Sa Đéc, Cơm - Phở - Bún, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian bình dân, vị trí trong hẻm. Địa chỉ: Đường Hùng Vương, Phường 1, TP. Sa Đéc.
+
+    \item \textbf{Hải sản tươi Sa Đéc:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q170}
+        \caption{Hải sản tươi Sa Đéc}
+    \end{figure}
+    Sa Đéc, Hải sản, mức giá cao, phù hợp bạn bè / nhóm, mở cửa cả ngày, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Đường Tôn Đức Thắng, Phường An Hòa, TP. Sa Đéc.
+
+    \item \textbf{Quán dê núi Lấp Vò:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q171}
+        \caption{Quán dê núi Lấp Vò}
+    \end{figure}
+    Lai Vung - Lấp Vò, Lẩu - Nướng, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí sân vườn. Địa chỉ: Quốc lộ 80, Bình Thạnh Trung, Lấp Vò.
+
+    \item \textbf{Bún riêu Lai Vung:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q172}
+        \caption{Bún riêu Lai Vung}
+    \end{figure}
+    Lai Vung - Lấp Vò, Món đặc sản địa phương, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa sáng, không gian đường phố, vị trí lề đường. Địa chỉ: Chợ Lai Vung, Khóm 1, TT Lai Vung.
+
+    \item \textbf{Cơm niêu Lấp Vò:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q173}
+        \caption{Cơm niêu Lấp Vò}
+    \end{figure}
+    Lai Vung - Lấp Vò, Cơm - Phở - Bún, mức giá trung bình, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí sân vườn. Địa chỉ: Tỉnh lộ 848, Tân Mỹ, Lấp Vò.
+
+    \item \textbf{Bò né Lai Vung:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q174}
+        \caption{Bò né Lai Vung}
+    \end{figure}
+    Lai Vung - Lấp Vò, Cơm - Phở - Bún, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian bình dân, vị trí lề đường. Địa chỉ: Quốc lộ 80, Tân Thành, Lai Vung.
+
+    \item \textbf{Quán nhậu sân vườn Lấp Vò:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q175}
+        \caption{Quán nhậu sân vườn Lấp Vò}
+    \end{figure}
+    Lai Vung - Lấp Vò, Lẩu - Nướng, mức giá trung bình, phù hợp bạn bè / nhóm, mở cửa tối, không gian sân vườn, vị trí sân vườn. Địa chỉ: Xã Định Yên, huyện Lấp Vò.
+
+    \item \textbf{Cháo trắng hột vịt muối Lai Vung:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q176}
+        \caption{Cháo trắng hột vịt muối Lai Vung}
+    \end{figure}
+    Lai Vung - Lấp Vò, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian đường phố, vị trí lề đường. Địa chỉ: Khu trung tâm hành chính Lai Vung.
+
+    \item \textbf{Ốc đêm Lấp Vò:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q177}
+        \caption{Ốc đêm Lấp Vò}
+    \end{figure}
+    Lai Vung - Lấp Vò, Ăn vặt - Giải khát, mức giá trung bình, phù hợp bạn bè / nhóm, mở cửa khuya, không gian bình dân, vị trí lề đường. Địa chỉ: Công viên thị trấn Lấp Vò, Lấp Vò.
+
+    \item \textbf{Bánh canh bột lọc Lai Vung:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q178}
+        \caption{Bánh canh bột lọc Lai Vung}
+    \end{figure}
+    Lai Vung - Lấp Vò, Món đặc sản địa phương, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian đường phố, vị trí lề đường. Địa chỉ: Xã Long Hậu, huyện Lai Vung.
+
+    \item \textbf{Lẩu cá thác lác Lấp Vò:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q179}
+        \caption{Lẩu cá thác lác Lấp Vò}
+    \end{figure}
+    Lai Vung - Lấp Vò, Lẩu - Nướng, mức giá cao, phù hợp gia đình, mở cửa tối, không gian gia đình, vị trí sân vườn. Địa chỉ: Quốc lộ 80, xã Vĩnh Thạnh, Lấp Vò.
+
+    \item \textbf{Trà chanh chém gió Lai Vung:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q180}
+        \caption{Trà chanh chém gió Lai Vung}
+    \end{figure}
+    Lai Vung - Lấp Vò, Ăn vặt - Giải khát, mức giá rẻ, phù hợp bạn bè / nhóm, mở cửa chiều, không gian đường phố, vị trí lề đường. Địa chỉ: Khu dân cư Lai Vung, TT Lai Vung.
+
+    \item \textbf{Bún nước lèo Tháp Mười:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q181}
+        \caption{Bún nước lèo Tháp Mười}
+    \end{figure}
+    Tháp Mười - Tam Nông, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa sáng, không gian bình dân, vị trí trong hẻm. Địa chỉ: Chợ Tháp Mười, TT Mỹ An, Tháp Mười.
+
+    \item \textbf{Lẩu cua biển Tháp Mười:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q182}
+        \caption{Lẩu cua biển Tháp Mười}
+    \end{figure}
+    Tháp Mười - Tam Nông, Hải sản, mức giá cao, phù hợp gia đình, mở cửa tối, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Đường N2, TT Mỹ An, Tháp Mười.
+
+    \item \textbf{Cơm bình dân Tam Nông:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q183}
+        \caption{Cơm bình dân Tam Nông}
+    \end{figure}
+    Tháp Mười - Tam Nông, Cơm - Phở - Bún, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian đường phố, vị trí lề đường. Địa chỉ: Khu vực bến xe Tràm Chim, Tam Nông.
+
+    \item \textbf{Cháo lươn Tháp Mười:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q184}
+        \caption{Cháo lươn Tháp Mười}
+    \end{figure}
+    Tháp Mười - Tam Nông, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian bình dân, vị trí trong hẻm. Địa chỉ: Quốc lộ N2, xã Đốc Binh Kiều, Tháp Mười.
+
+    \item \textbf{Ốc luộc Tam Nông:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q185}
+        \caption{Ốc luộc Tam Nông}
+    \end{figure}
+    Tháp Mười - Tam Nông, Ăn vặt - Giải khát, mức giá rẻ, phù hợp bạn bè / nhóm, mở cửa cả ngày, không gian đường phố, vị trí lề đường. Địa chỉ: Khu vực thị trấn Tràm Chim, Tam Nông.
+
+    \item \textbf{Lẩu gà lá giang Tháp Mười:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q186}
+        \caption{Lẩu gà lá giang Tháp Mười}
+    \end{figure}
+    Tháp Mười - Tam Nông, Lẩu - Nướng, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí ven đồng/nông thôn. Địa chỉ: Tỉnh lộ 844, xã Trường Xuân, Tháp Mười.
+
+    \item \textbf{Bánh xèo miền Tây Tam Nông:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q187}
+        \caption{Bánh xèo miền Tây Tam Nông}
+    \end{figure}
+    Tháp Mười - Tam Nông, Món đặc sản địa phương, mức giá trung bình, phù hợp gia đình, mở cửa cả ngày, không gian gia đình, vị trí sân vườn. Địa chỉ: Quán ven khu du lịch Tràm Chim, Tam Nông.
+
+    \item \textbf{Quán nhậu bờ kè Tháp Mười:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q188}
+        \caption{Quán nhậu bờ kè Tháp Mười}
+    \end{figure}
+    Tháp Mười - Tam Nông, Lẩu - Nướng, mức giá trung bình, phù hợp bạn bè / nhóm, mở cửa tối, không gian bình dân, vị trí lề đường. Địa chỉ: Bờ kè kênh Nguyễn Văn Tiếp, Tháp Mười.
+
+    \item \textbf{Sinh tố hoa quả Tam Nông:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q189}
+        \caption{Sinh tố hoa quả Tam Nông}
+    \end{figure}
+    Tháp Mười - Tam Nông, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian lãng mạn, vị trí lề đường. Địa chỉ: Công viên thị trấn Tràm Chim, Tam Nông.
+
+    \item \textbf{Phở bò Tháp Mười:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q190}
+        \caption{Phở bò Tháp Mười}
+    \end{figure}
+    Tháp Mười - Tam Nông, Cơm - Phở - Bún, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa sáng, không gian bình dân, vị trí trong hẻm. Địa chỉ: Đường ĐT845, Mỹ An, Tháp Mười.
+
+    \item \textbf{Hủ tiếu Nam Vang Hồng Ngự:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q191}
+        \caption{Hủ tiếu Nam Vang Hồng Ngự}
+    \end{figure}
+    Hồng Ngự, Món đặc sản địa phương, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa sáng, không gian bình dân, vị trí bờ hồ/ao sen. Địa chỉ: Đường Trần Hưng Đạo, Phường An Thạnh, Hồng Ngự.
+
+    \item \textbf{Lẩu cá bớp Hồng Ngự:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q192}
+        \caption{Lẩu cá bớp Hồng Ngự}
+    \end{figure}
+    Hồng Ngự, Lẩu - Nướng, mức giá cao, phù hợp gia đình, mở cửa tối, không gian gia đình, vị trí bờ hồ/ao sen. Địa chỉ: Đường Võ Nguyên Giáp, Phường An Thạnh, Hồng Ngự.
+
+    \item \textbf{Cơm gà Hồng Ngự:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q193}
+        \caption{Cơm gà Hồng Ngự}
+    \end{figure}
+    Hồng Ngự, Cơm - Phở - Bún, mức giá trung bình, phù hợp cá nhân / một mình, mở cửa trưa, không gian bình dân, vị trí bờ hồ/ao sen. Địa chỉ: Đường Nguyễn Trãi, TP Hồng Ngự.
+
+    \item \textbf{Bánh xèo chay Hồng Ngự:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q194}
+        \caption{Bánh xèo chay Hồng Ngự}
+    \end{figure}
+    Hồng Ngự, Món chay, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian đường phố, vị trí bờ hồ/ao sen. Địa chỉ: Gần miếu bà chúa Xứ, TP Hồng Ngự.
+
+    \item \textbf{Ốc đêm Hồng Ngự:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q195}
+        \caption{Ốc đêm Hồng Ngự}
+    \end{figure}
+    Hồng Ngự, Ăn vặt - Giải khát, mức giá trung bình, phù hợp bạn bè / nhóm, mở cửa khuya, không gian bình dân, vị trí bờ hồ/ao sen. Địa chỉ: Khu vực bờ kè sông Sở Thượng, Hồng Ngự.
+
+    \item \textbf{Chè thập cẩm Hồng Ngự:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q196}
+        \caption{Chè thập cẩm Hồng Ngự}
+    \end{figure}
+    Hồng Ngự, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa chiều, không gian đường phố, vị trí bờ hồ/ao sen. Địa chỉ: Chợ đêm Hồng Ngự, Phường An Thạnh.
+
+    \item \textbf{Nướng BBQ Hồng Ngự:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q197}
+        \caption{Nướng BBQ Hồng Ngự}
+    \end{figure}
+    Hồng Ngự, Lẩu - Nướng, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí bờ hồ/ao sen. Địa chỉ: Đường Tôn Đức Thắng, Phường An Thạnh, Hồng Ngự.
+
+    \item \textbf{Cháo trắng lá dứa Hồng Ngự:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q198}
+        \caption{Cháo trắng lá dứa Hồng Ngự}
+    \end{figure}
+    Hồng Ngự, Ăn vặt - Giải khát, mức giá rẻ, phù hợp cá nhân / một mình, mở cửa cả ngày, không gian đường phố, vị trí bờ hồ/ao sen. Địa chỉ: Góc đường Lê Lợi, TP Hồng Ngự.
+
+    \item \textbf{Hải sản bình dân Hồng Ngự:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q199}
+        \caption{Hải sản bình dân Hồng Ngự}
+    \end{figure}
+    Hồng Ngự, Hải sản, mức giá trung bình, phù hợp bạn bè / nhóm, mở cửa cả ngày, không gian bình dân, vị trí bờ hồ/ao sen. Địa chỉ: Đường Nguyễn Tất Thành, TP Hồng Ngự.
+
+    \item \textbf{Lẩu Thái tôm Hồng Ngự:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{Q200}
+        \caption{Lẩu Thái tôm Hồng Ngự}
+    \end{figure}
+    Hồng Ngự, Lẩu - Nướng, mức giá cao, phù hợp bạn bè / nhóm, mở cửa tối, không gian gia đình, vị trí bờ hồ/ao sen. Địa chỉ: Đường Hùng Vương, Phường An Thạnh, Hồng Ngự.
+
+\end{itemize}
+
+\section{Xây dựng tập luật và sự kiện}
+
+\subsection{Hệ thống ký hiệu}
+\begin{itemize}[label=-]
+    \item \textbf{Khu vực (P):} Mỹ Tho (P1), Gò Công (P2), Cai Lậy – Cái Bè (P3), Châu Thành – Chợ Gạo – Tân Phước (P4), Cao Lãnh (P5), Sa Đéc (P6), Lai Vung – Lấp Vò (P7), Tháp Mười – Tam Nông (P8), Hồng Ngự (P9).
+    \item \textbf{Loại món (M):} Đặc sản địa phương (M1), Hải sản (M2), Lẩu - Nướng (M3), Ăn vặt - Giải khát (M4), Cơm - Phở - Bún (M5), Món chay (M6).
+    \item \textbf{Mức giá (X):} Rẻ (X1), Vừa phải (X2), Đắt (X3), Rất đắt (X4).
+    \item \textbf{Đối tượng (G):} Đi 1-2 người (G1), Gia đình có trẻ em (G2), Nhóm bạn (G3), Tiếp khách (G4).
+    \item \textbf{Thời gian (T):} Sáng (T1), Trưa (T2), Chiều (T3), Tối (T4), Khuya (T5), Cả ngày (T6).
+    \item \textbf{Không gian (K):} Bình dân (K1), Gia đình (K2), Quán nhậu (K3), Cao cấp (K4), Sân vườn (K5), Đường phố (K6).
+    \item \textbf{Vị trí (V):} Lề đường (V1), Trong hẻm (V2), Bờ sông (V3), Bờ hồ (V4), Sân thượng (V5), Trong tòa nhà (V6), Sân vườn (V7), Chợ (V8), Ven đồng (V9), Khu du lịch (V10).
+    \item \textbf{Địa điểm (Q):}
+    \begin{itemize}[label=-]
+        \item Hủ tiếu Mỹ Tho Thúy Đại → Q1
+        \item Chợ đêm Mỹ Tho → Q2
+        \item Cơm tấm Cầu Ngã Ba Mỹ Tho → Q3
+        \item Quán Bún gỏi dà Mỹ Tho → Q4
+        \item Lẩu bò Năm Toàn → Q5
+        \item Nhà hàng Sông Tiền → Q6
+        \item Bánh xèo 46 Mỹ Tho → Q7
+        \item Chè bưởi Mỹ Tho → Q8
+        \item Hải sản Hoàng Phố → Q9
+        \item Bò nướng ngói Thảo Yến → Q10
+        \item Hủ tiếu Sa tế Hương (Chú 5) → Q11
+        \item Quán Ốc 28 Mỹ Tho → Q12
+        \item Lẩu dê 222 Mỹ Tho → Q13
+        \item Bánh mì Chín Cùi → Q14
+        \item Quán ăn sân vườn Làng Việt → Q15
+        \item Hải sản Biển Tân Thành → Q16
+        \item Bánh giá Chợ Giồng → Q17
+        \item Quán nhậu Phố Biển → Q18
+        \item Bún thịt mắm tôm chà Gò Công → Q19
+        \item Bún suông Gò Công → Q20
+        \item Quán Bò Tơ Gò Công → Q21
+        \item Lẩu gà lá giang Gò Công → Q22
+        \item Bánh xèo tôm nhảy Gò Công → Q23
+        \item Chè nếp than Gò Công → Q24
+        \item Cơm tấm đêm Gò Công → Q25
+        \item Mekong Rest Stop Cái Bè → Q26
+        \item Lẩu Dê Cai Lậy → Q27
+        \item Bún riêu cua ốc Cai Lậy → Q28
+        \item Quán Cây Bưởi Cai Lậy → Q29
+        \item Lẩu mắm Cái Bè → Q30
+        \item Ẩm thực thuyền Chợ Nổi Cái Bè → Q31
+        \item Nhà hàng Xẻo Mây Cái Bè → Q32
+        \item Bánh tráng nướng Cái Bè → Q33
+        \item Bánh canh giò heo Cai Lậy → Q34
+        \item Quán Ốc Đêm Cai Lậy → Q35
+        \item Lẩu bò Ba Lợi Cai Lậy → Q36
+        \item Cơm niêu Cái Bè → Q37
+        \item Hủ tiếu mực Cai Lậy → Q38
+        \item Cháo vịt Cai Lậy → Q39
+        \item Quán ăn sinh thái Cái Bè → Q40
+        \item Bún thịt nướng Châu Thành → Q41
+        \item Quán chay Châu Thành → Q42
+        \item Lẩu cá lóc Chợ Gạo → Q43
+        \item Gà hầm sả Chợ Gạo → Q44
+        \item Bánh bèo Chợ Gạo → Q45
+        \item Quán Khóm Tân Phước → Q46
+        \item Cơm chay Tân Phước → Q47
+        \item Cá lăng nấu ngót Chợ Gạo → Q48
+        \item Quán nướng ngói Châu Thành → Q49
+        \item Đặc sản rắn Tân Phước → Q50
+        \item Lẩu mắm Tám Lợi Cao Lãnh → Q51
+        \item Chợ đêm Cao Lãnh → Q52
+        \item Nhà hàng sinh thái Xẻo Quýt → Q53
+        \item Ẩm thực Gáo Giồng → Q54
+        \item Cơm gà Tiên Tiên Cao Lãnh → Q55
+        \item Quán ốc 123 Cao Lãnh → Q56
+        \item Bò Tơ 5 Sánh Cao Lãnh → Q57
+        \item Hủ tiếu Nam Vang Thành Đạt → Q58
+        \item Bánh xèo Hồng Ngọc → Q59
+        \item Quán Làng Nướng Cao Lãnh → Q60
+        \item Lẩu cua đồng Cao Lãnh → Q61
+        \item Quán chay Hoa Sen Cao Lãnh → Q62
+        \item Chuột đồng nướng quay lu Cao Lãnh → Q63
+        \item Trà sữa Phúc Long Cao Lãnh → Q64
+        \item Bánh cống Cô Thu → Q65
+        \item Hủ tiếu Bà Sẩm → Q66
+        \item Khu ẩm thực Làng Bột Sa Đéc → Q67
+        \item Cafe Làng Hoa Sa Đéc → Q68
+        \item Quán ăn Rừng Hoa → Q69
+        \item Bánh tằm bì Sa Đéc → Q70
+        \item Hủ tiếu chay Kiến An Cung → Q71
+        \item Quán Ốc Phương Sa Đéc → Q72
+        \item Bánh xèo dì Dân Sa Đéc → Q73
+        \item Chè đậu đỏ Sa Đéc → Q74
+        \item Cơm gà xối mỡ Hải Yến → Q75
+        \item Lò nem Giáo Thơ Lai Vung → Q76
+        \item Lò nem Út Thẳng Lai Vung → Q77
+        \item Cá lóc nướng trui Lai Vung → Q78
+        \item Quán ăn đồng quê Lai Vung → Q79
+        \item Lẩu bò Lấp Vò → Q80
+        \item Gà nướng đất sét Lấp Vò → Q81
+        \item Bún cá Lấp Vò → Q82
+        \item Bánh xèo Lai Vung → Q83
+        \item Cháo cá lóc Lấp Vò → Q84
+        \item Trạm dừng chân Lai Vung → Q85
+        \item Khu ẩm thực Đồng Sen Tháp Mười → Q86
+        \item Nhà hàng sinh thái Đồng Sen → Q87
+        \item Canh chua cá lóc Tháp Mười → Q88
+        \item Sữa sen Tháp Mười → Q89
+        \item Lẩu cá linh Tràm Chim → Q90
+        \item Nhà hàng VQG Tràm Chim → Q91
+        \item Chuột đồng nướng lu Tam Nông → Q92
+        \item Khô cá lóc trộn gỏi sầu đâu → Q93
+        \item Quán nhậu ven rừng Tam Nông → Q94
+        \item Quán ốc đồng Tam Nông → Q95
+        \item Bò nướng ngói Phù Đổng Hồng Ngự → Q96
+        \item Lẩu cua đồng Hồng Ngự → Q97
+        \item Bún chả cá Hồng Ngự → Q98
+        \item Cơm tấm Hồng Ngự → Q99
+        \item Cá trê nướng mắm gừng Hồng Ngự → Q100
+        \item Bún bò Huế Mỹ Tho → Q101
+        \item Cơm gà xối mỡ 279 Mỹ Tho → Q102
+        \item Quán nhậu Đảo Ngọc Mỹ Tho → Q103
+        \item Kem xôi dừa Mỹ Tho → Q104
+        \item Bánh canh cua Mỹ Tho → Q105
+        \item Lẩu thái Tomyum Mỹ Tho → Q106
+        \item Quán nướng BBQ Mỹ Tho → Q107
+        \item Chè Thái Mỹ Tho → Q108
+        \item Bánh ướt lòng gà Mỹ Tho → Q109
+        \item Quán ốc Hương Biển Mỹ Tho → Q110
+        \item Bún mắm Gò Công → Q111
+        \item Hủ tiếu mực Gò Công → Q112
+        \item Lẩu cá bớp Gò Công → Q113
+        \item Quán ốc Đêm Gò Công → Q114
+        \item Trà sữa Mixue Gò Công → Q115
+        \item Bánh bèo mặn Gò Công → Q116
+        \item Cơm niêu Hương Đồng Gò Công → Q117
+        \item Quán chay An Lạc Gò Công → Q118
+        \item Bò nướng lu Gò Công → Q119
+        \item Hải sản bình dân Biển Tân Thành → Q120
+        \item Phở bò Phú Lộc Cai Lậy → Q121
+        \item Bánh xèo miền Tây Cái Bè → Q122
+        \item Lẩu nấm chay Cai Lậy → Q123
+        \item Quán ốc đêm Cái Bè → Q124
+        \item Bánh lọt xào Cai Lậy → Q125
+        \item Gà nướng muối ớt Cai Lậy → Q126
+        \item Chè bà ba Cái Bè → Q127
+        \item Hải sản tươi sống Cái Bè → Q128
+        \item Cơm tấm đêm Cai Lậy → Q129
+        \item Lẩu cua đồng Cái Bè → Q130
+        \item Bún riêu Cai Lậy → Q131
+        \item Quán sinh tố Cái Bè → Q132
+        \item Bò né Cai Lậy → Q133
+        \item Mì cay Seoul Cái Bè → Q134
+        \item Bún đậu mắm tôm Cai Lậy → Q135
+        \item Lẩu bò Năm Ngọc Châu Thành → Q136
+        \item Hủ tiếu Nam Vang Chợ Gạo → Q137
+        \item Gỏi cuốn Châu Thành → Q138
+        \item Cháo ếch Singapore Tân Phước → Q139
+        \item Bánh canh bột xắt Chợ Gạo → Q140
+        \item Quán nhậu Lũy Bán Bích Châu Thành → Q141
+        \item Nước mía sầu riêng Chợ Gạo → Q142
+        \item Lẩu thái hải sản Tân Phước → Q143
+        \item Cơm phần 68 Châu Thành → Q144
+        \item Phở Chợ Gạo → Q145
+        \item Bún măng vịt Châu Thành → Q146
+        \item Bánh mì heo quay Chợ Gạo → Q147
+        \item Kem chuối Tân Phước → Q148
+        \item Lẩu cá kèo Châu Thành → Q149
+        \item Mì Quảng Chợ Gạo → Q150
+        \item Bún bò cay Cao Lãnh → Q151
+        \item Ốc đảo Cao Lãnh → Q152
+        \item Lẩu gà ớt hiểm Cao Lãnh → Q153
+        \item Bánh canh cá lóc Cao Lãnh → Q154
+        \item Cơm thố Cao Lãnh → Q155
+        \item Bún đậu Cao Lãnh → Q156
+        \item Quán chay Thiện Tâm Cao Lãnh → Q157
+        \item Sushi Cao Lãnh → Q158
+        \item Lẩu bò nghĩa trang Cao Lãnh → Q159
+        \item Bánh hỏi mặt võng Cao Lãnh → Q160
+        \item Lẩu trâu Sa Đéc → Q161
+        \item Hủ tiếu khô Sa Đéc → Q162
+        \item Bánh canh cua Sa Đéc → Q163
+        \item Cơm tấm đêm Sa Đéc → Q164
+        \item Quán ốc ven sông Sa Đéc → Q165
+        \item Gà nướng lu Sa Đéc → Q166
+        \item Chè chuối nướng Sa Đéc → Q167
+        \item Lẩu nấm Sa Đéc → Q168
+        \item Bún chả Sa Đéc → Q169
+        \item Hải sản tươi Sa Đéc → Q170
+        \item Quán dê núi Lấp Vò → Q171
+        \item Bún riêu Lai Vung → Q172
+        \item Cơm niêu Lấp Vò → Q173
+        \item Bò né Lai Vung → Q174
+        \item Quán nhậu sân vườn Lấp Vò → Q175
+        \item Cháo trắng hột vịt muối Lai Vung → Q176
+        \item Ốc đêm Lấp Vò → Q177
+        \item Bánh canh bột lọc Lai Vung → Q178
+        \item Lẩu cá thác lác Lấp Vò → Q179
+        \item Trà chanh chém gió Lai Vung → Q180
+        \item Bún nước lèo Tháp Mười → Q181
+        \item Lẩu cua biển Tháp Mười → Q182
+        \item Cơm bình dân Tam Nông → Q183
+        \item Cháo lươn Tháp Mười → Q184
+        \item Ốc luộc Tam Nông → Q185
+        \item Lẩu gà lá giang Tháp Mười → Q186
+        \item Bánh xèo miền Tây Tam Nông → Q187
+        \item Quán nhậu bờ kè Tháp Mười → Q188
+        \item Sinh tố hoa quả Tam Nông → Q189
+        \item Phở bò Tháp Mười → Q190
+        \item Hủ tiếu Nam Vang Hồng Ngự → Q191
+        \item Lẩu cá bớp Hồng Ngự → Q192
+        \item Cơm gà Hồng Ngự → Q193
+        \item Bánh xèo chay Hồng Ngự → Q194
+        \item Ốc đêm Hồng Ngự → Q195
+        \item Chè thập cẩm Hồng Ngự → Q196
+        \item Nướng BBQ Hồng Ngự → Q197
+        \item Cháo trắng lá dứa Hồng Ngự → Q198
+        \item Hải sản bình dân Hồng Ngự → Q199
+        \item Lẩu Thái tôm Hồng Ngự → Q200
+    \end{itemize}
+\end{itemize}
+
+\subsection{Danh sách 200 tập luật}
+Cấu trúc luật được xây dựng dựa trên logic mệnh đề kết hợp phép hội ($\wedge$) và phép kéo theo ($\to$):
+
+\textbf{1.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Mỹ Tho với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong hẻm thì bạn nên đến Hủ tiếu Mỹ Tho Thúy Đại.
+
+$P1 \wedge M1 \wedge X2 \wedge G1 \wedge T1 \wedge K1 \wedge V2 \to Q1.$
+
+\textbf{2.} Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Mỹ Tho với giá rẻ, vào buổi khuya (22h - 6h), không gian đường phố, vị trí chợ/khu ẩm thực thì bạn nên đến Chợ đêm Mỹ Tho.
+
+$P1 \wedge M4 \wedge X1 \wedge G3 \wedge T5 \wedge K6 \wedge V8 \to Q2.$
+
+\textbf{3.} Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Mỹ Tho với giá trung bình, vào buổi trưa (10h - 14h), không gian quán bình dân, vị trí lề đường thì bạn nên đến Cơm tấm Kiều Giang Mỹ Tho.
+
+$P1 \wedge M5 \wedge X2 \wedge G1 \wedge T2 \wedge K1 \wedge V1 \to Q3.$
+
+\textbf{4.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Mỹ Tho với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong hẻm thì bạn nên đến Quán Bún gỏi dà Mỹ Tho.
+
+$P1 \wedge M1 \wedge X2 \wedge G1 \wedge T1 \wedge K1 \wedge V2 \to Q4.$
+
+\textbf{5.} Nếu bạn muốn ăn lẩu - nướng, đi theo gia đình, ở Mỹ Tho với mức giá cao, vào buổi tối (18h - 22h), không gian gia đình, vị trí sân vườn thì bạn nên đến Lẩu bò Năm Toàn.
+
+$P1 \wedge M3 \wedge X3 \wedge G2 \wedge T4 \wedge K2 \wedge V7 \to Q5.$
+
+\textbf{6.} Nếu bạn muốn ăn cơm - phở - bún, tiếp khách sang trọng, ở Mỹ Tho với mức giá rất cao, thời gian cả ngày (mở cửa cả ngày), không gian gia đình, vị trí bờ sông thì bạn nên đến Nhà hàng Sông Tiền.
+
+$P1 \wedge M5 \wedge X4 \wedge G4 \wedge T6 \wedge K2 \wedge V3 \to Q6.$
+
+\textbf{7.} Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Mỹ Tho với giá trung bình, vào buổi tối (18h - 22h), không gian nhậu ồn ào náo nhiệt, vị trí trong tòa nhà thì bạn nên đến Bánh xèo 46.
+
+$P1 \wedge M1 \wedge X2 \wedge G2 \wedge T4 \wedge K3 \wedge V6 \to Q7.$
+
+\textbf{8.} Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Mỹ Tho với giá rẻ, vào buổi tối (18h - 22h), không gian đường phố, vị trí lề đường thì bạn nên đến Chè bưởi Mỹ Tho.
+
+$P1 \wedge M4 \wedge X1 \wedge G1 \wedge T4 \wedge K6 \wedge V1 \to Q8.$
+
+\textbf{9.} Nếu bạn muốn ăn hải sản, đi nhóm bạn, ở Mỹ Tho với mức giá cao, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí trong tòa nhà thì bạn nên đến Hải sản Làng Biển.
+
+$P1 \wedge M2 \wedge X3 \wedge G3 \wedge T4 \wedge K4 \wedge V6 \to Q9.$
+
+\textbf{10.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Mỹ Tho với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí lề đường thì bạn nên đến Bò nướng ngói Mỹ Tho.
+
+$P1 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K1 \wedge V1 \to Q10.$
+
+\textbf{11.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Mỹ Tho với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Hủ tiếu Sa tế Chú 5.
+
+$P1 \wedge M1 \wedge X2 \wedge G1 \wedge T1 \wedge K1 \wedge V6 \to Q11.$
+
+\textbf{12.} Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Mỹ Tho với giá trung bình, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Quán Ốc 28.
+
+$P1 \wedge M4 \wedge X2 \wedge G3 \wedge T4 \wedge K4 \wedge V1 \to Q12.$
+
+\textbf{13.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Mỹ Tho với mức giá cao, vào buổi tối (18h - 22h), không gian nhậu ồn ào náo nhiệt, vị trí sân vườn thì bạn nên đến Lẩu dê 222.
+
+$P1 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K3 \wedge V7 \to Q13.$
+
+\textbf{14.} Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Mỹ Tho với giá rẻ, thời gian cả ngày (mở cửa cả ngày), không gian đường phố, vị trí lề đường thì bạn nên đến Bánh mì Chín Cùi.
+
+$P1 \wedge M4 \wedge X1 \wedge G1 \wedge T6 \wedge K6 \wedge V1 \to Q14.$
+
+\textbf{15.} Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Mỹ Tho với mức giá cao, thời gian cả ngày (mở cửa cả ngày), không gian sân vườn thiên nhiên, vị trí sân vườn thì bạn nên đến Quán ăn sân vườn Làng Việt.
+
+$P1 \wedge M5 \wedge X3 \wedge G2 \wedge T6 \wedge K5 \wedge V7 \to Q15.$
+
+\textbf{16.} Nếu bạn muốn ăn hải sản, đi nhóm bạn, ở Gò Công với mức giá cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí khu du lịch thì bạn nên đến Quán Hải sản Biển Tân Thành.
+
+$P2 \wedge M2 \wedge X3 \wedge G3 \wedge T2 \wedge K5 \wedge V10 \to Q16.$
+
+\textbf{17.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Gò Công với giá rẻ, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí chợ/khu ẩm thực thì bạn nên đến Bánh giá Chợ Giồng.
+
+$P2 \wedge M1 \wedge X1 \wedge G1 \wedge T1 \wedge K1 \wedge V8 \to Q17.$
+
+\textbf{18.} Nếu bạn muốn ăn hải sản, đi nhóm bạn, ở Gò Công với mức giá cao, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Quán nhậu Phố Biển Gò Công.
+
+$P2 \wedge M2 \wedge X3 \wedge G3 \wedge T4 \wedge K4 \wedge V1 \to Q18.$
+
+\textbf{19.} Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Gò Công với giá trung bình, vào buổi trưa (10h - 14h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Mắm tôm chà Gò Công.
+
+$P2 \wedge M1 \wedge X2 \wedge G2 \wedge T2 \wedge K1 \wedge V6 \to Q19.$
+
+\textbf{20.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Gò Công với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí lề đường thì bạn nên đến Bún suông Gò Công.
+
+$P2 \wedge M1 \wedge X2 \wedge G1 \wedge T1 \wedge K1 \wedge V1 \to Q20.$
+
+\textbf{21.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Gò Công với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí sân vườn thì bạn nên đến Quán Bò Tơ Gò Công.
+
+$P2 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K1 \wedge V7 \to Q21.$
+
+\textbf{22.} Nếu bạn muốn ăn lẩu - nướng, đi theo gia đình, ở Gò Công với mức giá cao, vào buổi tối (18h - 22h), không gian nhậu ồn ào náo nhiệt, vị trí ven đồng/nông thôn thì bạn nên đến Lẩu gà lá giang Gò Công.
+
+$P2 \wedge M3 \wedge X3 \wedge G2 \wedge T4 \wedge K3 \wedge V9 \to Q22.$
+
+\textbf{23.} Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Gò Công với giá trung bình, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bánh xèo tôm nhảy Gò Công.
+
+$P2 \wedge M1 \wedge X2 \wedge G2 \wedge T4 \wedge K1 \wedge V6 \to Q23.$
+
+\textbf{24.} Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Gò Công với giá rẻ, vào buổi tối (18h - 22h), không gian đường phố, vị trí chợ/khu ẩm thực thì bạn nên đến Chè nếp than Gò Công.
+
+$P2 \wedge M4 \wedge X1 \wedge G1 \wedge T4 \wedge K6 \wedge V8 \to Q24.$
+
+\textbf{25.} Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Gò Công với giá rẻ, vào buổi khuya (22h - 6h), không gian đường phố, vị trí lề đường thì bạn nên đến Cơm tấm đêm Gò Công.
+
+$P2 \wedge M5 \wedge X1 \wedge G1 \wedge T5 \wedge K6 \wedge V1 \to Q25.$
+
+\textbf{26.} Nếu bạn muốn ăn cơm - phở - bún, tiếp khách sang trọng, ở Cai Lậy - Cái Bè với mức giá rất cao, thời gian cả ngày (mở cửa cả ngày), không gian sân vườn thiên nhiên, vị trí khu du lịch thì bạn nên đến Mekong Rest Stop Cái Bè.
+
+$P3 \wedge M5 \wedge X4 \wedge G4 \wedge T6 \wedge K5 \wedge V10 \to Q26.$
+
+\textbf{27.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Cai Lậy - Cái Bè với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí sân vườn thì bạn nên đến Lẩu Dê Cai Lậy.
+
+$P3 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K1 \wedge V7 \to Q27.$
+
+\textbf{28.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Cai Lậy - Cái Bè với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí lề đường thì bạn nên đến Bún riêu cua ốc Cai Lậy.
+
+$P3 \wedge M1 \wedge X2 \wedge G1 \wedge T1 \wedge K1 \wedge V1 \to Q28.$
+
+\textbf{29.} Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Cai Lậy - Cái Bè với mức giá cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí sân vườn thì bạn nên đến Quán Cây Bưởi Cai Lậy.
+
+$P3 \wedge M1 \wedge X3 \wedge G2 \wedge T2 \wedge K5 \wedge V7 \to Q29.$
+
+\textbf{30.} Nếu bạn muốn món đặc sản địa phương, đi nhóm bạn, ở Cai Lậy - Cái Bè với mức giá cao, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí bờ sông thì bạn nên đến Lẩu mắm Cái Bè.
+
+$P3 \wedge M1 \wedge X3 \wedge G3 \wedge T4 \wedge K4 \wedge V3 \to Q30.$
+
+\textbf{31.} Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Cai Lậy - Cái Bè với giá rẻ, vào buổi sáng (6h - 11h), không gian đường phố, vị trí bờ sông thì bạn nên đến Ẩm thực thuyền Chợ Nổi Cái Bè.
+
+$P3 \wedge M4 \wedge X1 \wedge G1 \wedge T1 \wedge K6 \wedge V3 \to Q31.$
+
+\textbf{32.} Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Cai Lậy - Cái Bè với mức giá cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí khu du lịch thì bạn nên đến Nhà hàng Xẻo Mây Cái Bè.
+
+$P3 \wedge M5 \wedge X3 \wedge G2 \wedge T2 \wedge K5 \wedge V10 \to Q32.$
+
+\textbf{33.} Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Cai Lậy - Cái Bè với giá rẻ, vào buổi tối (18h - 22h), không gian đường phố, vị trí bờ sông thì bạn nên đến Bánh tráng nướng Cái Bè.
+
+$P3 \wedge M4 \wedge X1 \wedge G3 \wedge T4 \wedge K6 \wedge V3 \to Q33.$
+
+\textbf{34.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Cai Lậy - Cái Bè với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí chợ/khu ẩm thực thì bạn nên đến Bánh canh giò heo Cai Lậy.
+
+$P3 \wedge M1 \wedge X2 \wedge G1 \wedge T1 \wedge K1 \wedge V8 \to Q34.$
+
+\textbf{35.} Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Cai Lậy - Cái Bè với giá trung bình, vào buổi khuya (22h - 6h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Quán Ốc Đêm Cai Lậy.
+
+$P3 \wedge M4 \wedge X2 \wedge G3 \wedge T5 \wedge K4 \wedge V1 \to Q35.$
+
+\textbf{36.} Nếu bạn muốn ăn lẩu - nướng, đi theo gia đình, ở Cai Lậy - Cái Bè với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Lẩu bò Ba Lợi.
+
+$P3 \wedge M3 \wedge X3 \wedge G2 \wedge T4 \wedge K1 \wedge V6 \to Q36.$
+
+\textbf{37.} Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Cai Lậy - Cái Bè với mức giá cao, vào buổi trưa (10h - 14h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Cơm niêu Cái Bè.
+
+$P3 \wedge M5 \wedge X3 \wedge G2 \wedge T2 \wedge K2 \wedge V6 \to Q37.$
+
+\textbf{38.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Cai Lậy - Cái Bè với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Hủ tiếu mực Cai Lậy.
+
+$P3 \wedge M1 \wedge X2 \wedge G1 \wedge T1 \wedge K1 \wedge V6 \to Q38.$
+
+\textbf{39.} Nếu bạn muốn ăn cơm - phở - bún, đi nhóm bạn, ở Cai Lậy - Cái Bè với giá trung bình, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí lề đường thì bạn nên đến Cháo vịt Cai Lậy.
+
+$P3 \wedge M5 \wedge X2 \wedge G3 \wedge T4 \wedge K1 \wedge V1 \to Q39.$
+
+\textbf{40.} Nếu bạn muốn ăn cơm - phở - bún, tiếp khách sang trọng, ở Cai Lậy - Cái Bè với mức giá rất cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí khu du lịch thì bạn nên đến Quán ăn sinh thái Cái Bè.
+
+$P3 \wedge M5 \wedge X4 \wedge G4 \wedge T2 \wedge K5 \wedge V10 \to Q40.$
+
+\textbf{41.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Châu Thành - Chợ Gạo - Tân Phước với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí lề đường thì bạn nên đến Bún thịt nướng Châu Thành.
+
+$P4 \wedge M1 \wedge X2 \wedge G1 \wedge T1 \wedge K1 \wedge V1 \to Q41.$
+
+\textbf{42.} Nếu bạn muốn món chay, đi theo gia đình, ở Châu Thành - Chợ Gạo - Tân Phước với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Quán chay Châu Thành.
+
+$P4 \wedge M6 \wedge X2 \wedge G2 \wedge T6 \wedge K1 \wedge V6 \to Q42.$
+
+\textbf{43.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Châu Thành - Chợ Gạo - Tân Phước với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí sân vườn thì bạn nên đến Lẩu cá lóc Chợ Gạo.
+
+$P4 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K1 \wedge V7 \to Q43.$
+
+\textbf{44.} Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Châu Thành - Chợ Gạo - Tân Phước với mức giá cao, vào buổi tối (18h - 22h), không gian nhậu ồn ào náo nhiệt, vị trí ven đồng/nông thôn thì bạn nên đến Gà hầm sả Chợ Gạo.
+
+$P4 \wedge M5 \wedge X3 \wedge G2 \wedge T4 \wedge K3 \wedge V9 \to Q44.$
+
+\textbf{45.} Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Châu Thành - Chợ Gạo - Tân Phước với giá rẻ, vào buổi chiều (14h - 17h), không gian đường phố, vị trí chợ/khu ẩm thực thì bạn nên đến Bánh bèo Chợ Gạo.
+
+$P4 \wedge M4 \wedge X1 \wedge G1 \wedge T3 \wedge K6 \wedge V8 \to Q45.$
+
+\textbf{46.} Nếu bạn muốn món đặc sản địa phương, đi nhóm bạn, ở Châu Thành - Chợ Gạo - Tân Phước với mức giá cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí ven đồng/nông thôn thì bạn nên đến Quán Khóm Tân Phước.
+
+$P4 \wedge M1 \wedge X3 \wedge G3 \wedge T2 \wedge K5 \wedge V9 \to Q46.$
+
+\textbf{47.} Nếu bạn muốn món chay, đi một mình, ở Châu Thành - Chợ Gạo - Tân Phước với giá rẻ, vào buổi trưa (10h - 14h), không gian quán bình dân, vị trí khu du lịch thì bạn nên đến Cơm chay Tân Phước.
+
+$P4 \wedge M6 \wedge X1 \wedge G1 \wedge T2 \wedge K1 \wedge V10 \to Q47.$
+
+\textbf{48.} Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Châu Thành - Chợ Gạo - Tân Phước với mức giá cao, vào buổi trưa (10h - 14h), không gian nhậu ồn ào náo nhiệt, vị trí bờ sông thì bạn nên đến Cá lăng nấu ngót Chợ Gạo.
+
+$P4 \wedge M5 \wedge X3 \wedge G2 \wedge T2 \wedge K3 \wedge V3 \to Q48.$
+
+\textbf{49.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Châu Thành - Chợ Gạo - Tân Phước với mức giá cao, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Quán nướng ngói Châu Thành.
+
+$P4 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K4 \wedge V1 \to Q49.$
+
+\textbf{50.} Nếu bạn muốn món đặc sản địa phương, đi nhóm bạn, ở Châu Thành - Chợ Gạo - Tân Phước với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí ven đồng/nông thôn thì bạn nên đến Đặc sản rắn Tân Phước.
+
+$P4 \wedge M1 \wedge X3 \wedge G3 \wedge T4 \wedge K1 \wedge V9 \to Q50.$
+
+\textbf{51.} Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Cao Lãnh với mức giá cao, vào buổi tối (18h - 22h), không gian nhậu ồn ào náo nhiệt, vị trí trong tòa nhà thì bạn nên đến Lẩu mắm Tám Lợi.
+
+$P5 \wedge M1 \wedge X3 \wedge G2 \wedge T4 \wedge K3 \wedge V6 \to Q51.$
+
+\textbf{52.} Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Cao Lãnh với giá rẻ, vào buổi khuya (22h - 6h), không gian đường phố, vị trí chợ/khu ẩm thực thì bạn nên đến Chợ đêm Cao Lãnh.
+
+$P5 \wedge M4 \wedge X1 \wedge G3 \wedge T5 \wedge K6 \wedge V8 \to Q52.$
+
+\textbf{53.} Nếu bạn muốn món đặc sản địa phương, tiếp khách sang trọng, ở Cao Lãnh với mức giá rất cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí khu du lịch thì bạn nên đến Nhà hàng sinh thái Xẻo Quýt.
+
+$P5 \wedge M1 \wedge X4 \wedge G4 \wedge T2 \wedge K5 \wedge V10 \to Q53.$
+
+\textbf{54.} Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Cao Lãnh với mức giá cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí khu du lịch thì bạn nên đến Ẩm thực Gáo Giồng.
+
+$P5 \wedge M1 \wedge X3 \wedge G2 \wedge T2 \wedge K5 \wedge V10 \to Q54.$
+
+\textbf{55.} Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Cao Lãnh với giá trung bình, vào buổi trưa (10h - 14h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Cơm gà Cao Lãnh.
+
+$P5 \wedge M5 \wedge X2 \wedge G1 \wedge T2 \wedge K2 \wedge V6 \to Q55.$
+
+\textbf{56.} Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Cao Lãnh với giá trung bình, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Quán ốc 123.
+
+$P5 \wedge M4 \wedge X2 \wedge G3 \wedge T4 \wedge K4 \wedge V1 \to Q56.$
+
+\textbf{57.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Cao Lãnh với mức giá cao, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí sân vườn thì bạn nên đến Bò Tơ 5 Sánh Cao Lãnh.
+
+$P5 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K4 \wedge V7 \to Q57.$
+
+\textbf{58.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Cao Lãnh với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Hủ tiếu Nam Vang Thành Đạt.
+
+$P5 \wedge M1 \wedge X2 \wedge G1 \wedge T1 \wedge K1 \wedge V6 \to Q58.$
+
+\textbf{59.} Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Cao Lãnh với giá trung bình, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bánh xèo Hồng Ngọc.
+
+$P5 \wedge M1 \wedge X2 \wedge G2 \wedge T4 \wedge K1 \wedge V6 \to Q59.$
+
+\textbf{60.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Cao Lãnh với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí sân vườn thì bạn nên đến Quán Làng Nướng Cao Lãnh.
+
+$P5 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K1 \wedge V7 \to Q60.$
+
+\textbf{61.} Nếu bạn muốn ăn lẩu - nướng, đi theo gia đình, ở Cao Lãnh với mức giá cao, vào buổi tối (18h - 22h), không gian nhậu ồn ào náo nhiệt, vị trí trong tòa nhà thì bạn nên đến Lẩu cua đồng Cao Lãnh.
+
+$P5 \wedge M3 \wedge X3 \wedge G2 \wedge T4 \wedge K3 \wedge V6 \to Q61.$
+
+\textbf{62.} Nếu bạn muốn món chay, đi theo gia đình, ở Cao Lãnh với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Quán chay Hoa Sen.
+
+$P5 \wedge M6 \wedge X2 \wedge G2 \wedge T6 \wedge K1 \wedge V6 \to Q62.$
+
+\textbf{63.} Nếu bạn muốn món đặc sản địa phương, đi nhóm bạn, ở Cao Lãnh với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí ven đồng/nông thôn thì bạn nên đến Chuột đồng nướng quay lu.
+
+$P5 \wedge M1 \wedge X3 \wedge G3 \wedge T4 \wedge K1 \wedge V9 \to Q63.$
+
+\textbf{64.} Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Cao Lãnh với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Trà sữa Làng Hoa Cao Lãnh.
+
+$P5 \wedge M4 \wedge X2 \wedge G3 \wedge T6 \wedge K2 \wedge V6 \to Q64.$
+
+\textbf{65.} Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Cao Lãnh với giá rẻ, vào buổi chiều (14h - 17h), không gian đường phố, vị trí lề đường thì bạn nên đến Bánh cống Cô Thu.
+
+$P5 \wedge M4 \wedge X1 \wedge G1 \wedge T3 \wedge K6 \wedge V1 \to Q65.$
+
+\textbf{66.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Sa Đéc với giá rẻ, thời gian cả ngày (mở cửa cả ngày), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Hủ tiếu Bà Sẩm.
+
+$P6 \wedge M1 \wedge X1 \wedge G1 \wedge T6 \wedge K1 \wedge V6 \to Q66.$
+
+\textbf{67.} Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Sa Đéc với giá trung bình, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí chợ/khu ẩm thực thì bạn nên đến Khu ẩm thực Làng Bột Sa Đéc.
+
+$P6 \wedge M1 \wedge X2 \wedge G2 \wedge T2 \wedge K5 \wedge V8 \to Q67.$
+
+\textbf{68.} Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Sa Đéc với giá trung bình, thời gian cả ngày (m mở cửa cả ngày), không gian sân vườn thiên nhiên, vị trí khu du lịch thì bạn nên đến Cafe Làng Hoa Sa Đéc.
+
+$P6 \wedge M4 \wedge X2 \wedge G3 \wedge T6 \wedge K5 \wedge V10 \to Q68.$
+
+\textbf{69.} Nếu bạn muốn ăn cơm - phở - bún, tiếp khách sang trọng, ở Sa Đéc với mức giá cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí khu du lịch thì bạn nên đến Quán ăn Rừng Hoa.
+
+$P6 \wedge M5 \wedge X3 \wedge G4 \wedge T2 \wedge K5 \wedge V10 \to Q69.$
+
+\textbf{70.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Sa Đéc với giá rẻ, vào buổi sáng (6h - 11h), không gian đường phố, vị trí chợ/khu ẩm thực thì bạn nên đến Bánh tằm bì Sa Đéc.
+
+$P6 \wedge M1 \wedge X1 \wedge G1 \wedge T1 \wedge K6 \wedge V8 \to Q70.$
+
+\textbf{71.} Nếu bạn muốn món chay, đi một mình, ở Sa Đéc với giá rẻ, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong hẻm thì bạn nên đến Hủ tiếu chay Kiến An Cung.
+
+$P6 \wedge M6 \wedge X1 \wedge G1 \wedge T1 \wedge K1 \wedge V2 \to Q71.$
+
+\textbf{72.} Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Sa Đéc với giá trung bình, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí bờ sông thì bạn nên đến Quán Ốc Phương Sa Đéc.
+
+$P6 \wedge M4 \wedge X2 \wedge G3 \wedge T4 \wedge K4 \wedge V3 \to Q72.$
+
+\textbf{73.} Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Sa Đéc với giá trung bình, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bánh xèo dì Dân.
+
+$P6 \wedge M1 \wedge X2 \wedge G2 \wedge T4 \wedge K1 \wedge V6 \to Q73.$
+
+\textbf{74.} Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Sa Đéc với giá rẻ, vào buổi tối (18h - 22h), không gian đường phố, vị trí lề đường thì bạn nên đến Chè đậu đỏ Sa Đéc.
+
+$P6 \wedge M4 \wedge X1 \wedge G1 \wedge T4 \wedge K6 \wedge V1 \to Q74.$
+
+\textbf{75.} Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Sa Đéc với giá trung bình, vào buổi trưa (10h - 14h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Cơm gà xối mỡ Hải Yến.
+
+$P6 \wedge M5 \wedge X2 \wedge G1 \wedge T2 \wedge K2 \wedge V6 \to Q75.$
+
+\textbf{76.} Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Lai Vung - Lấp Vò với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Lò nem Giáo Thơ Lai Vung.
+
+$P7 \wedge M1 \wedge X2 \wedge G2 \wedge T6 \wedge K1 \wedge V6 \to Q76.$
+
+\textbf{77.} Nếu bạn muốn món đặc sản địa phương, đi nhóm bạn, ở Lai Vung - Lấp Vò với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Lò nem Út Thẳng Lai Vung.
+
+$P7 \wedge M1 \wedge X2 \wedge G3 \wedge T6 \wedge K1 \wedge V6 \to Q77.$
+
+\textbf{78.} Nếu bạn muốn món đặc sản địa phương, đi nhóm bạn, ở Lai Vung - Lấp Vò với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí bờ sông thì bạn nên đến Cá lóc nướng trui Lai Vung.
+
+$P7 \wedge M1 \wedge X3 \wedge G3 \wedge T4 \wedge K1 \wedge V3 \to Q78.$
+
+\textbf{79.} Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Lai Vung - Lấp Vò với mức giá cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí ven đồng/nông thôn thì bạn nên đến Quán ăn đồng quê Lai Vung.
+
+$P7 \wedge M5 \wedge X3 \wedge G2 \wedge T2 \wedge K5 \wedge V9 \to Q79.$
+
+\textbf{80.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Lai Vung - Lấp Vò với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Lẩu bò Lấp Vò.
+
+$P7 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K1 \wedge V6 \to Q80.$
+
+\textbf{81.} Nếu bạn muốn món đặc sản địa phương, tiếp khách sang trọng, ở Lai Vung - Lấp Vò với mức giá cao, vào buổi tối (18h - 22h), không gian sân vườn thiên nhiên, vị trí sân vườn thì bạn nên đến Gà nướng đất sét Lấp Vò.
+
+$P7 \wedge M1 \wedge X3 \wedge G4 \wedge T4 \wedge K5 \wedge V7 \to Q81.$
+
+\textbf{82.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Lai Vung - Lấp Vò với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí chợ/khu ẩm thực thì bạn nên đến Bún cá Lấp Vò.
+
+$P7 \wedge M1 \wedge X2 \wedge G1 \wedge T1 \wedge K1 \wedge V8 \to Q82.$
+
+\textbf{83.} Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Lai Vung - Lấp Vò với giá trung bình, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bánh xèo Lai Vung.
+
+$P7 \wedge M1 \wedge X2 \wedge G2 \wedge T4 \wedge K1 \wedge V6 \to Q83.$
+
+\textbf{84.} Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Lai Vung - Lấp Vò với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Cháo cá lóc Lấp Vò.
+
+$P7 \wedge M1 \wedge X3 \wedge G2 \wedge T4 \wedge K1 \wedge V6 \to Q84.$
+
+\textbf{85.} Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Lai Vung - Lấp Vò với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian gia đình, vị trí khu du lịch thì bạn nên đến Trạm dừng chân Lai Vung.
+
+$P7 \wedge M5 \wedge X2 \wedge G2 \wedge T6 \wedge K2 \wedge V10 \to Q85.$
+
+\textbf{86.} Nếu bạn muốn món đặc sản địa phương, tiếp khách sang trọng, ở Tháp Mười - Tam Nông với mức giá cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí bờ hồ/ao sen thì bạn nên đến Khu ẩm thực Đồng Sen Tháp Mười.
+
+$P8 \wedge M1 \wedge X3 \wedge G4 \wedge T2 \wedge K5 \wedge V4 \to Q86.$
+
+\textbf{87.} Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Tháp Mười - Tam Nông với mức giá cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí bờ hồ/ao sen thì bạn nên đến Nhà hàng sinh thái Đồng Sen.
+
+$P8 \wedge M5 \wedge X3 \wedge G2 \wedge T2 \wedge K5 \wedge V4 \to Q87.$
+
+\textbf{88.} Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Tháp Mười - Tam Nông với giá trung bình, vào buổi trưa (10h - 14h), không gian quán bình dân, vị trí ven đồng/nông thôn thì bạn nên đến Canh chua cá lóc Tháp Mười.
+
+$P8 \wedge M1 \wedge X2 \wedge G2 \wedge T2 \wedge K1 \wedge V9 \to Q88.$
+
+\textbf{89.} Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Tháp Mười - Tam Nông với giá rẻ, thời gian cả ngày (mở cửa cả ngày), không gian quán bình dân, vị trí lề đường thì bạn nên đến Sữa sen Tháp Mười.
+
+$P8 \wedge M4 \wedge X1 \wedge G1 \wedge T6 \wedge K1 \wedge V1 \to Q89.$
+
+\textbf{90.} Nếu bạn muốn món đặc sản địa phương, đi nhóm bạn, ở Tháp Mười - Tam Nông với mức giá cao, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí trong tòa nhà thì bạn nên đến Lẩu cá linh Tràm Chim.
+
+$P8 \wedge M1 \wedge X3 \wedge G3 \wedge T4 \wedge K4 \wedge V6 \to Q90.$
+
+\textbf{91.} Nếu bạn muốn ăn cơm - phở - bún, tiếp khách sang trọng, ở Tháp Mười - Tam Nông với mức giá rất cao, vào buổi trưa (10h - 14h), không gian sân vườn thiên nhiên, vị trí khu du lịch thì bạn nên đến Nhà hàng VQG Tràm Chim.
+
+$P8 \wedge M5 \wedge X4 \wedge G4 \wedge T2 \wedge K5 \wedge V10 \to Q91.$
+
+\textbf{92.} Nếu bạn muốn món đặc sản địa phương, đi nhóm bạn, ở Tháp Mười - Tam Nông với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí ven đồng/nông thôn thì bạn nên đến Chuột đồng nướng lu Tam Nông.
+
+$P8 \wedge M1 \wedge X3 \wedge G3 \wedge T4 \wedge K1 \wedge V9 \to Q92.$
+
+\textbf{93.} Nếu bạn muốn món đặc sản địa phương, đi nhóm bạn, ở Tháp Mười - Tam Nông với giá trung bình, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí bờ sông thì bạn nên đến Khô cá lóc trộn gỏi sầu đâu.
+
+$P8 \wedge M1 \wedge X2 \wedge G3 \wedge T4 \wedge K1 \wedge V3 \to Q93.$
+
+\textbf{94.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Tháp Mười - Tam Nông với mức giá cao, vào buổi tối (18h - 22h), không gian sân vườn thiên nhiên, vị trí ven đồng/nông thôn thì bạn nên đến Quán nhậu ven rừng Tam Nông.
+
+$P8 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K5 \wedge V9 \to Q94.$
+
+\textbf{95.} Nếu bạn muốn ăn vặt - giải khát, đi theo gia đình, ở Tháp Mười - Tam Nông với giá trung bình, vào buổi khuya (22h - 6h), không gian quán bình dân, vị trí lề đường thì bạn nên đến Quán ốc đồng Tam Nông.
+
+$P8 \wedge M4 \wedge X2 \wedge G2 \wedge T5 \wedge K1 \wedge V1 \to Q95.$
+
+\textbf{96.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Hồng Ngự với mức giá cao, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí trong tòa nhà thì bạn nên đến Bò nướng ngói Phù Đổng Hồng Ngự.
+
+$P9 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K4 \wedge V6 \to Q96.$
+
+\textbf{97.} Nếu bạn muốn ăn lẩu - nướng, đi theo gia đình, ở Hồng Ngự với mức giá cao, vào buổi tối (18h - 22h), không gian nhậu ồn ào náo nhiệt, vị trí trong tòa nhà thì bạn nên đến Lẩu cua đồng Hồng Ngự.
+
+$P9 \wedge M3 \wedge X3 \wedge G2 \wedge T4 \wedge K3 \wedge V6 \to Q97.$
+
+\textbf{98.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Hồng Ngự với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí chợ/khu ẩm thực thì bạn nên đến Bún chả cá Hồng Ngự.
+
+$P9 \wedge M1 \wedge X2 \wedge G1 \wedge T1 \wedge K1 \wedge V8 \to Q98.$
+
+\textbf{99.} Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Hồng Ngự với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian quán bình dân, vị trí lề đường thì bạn nên đến Cơm tấm Hồng Ngự.
+
+$P9 \wedge M5 \wedge X2 \wedge G1 \wedge T6 \wedge K1 \wedge V1 \to Q99.$
+
+\textbf{100.} Nếu bạn muốn món đặc sản địa phương, đi nhóm bạn, ở Hồng Ngự với mức giá cao, vào buổi tối (18h - 22h), không gian sân vườn thiên nhiên, vị trí bờ sông thì bạn nên đến Cá trê nướng mắm gừng Hồng Ngự.
+
+$P9 \wedge M1 \wedge X3 \wedge G3 \wedge T4 \wedge K5 \wedge V3 \to Q100.$
+
+\textbf{101.} Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Mỹ Tho với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bún bò Huế Mỹ Tho.
+
+$P1 \wedge M5 \wedge X2 \wedge G1 \wedge T1 \wedge K1 \wedge V6 \to Q101.$
+
+\textbf{102.} Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Mỹ Tho với giá rẻ, vào buổi trưa (10h - 14h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Cơm gà xối mỡ 279 Mỹ Tho.
+
+$P1 \wedge M5 \wedge X1 \wedge G1 \wedge T2 \wedge K1 \wedge V6 \to Q102.$
+
+\textbf{103.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Mỹ Tho với giá trung bình, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí bờ sông thì bạn nên đến Quán nhậu Đảo Ngọc Mỹ Tho.
+
+$P1 \wedge M3 \wedge X2 \wedge G3 \wedge T4 \wedge K4 \wedge V3 \to Q103.$
+
+\textbf{104.} Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Mỹ Tho với giá rẻ, vào buổi tối (18h - 22h), không gian đường phố, vị trí lề đường thì bạn nên đến Kem xôi dừa Mỹ Tho.
+
+$P1 \wedge M4 \wedge X1 \wedge G3 \wedge T4 \wedge K6 \wedge V1 \to Q104.$
+
+\textbf{105.} Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Mỹ Tho với giá trung bình, vào buổi chiều (14h - 17h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bánh canh cua Mỹ Tho.
+
+$P1 \wedge M1 \wedge X2 \wedge G2 \wedge T3 \wedge K1 \wedge V6 \to Q105.$
+
+\textbf{106.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Mỹ Tho với giá trung bình, vào buổi tối (18h - 22h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Lẩu thái Tomyum Mỹ Tho.
+
+$P1 \wedge M3 \wedge X2 \wedge G3 \wedge T4 \wedge K2 \wedge V6 \to Q106.$
+
+\textbf{107.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Mỹ Tho với giá trung bình, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Quán nướng BBQ Mỹ Tho.
+
+$P1 \wedge M3 \wedge X2 \wedge G3 \wedge T4 \wedge K4 \wedge V1 \to Q107.$
+
+\textbf{108.} Nếu bạn muốn ăn vặt - giải khát, đi theo gia đình, ở Mỹ Tho với giá rẻ, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Chè Thái Mỹ Tho.
+
+$P1 \wedge M4 \wedge X1 \wedge G2 \wedge T4 \wedge K1 \wedge V6 \to Q108.$
+
+\textbf{109.} Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Mỹ Tho với giá rẻ, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong hẻm thì bạn nên đến Bánh ướt lòng gà Mỹ Tho.
+
+$P1 \wedge M4 \wedge X1 \wedge G1 \wedge T1 \wedge K1 \wedge V2 \to Q109.$
+
+\textbf{110.} Nếu bạn muốn ăn hải sản, đi nhóm bạn, ở Mỹ Tho với giá rẻ, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Quán ốc Hương Biển Mỹ Tho.
+
+$P1 \wedge M2 \wedge X1 \wedge G3 \wedge T4 \wedge K4 \wedge V1 \to Q110.$
+
+\textbf{111.} Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Gò Công với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí chợ/khu ẩm thực thì bạn nên đến Bún mắm Gò Công.
+
+$P2 \wedge M1 \wedge X2 \wedge G2 \wedge T1 \wedge K1 \wedge V8 \to Q111.$
+
+\textbf{112.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Gò Công với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Hủ tiếu mực Gò Công.
+
+$P2 \wedge M1 \wedge X2 \wedge G1 \wedge T1 \wedge K1 \wedge V6 \to Q112.$
+
+\textbf{113.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Gò Công với mức giá cao, vào buổi tối (18h - 22h), không gian nhậu ồn ào náo nhiệt, vị trí ven đồng/nông thôn thì bạn nên đến Lẩu cá bớp Gò Công.
+
+$P2 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K3 \wedge V9 \to Q113.$
+
+\textbf{114.} Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Gò Công với giá rẻ, vào buổi khuya (22h - 6h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Quán ốc Đêm Gò Công.
+
+$P2 \wedge M4 \wedge X1 \wedge G3 \wedge T5 \wedge K4 \wedge V1 \to Q114.$
+
+\textbf{115.} Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Gò Công với giá rẻ, thời gian cả ngày (mở cửa cả ngày), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Trà sữa Mixue Gò Công.
+
+$P2 \wedge M4 \wedge X1 \wedge G3 \wedge T6 \wedge K2 \wedge V6 \to Q115.$
+
+\textbf{116.} Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Gò Công với giá rẻ, vào buổi chiều (14h - 17h), không gian quán bình dân, vị trí trong hẻm thì bạn nên đến Bánh bèo mặn Gò Công.
+
+$P2 \wedge M4 \wedge X1 \wedge G1 \wedge T3 \wedge K1 \wedge V2 \to Q116.$
+
+\textbf{117.} Nếu bạn muốn ăn cơm - phở - bún, tiếp khách sang trọng, ở Gò Công với giá trung bình, vào buổi trưa (10h - 14h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Cơm niêu Hương Đồng Gò Công.
+
+$P2 \wedge M5 \wedge X2 \wedge G4 \wedge T2 \wedge K2 \wedge V6 \to Q117.$
+
+\textbf{118.} Nếu bạn muốn món chay, đi theo gia đình, ở Gò Công với giá rẻ, thời gian cả ngày (mở cửa cả ngày), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Quán chay An Lạc Gò Công.
+
+$P2 \wedge M6 \wedge X1 \wedge G2 \wedge T6 \wedge K1 \wedge V6 \to Q118.$
+
+\textbf{119.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Gò Công với mức giá cao, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Bò nướng lu Gò Công.
+
+$P2 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K4 \wedge V1 \to Q119.$
+
+\textbf{120.} Nếu bạn muốn ăn hải sản, đi nhóm bạn, ở Gò Công với giá trung bình, vào buổi tối (18h - 22h), không gian sân vườn thiên nhiên, vị trí bờ sông thì bạn nên đến Hải sản bình dân Biển Tân Thành.
+
+$P2 \wedge M2 \wedge X2 \wedge G3 \wedge T4 \wedge K5 \wedge V3 \to Q120.$
+
+\textbf{121.} Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Cai Lậy - Cái Bè với giá trung bình, vào buổi sáng (6h - 11h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Phở bò Phú Lộc Cai Lậy.
+
+$P3 \wedge M5 \wedge X2 \wedge G1 \wedge T1 \wedge K2 \wedge V6 \to Q121.$
+
+\textbf{122.} Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Cai Lậy - Cái Bè với giá trung bình, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bánh xèo miền Tây Cái Bè.
+
+$P3 \wedge M1 \wedge X2 \wedge G2 \wedge T4 \wedge K1 \wedge V6 \to Q122.$
+
+\textbf{123.} Nếu bạn muốn món chay, đi theo gia đình, ở Cai Lậy - Cái Bè với giá trung bình, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Lẩu nấm chay Cai Lậy.
+
+$P3 \wedge M6 \wedge X2 \wedge G2 \wedge T4 \wedge K1 \wedge V6 \to Q123.$
+
+\textbf{124.} Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Cai Lậy - Cái Bè với giá trung bình, vào buổi khuya (22h - 6h), không gian nhà hàng cao cấp, vị trí bờ sông thì bạn nên đến Quán ốc đêm Cái Bè.
+
+$P3 \wedge M4 \wedge X2 \wedge G3 \wedge T5 \wedge K4 \wedge V3 \to Q124.$
+
+\textbf{125.} Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Cai Lậy - Cái Bè với giá rẻ, vào buổi chiều (14h - 17h), không gian đường phố, vị trí chợ/khu ẩm thực thì bạn nên đến Bánh lọt xào Cai Lậy.
+
+$P3 \wedge M4 \wedge X1 \wedge G1 \wedge T3 \wedge K6 \wedge V8 \to Q125.$
+
+\textbf{126.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Cai Lậy - Cái Bè với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí lề đường thì bạn nên đến Gà nướng muối ớt Cai Lậy.
+
+$P3 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K1 \wedge V1 \to Q126.$
+
+\textbf{127.} Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Cai Lậy - Cái Bè với giá rẻ, vào buổi sáng (6h - 11h), không gian đường phố, vị trí bờ sông thì bạn nên đến Chè bà ba Cái Bè.
+
+$P3 \wedge M4 \wedge X1 \wedge G1 \wedge T1 \wedge K6 \wedge V3 \to Q127.$
+
+\textbf{128.} Nếu bạn muốn ăn hải sản, đi nhóm bạn, ở Cai Lậy - Cái Bè với mức giá cao, vào buổi tối (18h - 22h), không gian sân vườn thiên nhiên, vị trí bờ sông thì bạn nên đến Hải sản tươi sống Cái Bè.
+
+$P3 \wedge M2 \wedge X3 \wedge G3 \wedge T4 \wedge K5 \wedge V3 \to Q128.$
+
+\textbf{129.} Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Cai Lậy - Cái Bè với giá rẻ, vào buổi khuya (22h - 6h), không gian đường phố, vị trí lề đường thì bạn nên đến Cơm tấm đêm Cai Lậy.
+
+$P3 \wedge M5 \wedge X1 \wedge G1 \wedge T5 \wedge K6 \wedge V1 \to Q129.$
+
+\textbf{130.} Nếu bạn muốn ăn lẩu - nướng, đi theo gia đình, ở Cai Lậy - Cái Bè với giá trung bình, vào buổi tối (18h - 22h), không gian nhậu ồn ào náo nhiệt, vị trí trong tòa nhà thì bạn nên đến Lẩu cua đồng Cái Bè.
+
+$P3 \wedge M3 \wedge X2 \wedge G2 \wedge T4 \wedge K3 \wedge V6 \to Q130.$
+
+\textbf{131.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Cai Lậy - Cái Bè với giá rẻ, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bún riêu Cai Lậy.
+
+$P3 \wedge M1 \wedge X1 \wedge G1 \wedge T1 \wedge K1 \wedge V6 \to Q131.$
+
+\textbf{132.} Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Cai Lậy - Cái Bè với giá rẻ, vào buổi tối (18h - 22h), không gian đường phố, vị trí lề đường thì bạn nên đến Quán sinh tố Cái Bè.
+
+$P3 \wedge M4 \wedge X1 \wedge G1 \wedge T4 \wedge K6 \wedge V1 \to Q132.$
+
+\textbf{133.} Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Cai Lậy - Cái Bè với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bò né Cai Lậy.
+
+$P3 \wedge M5 \wedge X2 \wedge G2 \wedge T1 \wedge K1 \wedge V6 \to Q133.$
+
+\textbf{134.} Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Cai Lậy - Cái Bè với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Mì cay Seoul Cái Bè.
+
+$P3 \wedge M4 \wedge X2 \wedge G3 \wedge T6 \wedge K2 \wedge V6 \to Q134.$
+
+\textbf{135.} Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Cai Lậy - Cái Bè với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Bún đậu mắm tôm Cai Lậy.
+
+$P3 \wedge M4 \wedge X2 \wedge G3 \wedge T6 \wedge K2 \wedge V6 \to Q135.$
+
+\textbf{136.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Châu Thành - Chợ Gạo - Tân Phước với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí sân vườn thì bạn nên đến Lẩu bò Năm Ngọc Châu Thành.
+
+$P4 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K1 \wedge V7 \to Q136.$
+
+\textbf{137.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Châu Thành - Chợ Gạo - Tân Phước với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Hủ tiếu Nam Vang Chợ Gạo.
+
+$P4 \wedge M1 \wedge X2 \wedge G1 \wedge T1 \wedge K1 \wedge V6 \to Q137.$
+
+\textbf{138.} Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Châu Thành - Chợ Gạo - Tân Phước với giá rẻ, vào buổi chiều (14h - 17h), không gian đường phố, vị trí lề đường thì bạn nên đến Gỏi cuốn Châu Thành.
+
+$P4 \wedge M4 \wedge X1 \wedge G1 \wedge T3 \wedge K6 \wedge V1 \to Q138.$
+
+\textbf{139.} Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Châu Thành - Chợ Gạo - Tân Phước với giá trung bình, vào buổi tối (18h - 22h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Cháo ếch Singapore Tân Phước.
+
+$P4 \wedge M5 \wedge X2 \wedge G2 \wedge T4 \wedge K2 \wedge V6 \to Q139.$
+
+\textbf{140.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Châu Thành - Chợ Gạo - Tân Phước với giá rẻ, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí chợ/khu ẩm thực thì bạn nên đến Bánh canh bột xắt Chợ Gạo.
+
+$P4 \wedge M1 \wedge X1 \wedge G1 \wedge T1 \wedge K1 \wedge V8 \to Q140.$
+
+\textbf{141.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Châu Thành - Chợ Gạo - Tân Phước với giá trung bình, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Quán nhậu Lũy Bán Bích Châu Thành.
+
+$P4 \wedge M3 \wedge X2 \wedge G3 \wedge T4 \wedge K4 \wedge V1 \to Q141.$
+
+\textbf{142.} Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Châu Thành - Chợ Gạo - Tân Phước với giá rẻ, vào buổi chiều (14h - 17h), không gian đường phố, vị trí lề đường thì bạn nên đến Nước mía sầu riêng Chợ Gạo.
+
+$P4 \wedge M4 \wedge X1 \wedge G1 \wedge T3 \wedge K6 \wedge V1 \to Q142.$
+
+\textbf{143.} Nếu bạn muốn ăn hải sản, đi nhóm bạn, ở Châu Thành - Chợ Gạo - Tân Phước với mức giá cao, vào buổi tối (18h - 22h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Lẩu thái hải sản Tân Phước.
+
+$P4 \wedge M2 \wedge X3 \wedge G3 \wedge T4 \wedge K2 \wedge V6 \to Q143.$
+
+\textbf{144.} Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Châu Thành - Chợ Gạo - Tân Phước với giá trung bình, vào buổi trưa (10h - 14h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Cơm phần 68 Châu Thành.
+
+$P4 \wedge M5 \wedge X2 \wedge G2 \wedge T2 \wedge K1 \wedge V6 \to Q144.$
+
+\textbf{145.} Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Châu Thành - Chợ Gạo - Tân Phước với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Phở Chợ Gạo.
+
+$P4 \wedge M5 \wedge X2 \wedge G1 \wedge T1 \wedge K1 \wedge V6 \to Q145.$
+
+\textbf{146.} Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Châu Thành - Chợ Gạo - Tân Phước với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bún măng vịt Châu Thành.
+
+$P4 \wedge M1 \wedge X2 \wedge G2 \wedge T1 \wedge K1 \wedge V6 \to Q146.$
+
+\textbf{147.} Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Châu Thành - Chợ Gạo - Tân Phước với giá rẻ, vào buổi sáng (6h - 11h), không gian đường phố, vị trí lề đường thì bạn nên đến Bánh mì heo quay Chợ Gạo.
+
+$P4 \wedge M4 \wedge X1 \wedge G1 \wedge T1 \wedge K6 \wedge V1 \to Q147.$
+
+\textbf{148.} Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Châu Thành - Chợ Gạo - Tân Phước với giá rẻ, vào buổi chiều (14h - 17h), không gian đường phố, vị trí lề đường thì bạn nên đến Kem chuối Tân Phước.
+
+$P4 \wedge M4 \wedge X1 \wedge G1 \wedge T3 \wedge K6 \wedge V1 \to Q148.$
+
+\textbf{149.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Châu Thành - Chợ Gạo - Tân Phước với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí sân vườn thì bạn nên đến Lẩu cá kèo Châu Thành.
+
+$P4 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K1 \wedge V7 \to Q149.$
+
+\textbf{150.} Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Châu Thành - Chợ Gạo - Tân Phước với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Mì Quảng Chợ Gạo.
+
+$P4 \wedge M5 \wedge X2 \wedge G1 \wedge T1 \wedge K1 \wedge V6 \to Q150.$
+
+\textbf{151.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Cao Lãnh với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bún bò cay Cao Lãnh.
+
+$P5 \wedge M1 \wedge X2 \wedge G1 \wedge T1 \wedge K1 \wedge V6 \to Q151.$
+
+\textbf{152.} Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Cao Lãnh với giá trung bình, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Ốc đảo Cao Lãnh.
+
+$P5 \wedge M4 \wedge X2 \wedge G3 \wedge T4 \wedge K4 \wedge V1 \to Q152.$
+
+\textbf{153.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Cao Lãnh với mức giá cao, vào buổi tối (18h - 22h), không gian nhậu ồn ào náo nhiệt, vị trí trong tòa nhà thì bạn nên đến Lẩu gà ớt hiểm Cao Lãnh.
+
+$P5 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K3 \wedge V6 \to Q153.$
+
+\textbf{154.} Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Cao Lãnh với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bánh canh cá lóc Cao Lãnh.
+
+$P5 \wedge M1 \wedge X2 \wedge G2 \wedge T1 \wedge K1 \wedge V6 \to Q154.$
+
+\textbf{155.} Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Cao Lãnh với giá trung bình, vào buổi trưa (10h - 14h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Cơm thố Cao Lãnh.
+
+$P5 \wedge M5 \wedge X2 \wedge G2 \wedge T2 \wedge K2 \wedge V6 \to Q155.$
+
+\textbf{156.} Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Cao Lãnh với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Bún đậu Cao Lãnh.
+
+$P5 \wedge M4 \wedge X2 \wedge G3 \wedge T6 \wedge K2 \wedge V6 \to Q156.$
+
+\textbf{157.} Nếu bạn muốn món chay, đi theo gia đình, ở Cao Lãnh với giá rẻ, vào buổi trưa (10h - 14h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Quán chay Thiện Tâm Cao Lãnh.
+
+$P5 \wedge M6 \wedge X1 \wedge G2 \wedge T2 \wedge K1 \wedge V6 \to Q157.$
+
+\textbf{158.} Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Cao Lãnh với mức giá cao, thời gian cả ngày (mở cửa cả ngày), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Sushi Cao Lãnh.
+
+$P5 \wedge M5 \wedge X3 \wedge G2 \wedge T6 \wedge K2 \wedge V6 \to Q158.$
+
+\textbf{159.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Cao Lãnh với giá trung bình, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí lề đường thì bạn nên đến Lẩu bò nghĩa trang Cao Lãnh.
+
+$P5 \wedge M3 \wedge X2 \wedge G3 \wedge T4 \wedge K1 \wedge V1 \to Q159.$
+
+\textbf{160.} Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Cao Lãnh với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bánh hỏi mặt võng Cao Lãnh.
+
+$P5 \wedge M1 \wedge X2 \wedge G2 \wedge T1 \wedge K1 \wedge V6 \to Q160.$
+
+\textbf{161.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Sa Đéc với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Lẩu trâu Sa Đéc.
+
+$P6 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K1 \wedge V6 \to Q161.$
+
+\textbf{162.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Sa Đéc với giá rẻ, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Hủ tiếu khô Sa Đéc.
+
+$P6 \wedge M1 \wedge X1 \wedge G1 \wedge T1 \wedge K1 \wedge V6 \to Q162.$
+
+\textbf{163.} Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Sa Đéc với giá trung bình, vào buổi chiều (14h - 17h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bánh canh cua Sa Đéc.
+
+$P6 \wedge M1 \wedge X2 \wedge G2 \wedge T3 \wedge K1 \wedge V6 \to Q163.$
+
+\textbf{164.} Nếu bạn muốn ăn cơm - phở - bún, đi nhóm bạn, ở Sa Đéc với giá rẻ, vào buổi khuya (22h - 6h), không gian đường phố, vị trí lề đường thì bạn nên đến Cơm tấm đêm Sa Đéc.
+
+$P6 \wedge M5 \wedge X1 \wedge G3 \wedge T5 \wedge K6 \wedge V1 \to Q164.$
+
+\textbf{165.} Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Sa Đéc với giá trung bình, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí bờ sông thì bạn nên đến Quán ốc ven sông Sa Đéc.
+
+$P6 \wedge M4 \wedge X2 \wedge G3 \wedge T4 \wedge K4 \wedge V3 \to Q165.$
+
+\textbf{166.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Sa Đéc với mức giá cao, vào buổi tối (18h - 22h), không gian sân vườn thiên nhiên, vị trí khu du lịch thì bạn nên đến Gà nướng lu Sa Đéc.
+
+$P6 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K5 \wedge V10 \to Q166.$
+
+\textbf{167.} Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Sa Đéc với giá rẻ, vào buổi tối (18h - 22h), không gian đường phố, vị trí chợ/khu ẩm thực thì bạn nên đến Chè chuối nướng Sa Đéc.
+
+$P6 \wedge M4 \wedge X1 \wedge G1 \wedge T4 \wedge K6 \wedge V8 \to Q167.$
+
+\textbf{168.} Nếu bạn muốn món chay, đi theo gia đình, ở Sa Đéc với giá trung bình, vào buổi tối (18h - 22h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Lẩu nấm Sa Đéc.
+
+$P6 \wedge M6 \wedge X2 \wedge G2 \wedge T4 \wedge K2 \wedge V6 \to Q168.$
+
+\textbf{169.} Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Sa Đéc với giá trung bình, vào buổi trưa (10h - 14h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bún chả Sa Đéc.
+
+$P6 \wedge M5 \wedge X2 \wedge G1 \wedge T2 \wedge K1 \wedge V6 \to Q169.$
+
+\textbf{170.} Nếu bạn muốn ăn hải sản, đi nhóm bạn, ở Sa Đéc với mức giá cao, vào buổi tối (18h - 22h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Hải sản tươi Sa Đéc.
+
+$P6 \wedge M2 \wedge X3 \wedge G3 \wedge T4 \wedge K2 \wedge V6 \to Q170.$
+
+\textbf{171.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Lai Vung - Lấp Vò với mức giá cao, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Quán dê núi Lấp Vò.
+
+$P7 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K4 \wedge V1 \to Q171.$
+
+\textbf{172.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Lai Vung - Lấp Vò với giá rẻ, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí chợ/khu ẩm thực thì bạn nên đến Bún riêu Lai Vung.
+
+$P7 \wedge M1 \wedge X1 \wedge G1 \wedge T1 \wedge K1 \wedge V8 \to Q172.$
+
+\textbf{173.} Nếu bạn muốn ăn cơm - phở - bún, tiếp khách sang trọng, ở Lai Vung - Lấp Vò với giá trung bình, vào buổi trưa (10h - 14h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Cơm niêu Lấp Vò.
+
+$P7 \wedge M5 \wedge X2 \wedge G4 \wedge T2 \wedge K2 \wedge V6 \to Q173.$
+
+\textbf{174.} Nếu bạn muốn ăn cơm - phở - bún, đi theo gia đình, ở Lai Vung - Lấp Vò với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bò né Lai Vung.
+
+$P7 \wedge M5 \wedge X2 \wedge G2 \wedge T1 \wedge K1 \wedge V6 \to Q174.$
+
+\textbf{175.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Lai Vung - Lấp Vò với giá trung bình, vào buổi tối (18h - 22h), không gian sân vườn thiên nhiên, vị trí sân vườn thì bạn nên đến Quán nhậu sân vườn Lấp Vò.
+
+$P7 \wedge M3 \wedge X2 \wedge G3 \wedge T4 \wedge K5 \wedge V7 \to Q175.$
+
+\textbf{176.} Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Lai Vung - Lấp Vò với giá rẻ, vào buổi khuya (22h - 6h), không gian đường phố, vị trí lề đường thì bạn nên đến Cháo trắng hột vịt muối Lai Vung.
+
+$P7 \wedge M4 \wedge X1 \wedge G1 \wedge T5 \wedge K6 \wedge V1 \to Q176.$
+
+\textbf{177.} Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Lai Vung - Lấp Vò với giá trung bình, vào buổi khuya (22h - 6h), không gian nhà hàng cao cấp, vị trí lề đường thì bạn nên đến Ốc đêm Lấp Vò.
+
+$P7 \wedge M4 \wedge X2 \wedge G3 \wedge T5 \wedge K4 \wedge V1 \to Q177.$
+
+\textbf{178.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Lai Vung - Lấp Vò với giá rẻ, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong hẻm thì bạn nên đến Bánh canh bột lọc Lai Vung.
+
+$P7 \wedge M1 \wedge X1 \wedge G1 \wedge T1 \wedge K1 \wedge V2 \to Q178.$
+
+\textbf{179.} Nếu bạn muốn ăn lẩu - nướng, đi theo gia đình, ở Lai Vung - Lấp Vò với mức giá cao, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Lẩu cá thác lác Lấp Vò.
+
+$P7 \wedge M3 \wedge X3 \wedge G2 \wedge T4 \wedge K1 \wedge V6 \to Q179.$
+
+\textbf{180.} Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Lai Vung - Lấp Vò với giá rẻ, vào buổi tối (18h - 22h), không gian đường phố, vị trí lề đường thì bạn nên đến Trà chanh chém gió Lai Vung.
+
+$P7 \wedge M4 \wedge X1 \wedge G3 \wedge T4 \wedge K6 \wedge V1 \to Q180.$
+
+\textbf{181.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Tháp Mười - Tam Nông với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí chợ/khu ẩm thực thì bạn nên đến Bún nước lèo Tháp Mười.
+
+$P8 \wedge M1 \wedge X2 \wedge G1 \wedge T1 \wedge K1 \wedge V8 \to Q181.$
+
+\textbf{182.} Nếu bạn muốn ăn hải sản, đi nhóm bạn, ở Tháp Mười - Tam Nông với mức giá cao, vào buổi tối (18h - 22h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Lẩu cua biển Tháp Mười.
+
+$P8 \wedge M2 \wedge X3 \wedge G3 \wedge T4 \wedge K2 \wedge V6 \to Q182.$
+
+\textbf{183.} Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Tháp Mười - Tam Nông với giá rẻ, vào buổi trưa (10h - 14h), không gian quán bình dân, vị trí lề đường thì bạn nên đến Cơm bình dân Tam Nông.
+
+$P8 \wedge M5 \wedge X1 \wedge G1 \wedge T2 \wedge K1 \wedge V1 \to Q183.$
+
+\textbf{184.} Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Tháp Mười - Tam Nông với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Cháo lươn Tháp Mười.
+
+$P8 \wedge M1 \wedge X2 \wedge G2 \wedge T6 \wedge K1 \wedge V6 \to Q184.$
+
+\textbf{185.} Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Tháp Mười - Tam Nông với giá rẻ, thời gian cả ngày (mở cửa cả ngày), không gian đường phố, vị trí lề đường thì bạn nên đến Ốc luộc Tam Nông.
+
+$P8 \wedge M4 \wedge X1 \wedge G3 \wedge T6 \wedge K6 \wedge V1 \to Q185.$
+
+\textbf{186.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Tháp Mười - Tam Nông với mức giá cao, vào buổi tối (18h - 22h), không gian gia đình, vị trí ven đồng/nông thôn thì bạn nên đến Lẩu gà lá giang Tháp Mười.
+
+$P8 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K2 \wedge V9 \to Q186.$
+
+\textbf{187.} Nếu bạn muốn món đặc sản địa phương, đi theo gia đình, ở Tháp Mười - Tam Nông với giá trung bình, thời gian cả ngày (mở cửa cả ngày), không gian gia đình, vị trí sân vườn thì bạn nên đến Bánh xèo miền Tây Tam Nông.
+
+$P8 \wedge M1 \wedge X2 \wedge G2 \wedge T6 \wedge K2 \wedge V7 \to Q187.$
+
+\textbf{188.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Tháp Mười - Tam Nông với giá trung bình, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí lề đường thì bạn nên đến Quán nhậu bờ kè Tháp Mười.
+
+$P8 \wedge M3 \wedge X2 \wedge G3 \wedge T4 \wedge K1 \wedge V1 \to Q188.$
+
+\textbf{189.} Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Tháp Mười - Tam Nông với giá rẻ, thời gian cả ngày (mở cửa cả ngày), không gian nhậu ồn ào náo nhiệt, vị trí lề đường thì bạn nên đến Sinh tố hoa quả Tam Nông.
+
+$P8 \wedge M4 \wedge X1 \wedge G1 \wedge T6 \wedge K3 \wedge V1 \to Q189.$
+
+\textbf{190.} Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Tháp Mười - Tam Nông với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí trong hẻm thì bạn nên đến Phở bò Tháp Mười.
+
+$P8 \wedge M5 \wedge X2 \wedge G1 \wedge T1 \wedge K1 \wedge V2 \to Q190.$
+
+\textbf{191.} Nếu bạn muốn món đặc sản địa phương, đi một mình, ở Hồng Ngự với giá trung bình, vào buổi sáng (6h - 11h), không gian quán bình dân, vị trí bờ hồ/ao sen thì bạn nên đến Hủ tiếu Nam Vang Hồng Ngự.
+
+$P9 \wedge M1 \wedge X2 \wedge G1 \wedge T1 \wedge K1 \wedge V4 \to Q191.$
+
+\textbf{192.} Nếu bạn muốn ăn lẩu - nướng, đi theo gia đình, ở Hồng Ngự với mức giá cao, vào buổi tối (18h - 22h), không gian gia đình, vị trí bờ hồ/ao sen thì bạn nên đến Lẩu cá bớp Hồng Ngự.
+
+$P9 \wedge M3 \wedge X3 \wedge G2 \wedge T4 \wedge K2 \wedge V4 \to Q192.$
+
+\textbf{193.} Nếu bạn muốn ăn cơm - phở - bún, đi một mình, ở Hồng Ngự với giá trung bình, vào buổi trưa (10h - 14h), không gian quán bình dân, vị trí bờ hồ/ao sen thì bạn nên đến Cơm gà Hồng Ngự.
+
+$P9 \wedge M5 \wedge X2 \wedge G1 \wedge T2 \wedge K1 \wedge V4 \to Q193.$
+
+\textbf{194.} Nếu bạn muốn món chay, đi một mình, ở Hồng Ngự với giá rẻ, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Bánh xèo chay Hồng Ngự.
+
+$P9 \wedge M6 \wedge X1 \wedge G1 \wedge T4 \wedge K1 \wedge V6 \to Q194.$
+
+\textbf{195.} Nếu bạn muốn ăn vặt - giải khát, đi nhóm bạn, ở Hồng Ngự với giá trung bình, vào buổi khuya (22h - 6h), không gian nhà hàng cao cấp, vị trí bờ sông thì bạn nên đến Ốc đêm Hồng Ngự.
+
+$P9 \wedge M4 \wedge X2 \wedge G3 \wedge T5 \wedge K4 \wedge V3 \to Q195.$
+
+\textbf{196.} Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Hồng Ngự với giá rẻ, vào buổi tối (18h - 22h), không gian đường phố, vị trí chợ/khu ẩm thực thì bạn nên đến Chè thập cẩm Hồng Ngự.
+
+$P9 \wedge M4 \wedge X1 \wedge G1 \wedge T4 \wedge K6 \wedge V8 \to Q196.$
+
+\textbf{197.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Hồng Ngự với mức giá cao, vào buổi tối (18h - 22h), không gian nhà hàng cao cấp, vị trí trong tòa nhà thì bạn nên đến Nướng BBQ Hồng Ngự.
+
+$P9 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K4 \wedge V6 \to Q197.$
+
+\textbf{198.} Nếu bạn muốn ăn vặt - giải khát, đi một mình, ở Hồng Ngự với giá rẻ, vào buổi khuya (22h - 6h), không gian đường phố, vị trí lề đường thì bạn nên đến Cháo trắng lá dứa Hồng Ngự.
+
+$P9 \wedge M4 \wedge X1 \wedge G1 \wedge T5 \wedge K6 \wedge V1 \to Q198.$
+
+\textbf{199.} Nếu bạn muốn ăn hải sản, đi nhóm bạn, ở Hồng Ngự với giá trung bình, vào buổi tối (18h - 22h), không gian quán bình dân, vị trí trong tòa nhà thì bạn nên đến Hải sản bình dân Hồng Ngự.
+
+$P9 \wedge M2 \wedge X2 \wedge G3 \wedge T4 \wedge K1 \wedge V6 \to Q199.$
+
+\textbf{200.} Nếu bạn muốn ăn lẩu - nướng, đi nhóm bạn, ở Hồng Ngự với mức giá cao, vào buổi tối (18h - 22h), không gian gia đình, vị trí trong tòa nhà thì bạn nên đến Lẩu Thái tôm Hồng Ngự.
+
+$P9 \wedge M3 \wedge X3 \wedge G3 \wedge T4 \wedge K2 \wedge V6 \to Q200.$
+
+
+\chapter{XÂY DỰNG ỨNG DỤNG}
+
+\section{Giới thiệu về môi trường, ngôn ngữ cài đặt}
+Hệ chuyên gia tư vấn địa điểm ăn uống tại Đồng Tháp được phát triển nhằm hỗ trợ người dùng trong việc tìm kiếm và lựa chọn các địa điểm ẩm thực nổi bật tại địa phương. Dựa trên sở thích cá nhân, thời gian, mức giá và nhiều yếu tố khác, hệ thống sẽ đưa ra các gợi ý phù hợp, giúp người dùng tiết kiệm thời gian tìm kiếm thông tin.
+
+Hệ chuyên gia được lập trình bằng ngôn ngữ Python, sử dụng môi trường phát triển PyCharm và Visual Studio Code – các công cụ hỗ trợ mạnh mẽ cho việc lập trình Python với khả năng biên dịch, chạy thử và gỡ lỗi hiệu quả. Việc triển khai trên hệ điều hành Windows tạo điều kiện thuận lợi cho việc sử dụng phổ biến trong môi trường cá nhân.
+
+Việc lựa chọn Python cho phép hệ thống thừa hưởng đầy đủ các đặc điểm ưu việt như cú pháp đơn giản, dễ đọc, dễ bảo trì và hệ sinh thái thư viện trí tuệ nhân tạo phong phú. Điều này giúp hệ thống có thể triển khai linh hoạt logic mệnh đề phức tạp của cơ sở tri thức một cách nhanh chóng và chính xác.
+
+Đồng thời, giao diện hệ chuyên gia được xây dựng bằng framework Flet, mang lại một giao diện thân thiện, dễ sử dụng. Khả năng tích hợp thông tin đa dạng từ các nguồn đáng tin cậy giúp hệ thống góp phần quảng bá hình ảnh du lịch ẩm thực Đồng Tháp, thu hút du khách và nâng cao chất lượng trải nghiệm của người dùng.
+
+Đặc điểm của ngôn ngữ lập trình Python và Flet:
++ Đơn giản, dễ học.
++ Hướng đối tượng.
++ Mã nguồn mở, cộng đồng hỗ trợ lớn.
++ Xây dựng giao diện đa nền tảng nhanh chóng.
++ Hiệu suất ổn định, linh động.
+
+\section{Giao diện Chương trình hệ chuyên gia tư vấn địa điểm ăn uống ở tỉnh Đồng Tháp}
+
+\subsection{Giao diện chính}
+Hệ chuyên gia tư vấn địa điểm ăn uống ở tỉnh Đồng Tháp có giao diện màn hình bắt đầu như sau:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{giao_dien_chinh}
+    \caption{Giao diện chính}
+\end{figure}
+\textbf{Nút bắt đầu:} Người dùng chọn nút bắt đầu để đi đến giao diện chính của hệ chuyên gia.
+
+\textbf{Nút thoát:} Người dùng chọn nút thoát và xác nhận thoát khỏi chương trình để đóng ứng dụng.
+
+\subsection{Giao diện hệ chuyên gia}
+Sau khi người dùng chọn nút bắt đầu, màn hình sẽ hiển thị giao diện chính của hệ chuyên gia như sau:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{giao_dien_tu_van}
+    \caption{Giao diện hệ chuyên gia}
+\end{figure}
+\textbf{Nút Tìm kiếm:} Gợi ý địa điểm phù hợp.
+
+\textbf{Nút Quay lại:} Trở về màn hình chính.
+
+\textbf{Nút Xóa:} Xóa toàn bộ lựa chọn hiện tại.
+
+\textbf{Nút Thoát:} Thoát khỏi hệ thống.
+
+\textbf{Tại Chọn thông tin:} Người dùng cần cung cấp đầy đủ thông tin để hệ chuyên gia tiến hành tư vấn. Các thông tin bao gồm khu vực, loại món, mức giá, đối tượng, thời gian, không gian, vị trí.
+
+Sau khi người dùng đã cung cấp đầy đủ thông tin và chọn nút tìm kiếm, tại mục hình ảnh minh họa sẽ hiển thị ảnh và thông tin về địa điểm theo tiêu chí lựa chọn của người dùng.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{giao_dien_ket_qua}
+    \caption{Giao diện hiển thị kết quả}
+\end{figure}
+
+\subsection{Trường hợp bấm tìm kiếm khi chưa nhấn chọn các mục trong Chọn Thông Tin}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{giao_dien_loi_thieu_tt}
+    \caption{Trường hợp thiếu thông tin tìm kiếm}
+\end{figure}
+
+\subsection{Trường hợp không có kết quả phù hợp}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{giao_dien_khong_ket_qua}
+    \caption{Trường hợp không có kết quả phù hợp}
+\end{figure}
+
+\subsection{Giao diện hướng dẫn sử dụng}
+Khi chọn Hướng dẫn sử dụng, một form mới sẽ hiện ra hiển thị các điều khoản chi tiết, giúp người dùng dễ dàng tham khảo mà không làm gián đoạn quá trình sử dụng hệ chuyên gia, tạo trải nghiệm thuận tiện và liền mạch hơn.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{giao_dien_huong_dan}
+    \caption{Giao diện hướng dẫn sử dụng}
+\end{figure}
+
+\chapter*{KẾT LUẬN}
+\addcontentsline{toc}{chapter}{KẾT LUẬN}
+
+\section{Kết quả đạt được}
+Nhóm đã hoàn thành xuất sắc việc xây dựng hệ chuyên gia với 200 địa điểm ăn uống tại Đồng Tháp. Hệ thống hoạt động ổn định, đưa ra gợi ý chính xác dựa trên tập luật logic mệnh đề đã thiết lập. Giao diện ứng dụng hiện đại, dễ sử dụng và đáp ứng tốt nhu cầu tìm kiếm nhanh của người dùng địa phương cũng như khách du lịch. Việc kết hợp Python và Flet đã mang lại một sản phẩm có tính ứng dụng cao và hiệu quả xử lý vượt mong đợi.
+
+\section{Hạn chế}
+Báo cáo và ứng dụng vẫn còn một số điểm chưa hoàn thiện. Số lượng hình ảnh minh họa thực tế cho toàn bộ 200 địa điểm chưa đồng bộ tuyệt đối về chất lượng. Cơ chế suy diễn hiện tại chỉ dựa trên logic mệnh đề (đúng/sai tuyệt đối), chưa xử lý được các trường hợp mang tính định tính mập mờ. Ngoài ra, việc thiếu tính năng định vị GPS trực tiếp trên bản đồ cũng là một thiếu sót cần được cải thiện.
+
+\section{Hướng phát triển}
+Trong tương lai, dự kiến sẽ tích hợp công nghệ Logic mờ (Fuzzy Logic) để hệ thống có thể tư vấn thông minh hơn với các tiêu chí không rõ ràng. Đồng thời, việc tích hợp Google Maps API để dẫn đường trực tiếp và cho phép người dùng đóng góp địa điểm mới, đánh giá và bình luận sẽ là ưu tiên hàng đầu. Nhóm cũng hướng tới việc đóng gói ứng dụng thành phiên bản di động hoàn chỉnh trên Android và iOS.
+
+\chapter*{TÀI LIỆU THAM KHẢO}
+\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+\begin{enumerate}[label={[\arabic*]}]
+    \item ThS. Nguyễn Hữu Duyệt – ThS. Lê Minh Thư, \textit{Bài giảng Trí tuệ nhân tạo}.
+    \item ThS. Lê Minh Thư – ThS. Nguyễn Thị Mỹ Dung, \textit{Bài giảng Ngôn ngữ lập trình Java}.
+    \item GS.TS. Nguyễn Thanh Thủy, \textit{Nhập môn Trí tuệ nhân tạo}, Nhà xuất bản Giáo dục.
+    \item Flet Documentation, \textit{https://flet.dev/docs/}.
+\end{enumerate}
+
+\end{document}

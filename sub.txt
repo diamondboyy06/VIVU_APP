@@ -1,0 +1,54 @@
+# HỆ THỐNG GỢI Ý ĐỊA ĐIỂM ĂN UỐNG (VIVU APP - EXPERT SYSTEM)
+
+## 1. HỆ THỐNG KÝ HIỆU (SYMBOLS)
+Hệ thống sử dụng các ký hiệu từ khóa để xây dựng tập luật:
+
+- **Q (Place Name - Tên địa điểm):** Q1, Q2, ..., Qn
+- **P (Area - Khu vực/Vị trí hành chính):**
+    - P1: TP. Cao Lãnh
+    - P2: TP. Sa Đéc
+    - P3: Tháp Mười
+    - P4: Lai Vung
+    - P5: Lấp Vò
+    - ...
+- **M (Menu/Dish Type - Loại món ăn):**
+    - M1: Đặc sản địa phương (Hủ tiếu, Nem, ...)
+    - M2: Món lẩu / Món nước
+    - M3: Ăn vặt / Đường phố
+    - M4: Cơm / Món chắc bụng
+    - M5: Đồ uống / Cafe
+- **X (Price - Mức giá):**
+    - X1: Bình dân ( < 50k )
+    - X2: Trung cấp ( 50k - 200k )
+    - X3: Cao cấp ( > 200k )
+- **G (Guest - Đối tượng khách hàng):**
+    - G1: Gia đình
+    - G2: Cặp đôi (Hẹn hò)
+    - G3: Nhóm bạn (Tụ tập)
+    - G4: Khách du lịch / Đoàn khách
+- **T (Time - Thời gian mở cửa):**
+    - T1: Sáng ( 6h - 10h )
+    - T2: Trưa ( 11h - 14h )
+    - T3: Chiều/Tối ( 16h - 22h )
+    - T4: Cả ngày ( 6h - 22h )
+- **K (Keywords/Space - Không gian):**
+    - K1: Ngoài trời / Sân vườn
+    - K2: Máy lạnh / Trong nhà
+    - K3: View đẹp (Sen, Sông, ...)
+    - K4: Vỉa hè / Bình dân
+- **V (Vantage - Vị trí quán):**
+    - V1: Mặt tiền đường lớn
+    - V2: Trong hẻm (Yên tĩnh)
+    - V3: Khu du lịch / Khu sinh thái
+
+## 2. CẤU TRÚC TẬP LUẬT (RULE BASE)
+Các luật được viết dưới dạng: `IF {Criteria} THEN {Location}`
+Ví dụ: 
+- Rule 1: IF (P2 AND M1 AND X1 AND T1) THEN Q1 (Hủ tiếu Bà Sâm)
+- Rule 2: IF (P1 AND M2 AND G3 AND K1) THEN Q5 (Lẩu mắm Đồng Tháp)
+
+## 3. Ý TƯỞNG PHÁT TRIỂN TIẾP THEO
+1. **Trọng số (Weights):** Gán trọng số cho từng tiêu chí (ví dụ: Khu vực quan trọng hơn Không gian).
+2. **Logic mờ (Fuzzy Logic):** Xử lý các khái niệm như "Giá rẻ" hoặc "Gần đây" một cách linh hoạt hơn.
+3. **Thuật toán tìm kiếm:** Sử dụng Backward Chaining nếu muốn biết "Tại sao địa điểm này lại được gợi ý?".
+4. **Tích hợp Excel:** Xây dựng module tự động cập nhật tập luật từ file CSV để người quản trị không cần sửa code.
